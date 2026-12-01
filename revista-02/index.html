@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="author" content="Carles Maria Rivas (carlespd@outlook.com)">
+  <meta name="copyright" content="© 2026 Carles Maria Rivas (carlespd@outlook.com) · Llicència Creative Commons Atribució-CompartirIgual 4.0 Internacional (CC BY-SA 4.0)">
+  <meta name="description" content="Guia didàctica d'exploració històrica, social, política i religiosa de la Palestina del segle I (Col·lecció Jesús de Natzaret, Número 2).">
+  <meta name="keywords" content="Jesús de Natzaret, Palestina, Segle I, Imperi Romà, Sanedrí, Piràmide social, Fariseus, Saduceus, Essenis, Vida quotidiana, Temple de Jerusalem, Torà, Sàbat, Religió ESO">
+  <meta name="dcterms.rights" content="© 2026 Carles Maria Rivas (carlespd@outlook.com) · Llicència CC BY-SA 4.0">
+  <title>Jesús de Natzaret · Núm. 2 — La societat palestina en temps de Jesús — App Interactiva</title>
+  <script>
+    window.tailwind = { config: { corePlugins: { preflight: false } } };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css">
+  <script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="edtech-topbar" role="banner">
+    <div class="edtech-topbar-inner">
+      <div class="edtech-brand">
+        <a href="../index.html" id="edtech-back-portal" class="edtech-icon-btn" title="Tornar al portal de la col·lecció" style="text-decoration:none;margin-right:4px;"><i data-lucide="layout-grid" style="width:14px;height:14px;"></i><span>Col·lecció</span></a>
+        <img src="img/logo_crm.jpg" alt="CRM" class="edtech-brand-logo">
+        <div class="edtech-brand-text">
+          <span class="edtech-brand-kicker">Col·lecció «Jesús de Natzaret» · App Interactiva</span>
+          <span class="edtech-brand-title">Núm. 2 · La societat palestina</span>
+        </div>
+      </div>
+
+      <div class="edtech-student-form">
+        <div class="edtech-input-wrap edtech-email-wrap" id="wrap-email">
+          <label for="inp-email"><i data-lucide="mail" style="width:13px;height:13px;"></i> Correu</label>
+          <input type="email" id="inp-email" class="email-input" placeholder="alumne@centre.cat" autocomplete="email" required>
+          <button type="button" id="edtech-btn-autoid" class="edtech-autoid-btn" title="Obtenir correu automàticament de Google Classroom / Workspace">
+            <span id="edtech-autoid-label">Classroom</span>
+          </button>
+        </div>
+        <div class="edtech-input-wrap" id="wrap-alumne">
+          <label for="inp-alumne"><i data-lucide="user" style="width:13px;height:13px;"></i> Nom i Cognoms</label>
+          <input type="text" id="inp-alumne" placeholder="Nom i cognoms" autocomplete="name" required>
+        </div>
+        <div class="edtech-input-wrap" id="wrap-grup">
+          <label for="inp-grup"><i data-lucide="users" style="width:13px;height:13px;"></i> Grup</label>
+          <input type="text" id="inp-grup" class="short-input" placeholder="Ex: Grup A" required>
+        </div>
+      </div>
+
+      <div class="edtech-progress-zone">
+        <div class="edtech-progress-pill">
+          <div class="edtech-progress-text">
+            <span id="edtech-progress-label">0/6 activitats completades</span>
+            <span id="edtech-progress-pct">0%</span>
+          </div>
+          <div class="edtech-progress-track">
+            <div class="edtech-progress-fill" id="edtech-progress-fill"></div>
+          </div>
+        </div>
+
+        <select id="edtech-jump-select" class="edtech-jump-select" aria-label="Anar directament a una activitat">
+          <option value="">Saltar a activitat...</option>
+        </select>
+
+        <button type="button" id="edtech-btn-sound" class="edtech-icon-btn" title="Activar o silenciar efectes de so" aria-label="Efectes de so">
+          <i data-lucide="volume-2" style="width:15px;height:15px;"></i>
+        </button>
+
+        <button type="button" id="edtech-btn-tour" class="edtech-icon-btn" title="Visita guiada per l'aplicació" aria-label="Visita guiada">
+          <i data-lucide="compass" style="width:15px;height:15px;"></i>
+          <span>Guia</span>
+        </button>
+
+        <button type="button" id="edtech-btn-submit" class="edtech-btn-submit">
+          <i data-lucide="send" style="width:14px;height:14px;"></i>
+          <span>Finalitzar i Enviar Respostes</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="edtech-pages-wrap">
+
+
+  <!-- =========================================================
+       PÀGINA 1: PORTADA DE COL·LECCIÓ (JESÚS DE NATZARET · NÚM. 2)
+       ========================================================= -->
+  <section class="page cover-page" id="sec-portada">
+    <div class="cover-art-bleed">
+      <img src="img/image1.jpg" alt="La societat palestina en temps de Jesús" class="cover-bg">
+      <div class="cover-overlay"></div>
+      <div class="cover-wc-wash"></div>
+    </div>
+
+    <div class="cover-content">
+      <div>
+        <div class="cover-masthead">
+          <div class="cover-collection-brand">
+            <span class="cover-collection-label">Col·lecció didàctica d'història bíblica</span>
+            <span class="cover-collection-name">Jesús de Natzaret</span>
+          </div>
+          <div class="cover-issue-badge">
+            <span class="cover-issue-label">Revista</span>
+            <span class="cover-issue-number">Núm. 2</span>
+          </div>
+        </div>
+
+        <div class="cover-title-block">
+          <div class="cover-kicker">Història · Societat · Política · Religió</div>
+          <h1 class="cover-main-heading">
+            La societat palestina
+            <span>en temps de Jesús</span>
+          </h1>
+          <div class="cover-divider"></div>
+          <p class="cover-subtitle">
+            Guia didàctica d'exploració històrica, social, política i religiosa
+          </p>
+          <div class="cover-author-credit">Carles Maria Rivas</div>
+          <div class="cover-pub-date">Novembre 2026</div>
+        </div>
+      </div>
+
+      <div class="cover-bottom">
+        <div class="cover-highlights-grid">
+          <div class="cover-hl-item">
+            <span class="cover-hl-num">01</span>
+            <span class="cover-hl-title">L'àguila i el Sanedrí</span>
+            <span class="cover-hl-desc">La tensa dualitat entre el domini imperial de Roma i l'autogovern jueu.</span>
+          </div>
+          <div class="cover-hl-item">
+            <span class="cover-hl-num">02</span>
+            <span class="cover-hl-title">Piràmide i grups</span>
+            <span class="cover-hl-desc">Elits sacerdotals, fariseus, saduceus, essenis, camperols i marginats.</span>
+          </div>
+          <div class="cover-hl-item">
+            <span class="cover-hl-num">03</span>
+            <span class="cover-hl-title">Vida quotidiana</span>
+            <span class="cover-hl-desc">L'arquitectura domèstica, la dieta mediterrània i la mesura del temps.</span>
+          </div>
+          <div class="cover-hl-item">
+            <span class="cover-hl-num">04</span>
+            <span class="cover-hl-title">Temple, Llei i festes</span>
+            <span class="cover-hl-desc">Els pilars sagrats d'Israel, la puresa ritual i el cicle vital jueu.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 2: ÍNDEX DE CONTINGUTS I INTRODUCCIÓ
+       ========================================================= -->
+  <section class="page" id="sec-sumari">
+    <div class="wc-page-bg bg-wc-1"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">Índex de continguts i introducció</span>
+      </header>
+
+      <div class="p2-grid">
+        <!-- Columna esquerra: Índex de continguts navegable -->
+        <aside class="toc-panel">
+          <div>
+            <div class="toc-header">
+              <h2 class="toc-title">Índex de continguts</h2>
+            </div>
+
+            <ul class="toc-list">
+              <li class="toc-item">
+                <a href="#sec-portada" class="toc-link">
+                  <span class="toc-num">00</span>
+                  <span class="toc-name">La societat palestina en temps de Jesús</span>
+                  <span class="toc-page">1</span>
+                </a>
+              </li>
+
+              <li class="toc-item">
+                <a href="#sec-1" class="toc-link">
+                  <span class="toc-num">01</span>
+                  <span class="toc-name">1. Qui governava la terra de Jesús</span>
+                  <span class="toc-page">3</span>
+                </a>
+                <ul class="toc-sublist">
+                  <li><a href="#sec-1-1" class="toc-sublink"><span>1.1 El poder romà: l'àguila imperial sobre Judea</span><span>3</span></a></li>
+                  <li><a href="#sec-1-2" class="toc-sublink"><span>1.2 El poder jueu: el Sanedrí</span><span>3</span></a></li>
+                </ul>
+              </li>
+
+              <li class="toc-item">
+                <a href="#sec-2" class="toc-link">
+                  <span class="toc-num">02</span>
+                  <span class="toc-name">2. La piràmide social palestina</span>
+                  <span class="toc-page">5</span>
+                </a>
+              </li>
+
+              <li class="toc-item">
+                <a href="#sec-3" class="toc-link">
+                  <span class="toc-num">03</span>
+                  <span class="toc-name">3. Els grups socials i religiosos</span>
+                  <span class="toc-page">6</span>
+                </a>
+              </li>
+
+              <li class="toc-item">
+                <a href="#sec-4" class="toc-link">
+                  <span class="toc-num">04</span>
+                  <span class="toc-name">4. La vida quotidiana</span>
+                  <span class="toc-page">7</span>
+                </a>
+                <ul class="toc-sublist">
+                  <li><a href="#sec-4-1" class="toc-sublink"><span>4.1 Les cases</span><span>7</span></a></li>
+                  <li><a href="#sec-4-2" class="toc-sublink"><span>4.2 Quan i què menjaven?</span><span>7</span></a></li>
+                  <li><a href="#sec-4-3" class="toc-sublink"><span>4.3 Com mesuraven el temps?</span><span>7</span></a></li>
+                </ul>
+              </li>
+
+              <li class="toc-item">
+                <a href="#sec-5" class="toc-link">
+                  <span class="toc-num">05</span>
+                  <span class="toc-name">5. Les institucions religioses</span>
+                  <span class="toc-page">8</span>
+                </a>
+              </li>
+
+              <li class="toc-item">
+                <a href="#sec-6" class="toc-link">
+                  <span class="toc-num">06</span>
+                  <span class="toc-name">6. Festes i celebracions del cicle vital</span>
+                  <span class="toc-page">10</span>
+                </a>
+                <ul class="toc-sublist">
+                  <li><a href="#sec-6-1" class="toc-sublink"><span>6.1 El sàbat i les grans festes de pelegrinatge</span><span>10</span></a></li>
+                  <li><a href="#sec-6-2" class="toc-sublink"><span>6.2 Les celebracions al llarg de la vida d'un jueu</span><span>10</span></a></li>
+                </ul>
+              </li>
+
+                            <li class="toc-item">
+                <a href="#sec-7" class="toc-link">
+                  <span class="toc-num">07</span>
+                  <span class="toc-name">7. Glossari de termes clau del segle I</span>
+                  <span class="toc-page">11</span>
+                </a>
+              </li>
+
+              <li class="toc-item">
+                <a href="#sec-8" class="toc-link">
+                  <span class="toc-num">08</span>
+                  <span class="toc-name">Bibliografia</span>
+                  <span class="toc-page">12</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <figure class="fig-archaeology" style="margin-top: 2.5mm;">
+            <img src="img/image2.jpg" alt="Panoràmica de Palestina" style="height: 42mm; object-fit: cover;">
+            <figcaption class="mag-caption">
+              <strong>Cruïlla mediterrània:</strong> Ciutats emmurallades, ports comercials i mercats sota l'ombra del Temple.
+            </figcaption>
+          </figure>
+        </aside>
+
+        <!-- Columna dreta: Introducció -->
+        <div style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div class="wc-callout crimson" style="padding: 4mm 5mm;">
+            <div class="callout-title">Palestina al segle I</div>
+            <h3 style="font-family: 'Merriweather', Georgia, serif; font-size: 12pt; font-weight: 900; color: var(--ink-dark); margin-bottom: 2mm; line-height: 1.2;">
+              Un tauler d'escacs al Llevant mediterrani
+            </h3>
+            <p class="drop-cap" style="font-size: 9.3pt; line-height: 1.54; margin-bottom: 0;">
+              Imagina't per un moment que retrocedeixes dos mil anys en el temps. Sents el soroll de les botes dels soldats romans ressonant sobre les pedres del carrer, l'olor d'espècies, pa acabat de coure i fum d'incens que surt del Temple de Jerusalem, i la veu dels rabins discutint apassionadament sobre la Llei a les sinagogues. Benvingut a la Palestina del segle I! Aquest territori petit del Llevant mediterrani no era només una cruïlla de rutes comercials entre Àsia, Àfrica i Europa, sinó un autèntic tauler d'escacs carregat de tensió política, desigualtat social i profunda fe religiosa.
+            </p>
+          </div>
+
+          <figure class="fig-watercolor">
+            <div class="wc-img-wrap">
+              <img src="img/image4.jpg" alt="Soldats romans als carrers de Jerusalem" style="height: 58mm;">
+            </div>
+            <figcaption class="mag-caption">
+              <strong>L'ocupació militar:</strong> Les patrulles de legionaris romans recorrien els carrers empedrats de Jerusalem sota la silueta imponent del Segon Temple reconstruït per Herodes.
+            </figcaption>
+          </figure>
+
+          <figure class="fig-watercolor">
+            <div class="wc-img-wrap">
+              <img src="img/image3.jpg" alt="Mercat i debats a la Palestina del segle I" style="height: 58mm;">
+            </div>
+            <figcaption class="mag-caption">
+              <strong>El pols del carrer:</strong> Mercaders, artesans, rabins debatent la Torà i recaptadors d'impostos convivien diàriament en un espai urbà vibrant i socialment fracturat.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 2</span>
+          <span>· La societat palestina en temps de Jesús</span>
+        </div>
+        <span class="footer-page-num">2</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 3: 1. QUI GOVERNAVA LA TERRA DE JESÚS
+       ========================================================= -->
+  <section class="page" id="sec-1">
+    <div class="wc-page-bg bg-wc-2"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">1. Qui governava la terra de Jesús</span>
+      </header>
+
+      <div class="section-banner crimson">
+        <div class="section-banner-left">
+          <span class="section-kicker">Política i institucions de govern</span>
+          <h2 class="section-main-title">1. Qui governava la terra de Jesús</h2>
+        </div>
+        <span class="section-num-watermark">01</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 84mm 1fr; gap: 5.5mm; flex: 1; align-items: start;">
+        <!-- Columna esquerra -->
+        <div style="display: flex; flex-direction: column; gap: 3mm;">
+          <figure class="fig-watercolor infographic">
+            <div class="wc-img-wrap">
+              <img src="img/image5.jpg" alt="Qui governava Palestina" style="height: 108mm; object-fit: contain; background: #FAF3E6;">
+            </div>
+            <figcaption class="mag-caption">
+              <strong>Els dos centres de poder:</strong> L'equilibri tens entre l'ocupació militar i fiscal de Roma i l'autonomia espiritual i civil del Sanedrí jueu.
+            </figcaption>
+          </figure>
+
+          <div class="wc-callout crimson" style="padding: 2.8mm 3.8mm;">
+            <div class="callout-title">⚖️ Cronologia política clau</div>
+            <ul style="list-style: none; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 7.5pt; line-height: 1.38; display: flex; flex-direction: column; gap: 1.1mm;">
+              <li><strong style="color: var(--wc-crimson);">63 aC:</strong> El general Pompeu conquereix Jerusalem; fi de la independència jueva.</li>
+              <li><strong style="color: var(--wc-crimson);">37 aC – 4 aC:</strong> Regnat d'Herodes el Gran, rei vassall de Roma.</li>
+              <li><strong style="color: var(--wc-crimson);">30 aC – 14 dC:</strong> Imperi d'Octavi Cèsar August (<em>Pax Augusta</em>).</li>
+              <li><strong style="color: var(--wc-crimson);">6 dC:</strong> Administració romana directa a Judea i Samaria mitjançant prefectes.</li>
+              <li><strong style="color: var(--wc-crimson);">26 – 36 dC:</strong> Govern del prefecte Ponç Pilat a Judea.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Columna dreta -->
+        <div style="font-size: 8.85pt; line-height: 1.45;">
+          <p class="drop-cap" style="margin-bottom: 2mm;">
+            En temps de Jesús, Palestina estava sota el domini absolut de l'Imperi Romà. Des que el general romà Pompeu va conquerir Jerusalem l'any 63 aC, el poble jueu va perdre la seva independència política. Tanmateix, el govern del territori combinava una dualitat complexa de poders: la potència ocupant romana i les institucions d'autogovern jueu.
+          </p>
+
+          <h3 class="sub-heading" id="sec-1-1" style="margin: 2.4mm 0 1.4mm 0;">
+            <span class="num-pill">1.1</span>
+            El poder romà: l'àguila imperial sobre Judea
+          </h3>
+          <p style="margin-bottom: 2mm;">
+            Roma exercia el seu control garantint la seguretat militar, la xarxa de carreteres i, sobretot, una pressió fiscal implacable. En l'època en què va néixer Jesús, l'Imperi estava governat per l'emperador Octavi Cèsar August (30 aC – 14 dC), marcant un període conegut com la 'Pax Augusta'. Per administrar la regió, Roma utilitzava governants locals vassalls com Herodes el Gran (37 aC – 4 aC), un rei idumeu conegut pel seu despotisme i per les seves colossals obres arquitectòniques, com la monumental reconstrucció del Segon Temple de Jerusalem.
+          </p>
+          <p style="margin-bottom: 2mm;">
+            A la mort d'Herodes el Gran, el regne es va dividir entre els seus fills. Herodes Antipas va governar com a tetrarca de Galilea i Perea durant tota la vida adulta de Jesús. En canvi, a Judea i Samaria, a causa del mal govern d'Arquelau, Roma va establir l'any 6 dC l'administració directa mitjançant governadors o prefectes romans. El més conegut d'ells serà Ponç Pilat (prefecte entre el 26 i el 36 dC), responsable directament de la fiscalitat imperial, de la seguretat i de l'exercici de la pena capital.
+          </p>
+
+          <h3 class="sub-heading slate" id="sec-1-2" style="margin: 2.4mm 0 1.4mm 0;">
+            <span class="num-pill">1.2</span>
+            El poder jueu: el Sanedrí
+          </h3>
+          <p style="margin-bottom: 1.4mm;">
+            El Sanedrí (terme d'origen grec que vol dir 'seure junts' o 'consell') era la institució suprema de govern civil i religiós del poble jueu. Funcionava com un parlament i tribunal suprem conformat per 71 membres, presidits pel Summe Sacerdot en exercici (com ara Anàs i el seu gendre Caifàs). Estava format per tres grans sectors:
+          </p>
+
+          <ul class="sanhedrin-list">
+            <li><strong>Els Ancians o presbíters:</strong> Representants de l'aristocràcia laica i homes de negocis.</li>
+            <li><strong>La classe sacerdotal:</strong> En la seva majoria vinculada a la tendència dels saduceus.</li>
+            <li><strong>Els Escribes o Mestres de la Llei:</strong> Majoritàriament de filiació farisea, experts en la interpretació de la Torà.</li>
+          </ul>
+        </div>
+      </div>
+
+      
+      <div class="edtech-trigger-slot" data-activity-id="act-1"></div>
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 2</span>
+          <span>· La societat palestina en temps de Jesús</span>
+        </div>
+        <span class="footer-page-num">3</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 4: LÍMIT DEL SANEDRÍ I JERARQUIA SOCIAL
+       ========================================================= -->
+  <section class="page">
+    <div class="wc-page-bg bg-wc-4"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">1. Qui governava la terra de Jesús · 2. La piràmide social</span>
+      </header>
+
+      <div class="wc-callout crimson" style="margin-bottom: 4.5mm; padding: 3.8mm 5mm;">
+        <div class="callout-title">🏛️ L'autoritat judicial del Sanedrí i el límit de Roma</div>
+        <p style="font-size: 9.6pt; line-height: 1.52; margin-bottom: 0; color: var(--ink-dark);">
+          El Sanedrí podia jutjar delictes religiosos, fixar la doctrina i el calendari de festes, i administrar la justícia civil. No obstant això, el seu poder estava limitat per l'autoritat romana: si el Sanedrí condemnava algú a mort, no podia executar la sentència sense la ratificació del governador romà.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 110mm 1fr; gap: 5.5mm; flex: 1; align-items: stretch;">
+        <figure class="fig-watercolor infographic" style="justify-content: space-between;">
+          <div class="wc-img-wrap">
+            <img src="img/image6.jpg" alt="La piràmide social a Palestina" style="height: 162mm; object-fit: contain; background: #F5ECDC;">
+          </div>
+          <figcaption class="mag-caption">
+            <strong>La piràmide social a Palestina:</strong> Des de l'elit dirigent (poder romà, Summe Sacerdot i saduceus) fins als marginats i considerats impurs a la base.
+          </figcaption>
+        </figure>
+
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 3.8mm;">
+          <figure class="fig-watercolor">
+            <div class="wc-img-wrap">
+              <img src="img/image7.jpg" alt="Els estaments socials a Palestina" style="height: 64mm; object-fit: cover;">
+            </div>
+            <figcaption class="mag-caption">
+              <strong>Jerarquia d'oficis i condicions:</strong> Governants i sacerdots al cim, escribes i artesans al segon nivell, camperols i pescadors al tercer, i mendicans i leprosos a la base.
+            </figcaption>
+          </figure>
+
+          <div class="wc-callout indigo" style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 2.8mm;">
+            <div class="callout-title" style="color: var(--wc-indigo);">🔍 Clau de lectura històrica</div>
+            <h4 style="font-family: 'Merriweather', Georgia, serif; font-weight: 900; font-size: 11pt; color: var(--wc-indigo-deep); line-height: 1.24;">
+              Riquesa, llinatge i puresa ritual
+            </h4>
+            <p style="font-size: 8.7pt; line-height: 1.48; margin-bottom: 0;">
+              A diferència de les societats modernes, l'estatus d'una persona a la Palestina del segle I no depenia únicament dels seus diners. El <strong>llinatge familiar</strong> (especialment pertànyer a les grans famílies sacerdotals) i el <strong>grau de puresa ritual</strong> determinat pel compliment estricte de la Llei marcaven una frontera invisible però infranquejable en la vida diària.
+            </p>
+            <div class="pull-quote" style="margin-top: 1mm;">
+              «Una societat profundament jerarquitzada on la distància entre l'elit del Temple i el poble humil es mesurava tant en monedes com en puresa legal.»
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 2</span>
+          <span>· La societat palestina en temps de Jesús</span>
+        </div>
+        <span class="footer-page-num">4</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 5: 2. LA PIRÀMIDE SOCIAL PALESTINA
+       ========================================================= -->
+  <section class="page" id="sec-2">
+    <div class="wc-page-bg bg-wc-6"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">2. La piràmide social palestina</span>
+      </header>
+
+      <div class="section-banner">
+        <div class="section-banner-left">
+          <span class="section-kicker">Estratificació i classes socials</span>
+          <h2 class="section-main-title">2. La piràmide social palestina</h2>
+        </div>
+        <span class="section-num-watermark">02</span>
+      </div>
+
+      <p class="drop-cap" style="font-size: 9.5pt; margin-bottom: 4mm;">
+        La societat de la Palestina del primer segle no era homogènia. Estava profundament estratificada segons la riquesa, el llinatge familiar, el poder polític i el grau de puresa ritual. Aquesta jerarquia determinava l'accés a les institucions i les condicions de vida diàries.
+      </p>
+
+      <table class="social-table">
+        <thead>
+          <tr>
+            <th style="width: 34mm;">Estament social</th>
+            <th style="width: 46mm;">Sectors representatius</th>
+            <th style="width: 48mm;">Fonts d'ingressos / oficis</th>
+            <th>Posició política i davant Roma</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="tier-badge tier-1">1. Elit dirigent</span>
+              <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 6.8pt; color: var(--ink-muted); display: block;">Cim del poder polític i religiós</span>
+            </td>
+            <td>Summes sacerdots, aristocràcia saducea, grans terratinents, alts funcionaris.</td>
+            <td>Delmes del Temple, rendes agràries de grans propietats, comerç internacional.</td>
+            <td>Col·laboració pragmàtica amb l'ocupador romà per mantenir els privilegis.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="tier-badge tier-2">2. Classes mitjanes</span>
+              <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 6.8pt; color: var(--ink-muted); display: block;">Artesanat i estudi de la Llei</span>
+            </td>
+            <td>Escribes o mestres de la Llei, petits comerciants, artesans rurals (fusters, ferrers), sacerdots de província.</td>
+            <td>Treball manual especialitzat, comerç local, servei cultual temporal.</td>
+            <td>Heterogènia: des del compliment rigorós de la Llei fins a la crítica a l'abús de les elits.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="tier-badge tier-3">3. Classes populars</span>
+              <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 6.8pt; color: var(--ink-muted); display: block;">La gran majoria de la població</span>
+            </td>
+            <td>Camperols de subsistència, pescadors de Galilea, pastors, jornalers sense terra, esclaus jueus.</td>
+            <td>Agricultura familiar (blat, olivera, vinya), pesca al llac de Genesaret, feines de temporada.</td>
+            <td>Suporten un doble gravamen fiscal (romà i religiós). Esperança messiànica d'alliberament.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="tier-badge tier-4">4. Sectors marginats</span>
+              <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 6.8pt; color: var(--ink-muted); display: block;">Base exclosa i estigmatitzada</span>
+            </td>
+            <td>Malalts crònics, leprosos, cecs, prostitutes, publicans, mendicans.</td>
+            <td>Caritat, almoina pública, feines considerades impures o estigmatitzades.</td>
+            <td>Exclusió social i ritual total. Vistos com a pecadors o castigats per Déu.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: auto; padding-top: 3.5mm;">
+        <figure class="fig-watercolor">
+          <div class="wc-img-wrap">
+            <img src="img/vida_oficis.jpg" alt="Oficis i mercats locals" style="height: 50mm;">
+          </div>
+          <figcaption class="mag-caption">
+            <strong>Classes mitjanes i artesans:</strong> Els fusters, ferrers i petits comerciants animaven la vida econòmica de viles i ciutats.
+          </figcaption>
+        </figure>
+        <figure class="fig-archaeology">
+          <img src="img/image10.jpg" alt="Pati domèstic amb mola de pedra i teler" style="height: 52.4mm;">
+          <figcaption class="mag-caption">
+            <strong>Economia domèstica de subsistència:</strong> Mola de pedra rotativa, teler vertical, àmfores d'argila i productes agrícoles mediterranis.
+          </figcaption>
+        </figure>
+      </div>
+
+      
+      <div class="edtech-trigger-slot" data-activity-id="act-2"></div>
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 2</span>
+          <span>· La societat palestina en temps de Jesús</span>
+        </div>
+        <span class="footer-page-num">5</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 6: 3. ELS GRUPS SOCIALS I RELIGIOSOS
+       ========================================================= -->
+  <section class="page" id="sec-3">
+    <div class="wc-page-bg bg-wc-8"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">3. Els grups socials i religiosos</span>
+      </header>
+
+      <div class="section-banner olive">
+        <div class="section-banner-left">
+          <span class="section-kicker">Corrents i moviments del judaisme al segle I</span>
+          <h2 class="section-main-title">3. Els grups socials i religiosos</h2>
+        </div>
+        <span class="section-num-watermark">03</span>
+      </div>
+
+      <p style="font-size: 9pt; margin-bottom: 3mm;">
+        El judaisme del segle I no era un bloc unificat, sinó un mosaic ric de corrents, sectes i col·lectius que interpretaven la Torà i responien al domini romà de maneres molt diverses:
+      </p>
+
+      <div style="display: grid; grid-template-columns: 1fr 76mm; gap: 4.5mm; flex: 1; align-items: start;">
+        <div class="groups-grid">
+          <div class="group-card">
+            <div class="group-card-title">
+              <span>• Fariseus ('Els separats')</span>
+              <span style="font-size: 6.8pt; color: var(--wc-indigo); font-weight: 700;">Laics i rabins · Tradició oral</span>
+            </div>
+            <p>
+              Eren laics de classe mitjana (artesans, escribes) molt populars entre el poble. Defensaven tant la Torà escrita com la tradició oral dels rabins (amb més de 600 preceptes minuciosos). Creien en la resurrecció dels morts, en els àngels i en la vinguda del Messies. Tot i ser contraris als romans, eren pacifistes i buscaven la puresa ritual en la vida quotidiana.
+            </p>
+          </div>
+
+          <div class="group-card crimson">
+            <div class="group-card-title">
+              <span>• Saduceus ('Els justos')</span>
+              <span style="font-size: 6.8pt; color: var(--wc-crimson); font-weight: 700;">Aristocràcia del Temple</span>
+            </div>
+            <p>
+              Eren l'aristocràcia sacerdotal i les famílies més riques de Jerusalem. Controlaven el Temple i tenien la majoria al Sanedrí. Religiosament eren molt conservadors: només acceptaven la Torà escrita (Pentateuc), rebutjaven la tradició oral i negaven la resurrecció dels morts i l'existència d'àngels. Políticament col·laboraven amb Roma per protegir el seu poder i riquesa.
+            </p>
+          </div>
+
+          <div class="group-card gold">
+            <div class="group-card-title">
+              <span>• Essenis i baptistes</span>
+              <span style="font-size: 6.8pt; color: var(--wc-ochre-deep); font-weight: 700;">Ascetisme i purificació</span>
+            </div>
+            <p>
+              Els essenis formaven un grup monàstic i ascètic que es va separar del Temple per considerar corrupta la classe sacerdotal. Vivien en comunitats austeres al desert (com a Qumran, a la Mar Morta), compartint béns i practicant banys de purificació. Els moviments baptismals, com el de Joan Baptista a la ribera del riu Jordà, cridaven a la conversió i al penediment mitjançant el batisme d'aigua.
+            </p>
+          </div>
+
+          <div class="group-card terracotta">
+            <div class="group-card-title">
+              <span>• Publicans</span>
+              <span style="font-size: 6.8pt; color: var(--wc-sienna); font-weight: 700;">Recaptadors per a Roma</span>
+            </div>
+            <p>
+              Eren recaptadors d'impostos contractats per l'administració romana. Cobraven impostos sobre la terra, el transport i el comerç. Eren profundament odiats pel poble jueu, que els considerava traïdors, corruptes i pecadors públics, ja que sovint extorquien cobrant més de la quota oficial per enriquir-se.
+            </p>
+          </div>
+
+          <div class="group-card olive">
+            <div class="group-card-title">
+              <span>• Prosèlits i gentils</span>
+              <span style="font-size: 6.8pt; color: var(--wc-olive); font-weight: 700;">Pobles no jueus i conversos</span>
+            </div>
+            <p>
+              Els gentils eren totes les persones no jueves (romans, grecs, sirians). Els prosèlits eren gentils que s'havien convertit al judaisme: els 'prosèlits de la justícia' complien tota la Llei (inclosa la circumcisió i els banys en la Mikveh) i eren membres plens; els 'prosèlits de la porta' vivien a Israel i complien només els preceptes bàsics (Set Lleis de Noè) sense circumcidar-se.
+            </p>
+          </div>
+
+          <div class="group-card dark">
+            <div class="group-card-title">
+              <span>• Pobres, marginats, leprosos i malalts</span>
+              <span style="font-size: 6.8pt; color: #5C4B3B; font-weight: 700;">Exclusió social i ritual</span>
+            </div>
+            <p>
+              A la base de la societat, patint no només misèria sinó també estigmatització ritual. La lepra era una malaltia de la pell extremadament temuda; els leprosos eren considerats impurs i exclosos de pobles i del Temple (havien de dur vestits estripats, mantenir distància i avisar amb un cascavell cridant 'impur!'). Els malalts mentals eren considerats posseïts pel diable, i els cecs o invàlids vivien de l'almoina, ja que la mentalitat de l'època considerava la malaltia com un càstig de Déu pels pecats.
+            </p>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 3mm;">
+          <figure class="fig-watercolor infographic">
+            <div class="wc-img-wrap">
+              <img src="img/image8.jpg" alt="Grups religiosos en temps de Jesús" style="height: 96mm; object-fit: contain; background: #F7EFE0;">
+            </div>
+            <figcaption class="mag-caption">
+              <strong>Mosaic ideològic:</strong> Comparativa entre fariseus, saduceus, baptistes/essenis i zelotes.
+            </figcaption>
+          </figure>
+
+          <figure class="fig-watercolor">
+            <div class="wc-img-wrap">
+              <img src="img/jesus_malalt_wc.jpg" alt="Jesús acollint un malalt marginat" style="height: 43mm; object-fit: cover;">
+            </div>
+            <figcaption class="mag-caption">
+              <strong>Trencant l'exclusió:</strong> L'acollida dels malalts i impurs davant l'estigma social.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      
+      <div class="edtech-trigger-slot" data-activity-id="act-3"></div>
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 2</span>
+          <span>· La societat palestina en temps de Jesús</span>
+        </div>
+        <span class="footer-page-num">6</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 7: 4. LA VIDA QUOTIDIANA
+       ========================================================= -->
+  <section class="page" id="sec-4">
+    <div class="wc-page-bg bg-wc-9"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">4. La vida quotidiana</span>
+      </header>
+
+      <div class="section-banner terracotta">
+        <div class="section-banner-left">
+          <span class="section-kicker">Llar, alimentació i mesura del temps</span>
+          <h2 class="section-main-title">4. La vida quotidiana</h2>
+        </div>
+        <span class="section-num-watermark">04</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 3.2mm;">
+        <!-- 4.1 LES CASES -->
+        <div class="wc-callout indigo" style="display: grid; grid-template-columns: 74mm 1fr; gap: 4.8mm; align-items: center; padding: 3mm;">
+          <figure class="fig-archaeology" style="margin: 0;">
+            <img src="img/vida_cases.jpg" alt="Les cases a Palestina" style="height: 47mm; object-fit: cover;">
+            <figcaption class="mag-caption">
+              <strong>Casa palestina:</strong> Pati central, escala exterior i terrassa plana superior.
+            </figcaption>
+          </figure>
+          <div>
+            <h3 class="sub-heading slate" id="sec-4-1" style="margin-top: 0;">
+              <span class="num-pill">4.1</span>
+              Les cases
+            </h3>
+            <p style="margin-bottom: 0; font-size: 8.9pt;">
+              Als pobles de Palestina, les cases senzilles eren de tova (una barreja d'argila i palla assecada al sol) amb el terra de terra aixafada. A les ciutats, es construïen amb pedra de calcària i maó. Tenien forma de caixa quadrada amb un pati central on es feia la vida diària i es cuinava. La terrassa superior era plana, feta amb bigues cobertes de branques i fang, i s'utilitzava per assecar aliments, pregar o dormir a l'estiu quan la calor era sufocant.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4.2 QUAN I QUÈ MENJAVEN? -->
+        <div class="wc-callout" style="display: grid; grid-template-columns: 1fr 74mm; gap: 4.8mm; align-items: center; padding: 3mm;">
+          <div>
+            <h3 class="sub-heading" id="sec-4-2" style="margin-top: 0;">
+              <span class="num-pill">4.2</span>
+              Quan i què menjaven?
+            </h3>
+            <p style="font-size: 8.8pt;">
+              El menjar es prenia generalment en dos moments del dia: un esmorzar lleuger a mig matí i el menjar principal a la nit, quan es reunia tota la família al voltant de la taula. Abans de menjar, es feia un rentat ritual de mans per purificació espiritual, i el cap de família pronunciava una benedicció sobre el pa i els aliments.
+            </p>
+            <p style="margin-bottom: 0; font-size: 8.8pt;">
+              La dieta era fonamentalment mediterrània: pa d'ordi o blat, olives, oli d'oliva, llegums (lentilles, cigrons), fruita fresca i seca (figues, panses, ametlles), formatge de cabra i peix del llac de Galilea (el peix amb escates i aletes era pur). La carn es reservava només per a les grans festes o banquets. La Llei religiosa prohibia estrictament menjar sang i animals considerats impurs, com el porc o els mariscs.
+            </p>
+          </div>
+          <figure class="fig-watercolor" style="margin: 0;">
+            <div class="wc-img-wrap">
+              <img src="img/vida_menjar.jpg" alt="La dieta mediterrània del segle I" style="height: 50mm; object-fit: cover;">
+            </div>
+            <figcaption class="mag-caption">
+              <strong>Aliments purs:</strong> Pa d'ordi i blat, oli d'oliva, figues, llegums, formatge i peix de Galilea.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- 4.3 COM MESURAVEN EL TEMPS? -->
+        <div class="wc-callout olive" style="display: grid; grid-template-columns: 74mm 1fr; gap: 4.8mm; align-items: center; padding: 3mm;">
+          <figure class="fig-archaeology" style="margin: 0;">
+            <img src="img/vida_temps.jpg" alt="Rellotge de sol i les hores" style="height: 50mm; object-fit: cover;">
+            <figcaption class="mag-caption">
+              <strong>Mesura del temps:</strong> Rellotge de sol en pedra calcària dividit en dotze hores diürnes.
+            </figcaption>
+          </figure>
+          <div>
+            <h3 class="sub-heading slate" id="sec-4-3" style="margin-top: 0;">
+              <span class="num-pill">4.3</span>
+              Com mesuraven el temps?
+            </h3>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 1.6mm; font-size: 8.6pt; line-height: 1.4;">
+              <li style="text-align: justify;">
+                <strong style="color: var(--wc-crimson);">• Les hores del dia:</strong> Es dividien en 12 hores de llum solar, començant a la sortida del sol (la 'hora primera' era cap a les 6:00 del matí, la 'hora sisena' el migdia, i la 'hora novena' les 3:00 de la tarda). Com que depenien del sol, la durada de les hores canviava segons l'estació de l'any.
+              </li>
+              <li style="text-align: justify;">
+                <strong style="color: var(--wc-indigo);">• El dia i la setmana:</strong> El dia jueu no començava a mitjanit, sinó a la posta de sol del dia anterior. Els dies de la setmana no tenien nom propi, sinó número ('primer dia', 'segon dia'...), excepte el setè dia, que s'anomenava Sàbat (Dissabte).
+              </li>
+              <li style="text-align: justify;">
+                <strong style="color: var(--wc-olive);">• L'any:</strong> Es basava en el cicle lunar de 354 dies (12 mesos de 29,5 dies). Per evitar que les festes agrícoles es desfasessin de les estacions, cada certs anys s'intercalava un mes suplementari.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="edtech-trigger-slot" data-activity-id="act-4"></div>
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 2</span>
+          <span>· La societat palestina en temps de Jesús</span>
+        </div>
+        <span class="footer-page-num">7</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 8: 5. LES INSTITUCIONS RELIGIOSES (TORÀ I TEMPLE)
+       ========================================================= -->
+  <section class="page" id="sec-5">
+    <div class="wc-page-bg bg-wc-3"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">5. Les institucions religioses</span>
+      </header>
+
+      <div class="section-banner">
+        <div class="section-banner-left">
+          <span class="section-kicker">Els pilars de la fe i del culte d'Israel</span>
+          <h2 class="section-main-title">5. Les institucions religioses</h2>
+        </div>
+        <span class="section-num-watermark">05</span>
+      </div>
+
+      <p style="font-size: 9.1pt; margin-bottom: 2.5mm;">
+        A la Palestina del segle I <strong>no hi havia separació entre religió i vida civil</strong>. La fe marcava la totalitat de l'existència a través de tres pilars fonamentals:
+      </p>
+
+      <!-- 1. La Llei (Torà) -->
+      <div style="display: grid; grid-template-columns: 82mm 1fr; gap: 5mm; align-items: center; margin-bottom: 3mm;">
+        <figure class="fig-archaeology">
+          <img src="img/image11.jpg" alt="Rotlle de la Torà" style="height: 42mm; object-fit: cover;">
+          <figcaption class="mag-caption">
+            <strong>Els rotlles de la Llei:</strong> Manuscrit de la Torà i llànties d'oli d'argila del segle I.
+          </figcaption>
+        </figure>
+        <div class="wc-callout crimson" style="height: 100%; display: flex; flex-direction: column; justify-content: center;">
+          <h3 class="sub-heading" style="margin-top: 0;">
+            <span class="num-pill">1</span>
+            La Llei (Torà)
+          </h3>
+          <p style="margin-bottom: 0; font-size: 8.8pt; line-height: 1.46;">
+            Els cinc primers llibres de la Bíblia, revelats per Déu a Moisès. Regulava des de la fe i la moral fins a l'alimentació, el dret civil, el matrimoni i la higiene. El compliment de la puresa ritual exigia banys en picones especials anomenades <em>Mikvaot</em> per purificar-se abans de participar en el culte.
+          </p>
+        </div>
+      </div>
+
+      <!-- 2. El Temple de Jerusalem -->
+      <div style="display: flex; flex-direction: column; flex: 1;">
+        <div>
+          <h3 class="sub-heading slate" style="margin-top: 0; margin-bottom: 1.4mm;">
+            <span class="num-pill">2</span>
+            El Temple de Jerusalem
+          </h3>
+          <p style="font-size: 8.8pt; margin-bottom: 1.6mm;">
+            Era l'únic santuari del món on la Llei permetia oferir sacrificis d'animals a Déu. Situat a la muntanya de Sió, era un complex monumental recobert d'or i marbre blanc. S'estructurava en patis concèntrics de puresa creixent:
+          </p>
+
+          <ul class="temple-courts">
+            <li><strong>• Atri dels Gentils:</strong> L'esplanada exterior accessible a tothom (jueus i pagans), on hi havia els mercats d'animals per als sacrificis i les taules dels canvistes de moneda.</li>
+            <li><strong>• Atri de les Dones:</strong> Separat per la Porta de Nicanor, accessible a homes i dones jueus purificats.</li>
+            <li><strong>• Atri dels Israelites:</strong> Reservat als homes jueus pures.</li>
+            <li><strong>• Atri dels Sacerdots:</strong> On hi havia l'enorme altar de bronze per als sacrificis.</li>
+            <li><strong>• El Santuari (Hekhal) i el Sant dels Sants (Debir):</strong> La cambra més sagrada, fosca i buida, on només el Summe Sacerdot podia entrar un sol cop a l'any durant la festa del Yom Kippur.</li>
+          </ul>
+        </div>
+
+        <figure class="fig-archaeology" style="margin-top: 1.5mm;">
+          <img src="img/image12.jpg" alt="El Segon Temple de Jerusalem" style="height: 55mm; object-fit: cover; object-position: center 35%;">
+          <figcaption class="mag-caption">
+            <strong>El santuari de la muntanya de Sió:</strong> El Segon Temple d'Herodes amb l'Atri dels Gentils, els recintes interiors de puresa creixent, el Santuari daurat i la fortalesa Antònia.
+          </figcaption>
+        </figure>
+      </div>
+
+      
+      <div class="edtech-trigger-slot" data-activity-id="act-5"></div>
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 2</span>
+          <span>· La societat palestina en temps de Jesús</span>
+        </div>
+        <span class="footer-page-num">8</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 9: 5. LES INSTITUCIONS RELIGIOSES (SINAGOGA, PRECEPTES, PURESA)
+       ========================================================= -->
+  <section class="page">
+    <div class="wc-page-bg bg-wc-7"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">5. Les institucions religioses: Sinagoga, preceptes i puresa</span>
+      </header>
+
+      <!-- 3. La Sinagoga -->
+      <div style="display: grid; grid-template-columns: 1fr 94mm; gap: 5mm; align-items: center; margin-bottom: 4.5mm;">
+        <div class="wc-callout indigo" style="height: 100%; display: flex; flex-direction: column; justify-content: center;">
+          <h3 class="sub-heading slate" style="margin-top: 0;">
+            <span class="num-pill">3</span>
+            La Sinagoga
+          </h3>
+          <p style="margin-bottom: 0; font-size: 9.1pt; line-height: 1.54;">
+            A diferència del Temple, la sinagoga existia a cada vila o ciutat. No era un lloc de sacrificis, sinó de reunió, oració, lectura i explicació de la Torà cada dissabte. Funcionava també com a escola diària on el rabí ensenyava a llegir i escriure als nens utilitzant els textos bíblics, i com a centre comunitari de debat.
+          </p>
+        </div>
+        <figure class="fig-watercolor">
+          <div class="wc-img-wrap">
+            <img src="img/image13.jpg" alt="Interior d'una sinagoga del segle I" style="height: 55mm; object-fit: cover;">
+          </div>
+          <figcaption class="mag-caption">
+            <strong>Casa d'oració i escola (<em>Bet Midrash</em>):</strong> Lectura i explicació de la Torà davant la comunitat local.
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- 4. Els preceptes -->
+      <div class="wc-callout" style="padding: 4mm 5mm; margin-bottom: 4.5mm;">
+        <h3 class="sub-heading" style="margin-top: 0;">
+          <span class="num-pill">4</span>
+          Els preceptes
+        </h3>
+        <p style="margin-bottom: 0; font-size: 9.1pt; line-height: 1.54;">
+          Al voltant de la Torà escrita, els mestres de la Llei havien desenvolupat nombroses normes i interpretacions concretes per aplicar els manaments a tots els àmbits de la vida quotidiana. Tradicionalment es comptaven <strong>613 preceptes</strong> en la Llei de Moisès, als quals s'afegien explicacions sobre com observar-los: què es podia fer en dissabte, com preparar els aliments, quan calia rentar-se, com pagar els delmes o com actuar davant determinades malalties. Aquesta gran quantitat de prescripcions pretenia ajudar el poble a viure fidelment l'Aliança amb Déu, però el seu compliment minuciós podia resultar especialment difícil per als camperols, els pobres i les persones sense formació religiosa.
+        </p>
+      </div>
+
+      <!-- 5. La Puresa -->
+      <div style="display: grid; grid-template-columns: 94mm 1fr; gap: 5mm; align-items: stretch; flex: 1;">
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 3.2mm;">
+          <figure class="fig-watercolor">
+            <div class="wc-img-wrap">
+              <img src="img/image14.jpg" alt="Els preceptes i la puresa ritual" style="height: 57mm; object-fit: cover;">
+            </div>
+            <figcaption class="mag-caption">
+              <strong>Observança quotidiana:</strong> Els rentats rituals d'aigua marcaven la frontera entre el que era pur i impur.
+            </figcaption>
+          </figure>
+
+          <div class="pull-quote" style="flex: 1; display: flex; align-items: center; justify-content: center;">
+            «La impuresa ritual no significava necessàriament haver comès un pecat, però quan es prolongava en el temps podia apartar una persona del Temple i de la convivència social.»
+          </div>
+        </div>
+
+        <div class="wc-callout crimson" style="display: flex; flex-direction: column; justify-content: center;">
+          <h3 class="sub-heading" style="margin-top: 0;">
+            <span class="num-pill">5</span>
+            La Puresa
+          </h3>
+          <p style="font-size: 9pt; line-height: 1.52; margin-bottom: 0;">
+            La societat jueva també distingia entre allò que era <strong>pur</strong>, és a dir, apte per participar en el culte i en la vida comunitària, i allò que era <strong>impur</strong>. Aquesta divisió afectava les accions, els objectes, els aliments, els animals i, en determinades situacions, les persones. Eren considerats impurs, per exemple, alguns animals prohibits, el contacte amb un cadàver, certes malalties de la pell o determinats fluids corporals. La impuresa ritual no significava necessàriament haver comès un pecat: sovint era un estat temporal que s'havia de superar mitjançant un període d'espera, rentats rituals o una ofrena. Tanmateix, quan una persona era considerada impura durant molt de temps, podia quedar apartada del Temple i de bona part de la convivència social.
+          </p>
+        </div>
+      </div>
+
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 2</span>
+          <span>· La societat palestina en temps de Jesús</span>
+        </div>
+        <span class="footer-page-num">9</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 10: 6. FESTES I CELEBRACIONS DEL CICLE VITAL
+       ========================================================= -->
+  <section class="page" id="sec-6">
+    <div class="wc-page-bg bg-wc-10"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">6. Festes i celebracions del cicle vital</span>
+      </header>
+
+      <div class="section-banner crimson">
+        <div class="section-banner-left">
+          <span class="section-kicker">Calendari sagrat i tradició familiar</span>
+          <h2 class="section-main-title">6. Festes i celebracions del cicle vital</h2>
+        </div>
+        <span class="section-num-watermark">06</span>
+      </div>
+
+      <h3 class="sub-heading slate" id="sec-6-1" style="margin-top: 0; margin-bottom: 2.2mm;">
+        <span class="num-pill">6.1</span>
+        El sàbat i les grans festes de pelegrinatge
+      </h3>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-bottom: 4mm;">
+        <div class="group-card crimson">
+          <div class="group-card-title"><span>• El Sàbat (Dissabte)</span><span style="font-size: 6.8pt; color: var(--wc-crimson);">Festa setmanal</span></div>
+          <p>La festa setmanal sagrada de descans. Des de la posta de sol del divendres fins al dissabte al vespre, estava prohibit treballar, encendre foc, cuinar, recollir llenya o caminar més d'un quilòmetre. Era un dia dedicat a la lloança a Déu i a la família.</p>
+        </div>
+
+        <div class="group-card gold">
+          <div class="group-card-title"><span>• La Pasqua (Pessah)</span><span style="font-size: 6.8pt; color: var(--wc-ochre-deep);">Primavera</span></div>
+          <p>A la primavera, la festa més gran. Commemorava l'alliberament de l'esclavitud d'Egipte sota el guiatge de Moisès. Les famílies sopaven un be sacrificat al Temple, acompanyat d'herbes amargues, pa àzim (sense llevat) i vi.</p>
+        </div>
+
+        <div class="group-card olive">
+          <div class="group-card-title"><span>• La Pentecosta (Xavuot)</span><span style="font-size: 6.8pt; color: var(--wc-olive);">50 dies després de Pasqua</span></div>
+          <p>50 dies després de Pasqua, celebrava el regal de la Llei a Moisès al munt Sinaí i la collita del blat.</p>
+        </div>
+
+        <div class="group-card">
+          <div class="group-card-title"><span>• Els Tabernacles (Sukkot)</span><span style="font-size: 6.8pt; color: var(--wc-indigo);">Tardor</span></div>
+          <p>A la tardor, recordava els 40 anys d'itinerància pel desert. Durant una setmana, les famílies vivien en cabanes temporals fetes amb branques i feien processons amb palmes cap a la piscina de Siloé.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading" id="sec-6-2" style="margin-top: 0; margin-bottom: 2.5mm;">
+        <span class="num-pill">6.2</span>
+        Les celebracions al llarg de la vida d'un jueu
+      </h3>
+
+      <div style="display: grid; grid-template-columns: 1fr 88mm; gap: 5mm; flex: 1; align-items: stretch;">
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 2.5mm;">
+          <div class="wc-callout">
+            <div class="callout-title">👶 • Circumcisió (El vuitè dia)</div>
+            <p style="margin-bottom: 0; font-size: 8.6pt;">
+              El vuitè dia després del naixement del nen, es realitzava la circumcisió com a signe de l'Aliança entre Déu i el poble d'Israel, moment en què se li imposava el nom oficial.
+            </p>
+          </div>
+
+          <div class="wc-callout indigo">
+            <div class="callout-title" style="color: var(--wc-indigo);">📜 • Fill del Manament (Bar Mitzvah)</div>
+            <p style="margin-bottom: 0; font-size: 8.6pt;">
+              Als 13 anys, l'adolescent era convalidat com a adult religiós, llegint públicament la Torà a la sinagoga.
+            </p>
+          </div>
+
+          <div class="wc-callout crimson">
+            <div class="callout-title">💍 • Les noces (El casament)</div>
+            <p style="margin-bottom: 0; font-size: 8.6pt;">
+              El casament tenia dos passos: primer un contracte matrimonial (acord i dot entre els pares), i un any més tard la festa de casament, que durava una setmana sencera amb tot el poble convidat.
+            </p>
+          </div>
+
+          <div class="wc-callout olive">
+            <div class="callout-title" style="color: var(--wc-olive);">🕊️ • Enterrament (Comiat i sepulcre)</div>
+            <p style="margin-bottom: 0; font-size: 8.6pt;">
+              Es feia el mateix dia o l'endemà de la mort. El cos es rentava, s'ungia amb olis i s'embolcallava en llençols abans de dipositar-lo en un sepulcre tallat a la roca o en una fossa.
+            </p>
+          </div>
+        </div>
+
+        <figure class="fig-watercolor infographic" style="justify-content: space-between;">
+          <div class="wc-img-wrap">
+            <img src="img/image15.jpg" alt="Etapes i celebracions de la vida" style="height: 112mm; object-fit: contain; background: #F5ECDA;">
+          </div>
+          <figcaption class="mag-caption">
+            <strong>Ritus de pas al segle I:</strong> Des de la circumcisió i el <em>Bar Mitzvah</em> fins a les noces i el sepulcre excavat a la roca.
+          </figcaption>
+        </figure>
+      </div>
+
+      
+      <div class="edtech-trigger-slot" data-activity-id="act-6"></div>
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 2</span>
+          <span>· La societat palestina en temps de Jesús</span>
+        </div>
+        <span class="footer-page-num">10</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 11: 7. GLOSSARI DE TERMES CLAU + COLOFÓ I TRANSPARÈNCIA IA
+       ========================================================= -->
+  <section class="page" id="sec-7">
+    <div class="wc-page-bg bg-wc-5"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">7. Glossari de termes clau del segle I</span>
+      </header>
+
+      <div class="section-banner" style="margin-bottom: 2.5mm; padding: 2.8mm 5mm;">
+        <div class="section-banner-left">
+          <span class="section-kicker">Vocabulari històric, social i religiós</span>
+          <h2 class="section-main-title">7. Glossari de termes clau del segle I</h2>
+        </div>
+        <span class="section-num-watermark">07</span>
+      </div>
+
+      <table class="glossary-table">
+        <thead>
+          <tr>
+            <th>Terme geogràfic / social</th>
+            <th>Definició i context històric del segle I</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Sanedrí</td>
+            <td>Assemblea suprema i tribunal suprem jueu compost per 71 membres, presidit pel Summe Sacerdot.</td>
+          </tr>
+          <tr>
+            <td>Torà</td>
+            <td>La Llei de Déu transmesa a Moisès, conformat pels cinc primers llibres de la Bíblia (Pentateuc).</td>
+          </tr>
+          <tr>
+            <td>Fariseus</td>
+            <td>Grup religiós laic de classe mitjana, observants estrictes de la Torà i la tradició oral. Creien en la resurrecció.</td>
+          </tr>
+          <tr>
+            <td>Saduceus</td>
+            <td>Aristocràcia sacerdotal conservadora que controlava el Temple. Rebutjaven la tradició oral i negaven la resurrecció.</td>
+          </tr>
+          <tr>
+            <td>Essenis</td>
+            <td>Secta religiosa ascètica que vivia en comunitats aïllades al desert (Qumran) practicant el celibat i banys pures.</td>
+          </tr>
+          <tr>
+            <td>Zelotes</td>
+            <td>Moviment nacionalista extremista i armat que lluitava violentament contra el domini romà.</td>
+          </tr>
+          <tr>
+            <td>Publicà</td>
+            <td>Recaptador d'impostos per a Roma, odiat pel poble que el considerava traïdor i corrupte.</td>
+          </tr>
+          <tr>
+            <td>Prosèlit</td>
+            <td>Persona d'origen gentil (no jueu) convertida al judaisme.</td>
+          </tr>
+          <tr>
+            <td>Gentil</td>
+            <td>Terme utilitzat pels jueus per designar qualsevol persona no pertanyent al poble d'Israel.</td>
+          </tr>
+          <tr>
+            <td>Sàbat</td>
+            <td>Setè dia de la setmana (dissabte), jornada sagrada de descans obligatori consagrada a Déu.</td>
+          </tr>
+          <tr>
+            <td>Sinagoga</td>
+            <td>Lloc local de reunió, oració, lectura de la Torà i escola per als nens jueus.</td>
+          </tr>
+          <tr>
+            <td>Debir (Sant dels Sants)</td>
+            <td>La cambra més interior i sagrada del Temple de Jerusalem, buida al Segle I, on entrava només el Summe Sacerdot.</td>
+          </tr>
+          <tr>
+            <td>Mikveh</td>
+            <td>Bany ritual d'aigua corrent utilitzat per als lavatoris de purificació espiritual.</td>
+          </tr>
+          <tr>
+            <td>Pessah (Pasqua)</td>
+            <td>Festa de pelegrinatge primaveral que commemora l'alliberament de l'esclavitud d'Egipte.</td>
+          </tr>
+          <tr>
+            <td>Sukkot (Tabernacles)</td>
+            <td>Festa de tardor que recorda els 40 anys d'itinerància pel desert en cabanes de branques.</td>
+          </tr>
+          <tr>
+            <td>Tova</td>
+            <td>Material de construcció tradicional fet de maons d'argila i palla assecats al sol.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 2</span>
+          <span>· La societat palestina en temps de Jesús</span>
+        </div>
+        <span class="footer-page-num">11</span>
+      </footer>
+    </div>
+  </section>
+  <!-- =========================================================
+       PAGINA 12: 8. BIBLIOGRAFIA DE REFERENCIA + COLOFO I TRANSPARENCIA IA
+       ========================================================= -->
+  <section class="page" id="sec-8">
+    <div class="wc-page-bg bg-wc-8"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">Bibliografia</span>
+      </header>
+
+      <div class="section-banner" style="margin-bottom: 2.5mm; padding: 2.8mm 5mm;">
+        <div class="section-banner-left">
+          <h2 class="section-main-title">Bibliografia</h2>
+        </div>
+        <span class="section-num-watermark">08</span>
+      </div>
+
+      <div class="biblio-wrap">
+        <div>
+
+          <div class="biblio-columns">
+            <div class="biblio-entry"><strong>Balancin, M. E., Storniolo, I., &amp; Bortolini, J.</strong> (2005). <em>Guia de leitura aos mapas da B&iacute;blia</em>. Editora Paulus.</div>
+            <div class="biblio-entry"><strong>Camacho, F., &amp; Mateos, J.</strong> (1992). <em>Jesus e a sociedade de seu tempo</em>. Editora Paulus.</div>
+            <div class="biblio-entry"><strong>Crossan, J. D., &amp; Reed, J. L.</strong> (2001). <em>Jes&uacute;s desenterrado: El Evangelio bajo la lupa de la arqueolog&iacute;a</em>. Editorial Cr&iacute;tica.</div>
+            <div class="biblio-entry"><strong>Cursilho Piracicaba.</strong> (2018, 5 de febrer). <em>Aula 05/02/18: Grupos hebraicos</em>. Cursilho Piracicaba.</div>
+            <div class="biblio-entry"><strong>Echegaray, H.</strong> (1982). <em>A pr&aacute;tica de Jesus</em>. Editora Vozes.</div>
+            <div class="biblio-entry"><strong>Haddad, P.</strong> (2016). <em>Jesus fala com Israel: Uma leitura judaica das par&aacute;bolas de Jesus</em>. Editora Fons Sapientiae.</div>
+            <div class="biblio-entry"><strong>Herca, J.</strong> (2025). <em>Jerusal&eacute;n en tiempos de Jes&uacute;s</em>. Buscando a Jes&uacute;s / Urantiapedia.</div>
+            <div class="biblio-entry"><strong>Jerem&iacute;as, J.</strong> (1977). <em>Jerusal&eacute;n en tiempos de Jes&uacute;s: Investigaciones sobre la historia social de la &eacute;poca del Nuevo Testamento</em>. Ediciones Cristiandad.</div>
+            <div class="biblio-entry"><strong>Lima, W.</strong> (2015, 19 de mar&ccedil;). <em>Os principais grupos religiosos da &eacute;poca de Jesus</em>. Revista Adventista.</div>
+            <div class="biblio-entry"><strong>Logos Conservador.</strong> (2022). <em>Seitas judaicas nos tempos de Jesus: Quem eram os fariseus, saduceus e herodianos?</em> [V&iacute;deo]. YouTube.</div>
+            <div class="biblio-entry"><strong>Lohse, E.</strong> (2000). <em>Contexto e ambiente do Novo Testamento</em>. Edi&ccedil;&otilde;es Paulinas.</div>
+            <div class="biblio-entry"><strong>Otzen, B.</strong> (2003). <em>O juda&iacute;smo na Antiguidade: A hist&oacute;ria pol&iacute;tica e as correntes religiosas de Alexandre Magno at&eacute; o imperador Adriano</em>. Edi&ccedil;&otilde;es Paulinas.</div>
+            <div class="biblio-entry"><strong>Pontif&iacute;cia Comiss&atilde;o B&iacute;blica.</strong> (2002). <em>O povo judeu e suas Sagradas Escrituras na B&iacute;blia Crist&atilde;</em>. (Documentos da Igreja, 8). Edi&ccedil;&otilde;es Paulinas.</div>
+            <div class="biblio-entry"><strong>Saldarini, A. J.</strong> (2005). <em>Os Fariseus, Escribas e Saduceus na Sociedade Palestinense: Uma abordagem sociol&oacute;gica</em>. Edi&ccedil;&otilde;es Paulinas.</div>
+            <div class="biblio-entry"><strong>Saulnier, C., &amp; Rolland, B.</strong> (1983). <em>A Palestina no tempo de Jesus</em>. Edi&ccedil;&otilde;es Paulinas.</div>
+            <div class="biblio-entry"><strong>Schubert, K.</strong> (1985). <em>Os partidos religiosos hebraicos da &eacute;poca neotestament&aacute;ria</em>. Edi&ccedil;&otilde;es Paulinas.</div>
+            <div class="biblio-entry"><strong>Sievers, J., &amp; Levine, A.-J.</strong> (Eds.). (2021). <em>The Pharisees</em>. Wm. B. Eerdmans Publishing.</div>
+            <div class="biblio-entry"><strong>Silva, R. S. da.</strong> (2023). Os quatro movimentos judaicos do per&iacute;odo do final do Segundo Templo: Fariseus, saduceus, ess&ecirc;nios e zelotes. <em>RevistaFT</em>, 27(124).</div>
+            <div class="biblio-entry"><strong>Vermes, G.</strong> (1996). <em>Jesus e o mundo do juda&iacute;smo</em>. Edi&ccedil;&otilde;es Loyola.</div>
+          </div>
+        </div>
+
+        <!-- Colofo de Copyright + Declaracio de Transparencia d'Us de la IA (Nivell IRIS 3) -->
+        <div class="colophon-iris-box" style="margin-top: 2.5mm;">
+          <div class="colophon-top-row">
+            <div class="colophon-logos">
+              <img src="img/logo_crm.jpg" alt="Logotip CRM carlespd@outlook.com" class="colophon-crm-logo">
+              <img src="img/cc_by_sa.jpg" alt="CC BY-SA 4.0" class="colophon-cc-logo">
+            </div>
+            <div class="colophon-author-info">
+              <strong>&copy; 2026 Carles Maria Rivas</strong> &middot; Correu de refer&egrave;ncia: <strong>carlespd@outlook.com</strong><br>
+              Col&middot;lecci&oacute; <em>&laquo;Jes&uacute;s de Natzaret&raquo;</em> &middot; N&uacute;mero 2: <em>La societat palestina en temps de Jes&uacute;s</em> &middot; Els continguts educatius tenen la llic&egrave;ncia <strong>CC BY-SA 4.0</strong>.
+            </div>
+          </div>
+          <div class="colophon-iris-text">
+            <span class="iris-badge">Transpar&egrave;ncia IA &middot; Nivell IRIS 3</span>
+            <strong>Declaraci&oacute; de transpar&egrave;ncia d'&uacute;s de la IA:</strong> Aquest material ha estat elaborat amb el suport d'aplicacions d'Intel&middot;lig&egrave;ncia Artificial Generativa, especialment Google Gemini i Microsoft Copilot, per a estructurar continguts, esborranys i dissenyar imatges (Nivell IRIS 3). El contingut ha estat sotm&egrave;s a revisi&oacute; cr&iacute;tica exhaustiva, adaptaci&oacute; curricular i verificaci&oacute; de fonts per part de l'autor.
+          </div>
+        </div>
+      </div>
+
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jes&uacute;s de Natzaret</span>
+          <span class="footer-issue-pill">N&uacute;m. 2</span>
+          <span>&middot; La societat palestina en temps de Jes&uacute;s</span>
+        </div>
+        <span class="footer-page-num">12</span>
+      </footer>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="edtech-app-footer">
+    <div>
+      <strong>© 2026 Carles Maria Rivas</strong> (carlespd@outlook.com) · Col·lecció «Jesús de Natzaret» · Llicència <strong>CC BY-SA 4.0</strong> · Transparència IA Nivell IRIS 3
+    </div>
+    <button type="button" id="btn-config-docent" class="edtech-btn-docent" hidden>
+      <i data-lucide="settings" style="width:14px;height:14px;"></i>
+      <span>Configuració Docent (Vincular Google Sheet)</span>
+    </button>
+  </footer>
+
+  <div class="edtech-drawer-backdrop" id="edtech-drawer-backdrop"></div>
+
+  <aside class="edtech-drawer" id="edtech-drawer" role="dialog" aria-modal="false" aria-hidden="true" aria-labelledby="drawer-act-title">
+    <div class="edtech-drawer-header">
+      <div>
+        <div class="edtech-drawer-badge" id="drawer-act-badge">Activitat interactiva</div>
+        <h2 class="edtech-drawer-title" id="drawer-act-title">Títol de l'activitat</h2>
+        <p class="edtech-drawer-subtitle" id="drawer-act-subtitle"></p>
+      </div>
+      <button type="button" id="edtech-drawer-close" class="edtech-drawer-close" aria-label="Tancar panell lateral">
+        <i data-lucide="x" style="width:18px;height:18px;"></i>
+      </button>
+    </div>
+
+    <div class="edtech-drawer-body" id="edtech-drawer-body"></div>
+
+    <div class="edtech-drawer-footer">
+      <div class="edtech-drawer-score-banner" id="drawer-score-banner" style="display:none;"></div>
+      <div class="edtech-drawer-actions">
+        <button type="button" id="edtech-drawer-back" class="edtech-btn-secondary">
+          <i data-lucide="arrow-left" style="width:15px;height:15px;"></i>
+          <span>Tornar al dossier</span>
+        </button>
+        <button type="button" id="edtech-drawer-check" class="edtech-btn-primary">
+          <i data-lucide="check-circle-2" style="width:16px;height:16px;"></i>
+          <span>Desar i comprovar activitat</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="edtech-lightbox" id="edtech-lightbox" hidden>
+    <button type="button" id="edtech-lightbox-close" class="edtech-lightbox-close">Tancar (Esc)</button>
+    <img id="edtech-lightbox-img" src="" alt="">
+    <p id="edtech-lightbox-cap" class="edtech-lightbox-caption"></p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

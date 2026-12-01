@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Carles Maria Rivas (carlespd@outlook.com)">
+  <meta name="copyright" content="© 2026 Carles Maria Rivas (carlespd@outlook.com) · Llicència Creative Commons Atribució-CompartirIgual 4.0 Internacional (CC BY-SA 4.0)">
+  <meta name="description" content="Dossier didàctic d'exploració orogràfica, hidrogràfica i climàtica de la Palestina del segle I per a 3r d'ESO (Col·lecció Jesús de Natzaret, Número 1). Llicència CC BY-SA 4.0.">
+  <meta name="keywords" content="Jesús de Natzaret, Palestina, Segle I, Geografia física, Orografia, Hidrografia, Galilea, Samaria, Judea, Jerusalem, Mar Morta, Riu Jordà, Llac de Genesaret, Hermon, Via Maris, Religió ESO">
+  <meta name="dcterms.rights" content="© 2026 Carles Maria Rivas (carlespd@outlook.com) · Llicència CC BY-SA 4.0">
+  <title>Jesús de Natzaret · Núm. 1 — El País de Jesús: Geografia física i regional de Palestina al segle I — App Interactiva</title>
+  <script>
+    window.tailwind = { config: { corePlugins: { preflight: false } } };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css">
+  <script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="edtech-topbar" role="banner">
+    <div class="edtech-topbar-inner">
+      <div class="edtech-brand">
+        <a href="../index.html" id="edtech-back-portal" class="edtech-icon-btn" title="Tornar al portal de la col·lecció" style="text-decoration:none;margin-right:4px;"><i data-lucide="layout-grid" style="width:14px;height:14px;"></i><span>Col·lecció</span></a>
+        <img src="img/logo_crm.jpg" alt="CRM" class="edtech-brand-logo">
+        <div class="edtech-brand-text">
+          <span class="edtech-brand-kicker">Col·lecció «Jesús de Natzaret» · App Interactiva</span>
+          <span class="edtech-brand-title">Núm. 1 · El País de Jesús</span>
+        </div>
+      </div>
+
+      <div class="edtech-student-form">
+        <div class="edtech-input-wrap edtech-email-wrap" id="wrap-email">
+          <label for="inp-email"><i data-lucide="mail" style="width:13px;height:13px;"></i> Correu</label>
+          <input type="email" id="inp-email" class="email-input" placeholder="alumne@centre.cat" autocomplete="email" required>
+          <button type="button" id="edtech-btn-autoid" class="edtech-autoid-btn" title="Obtenir correu automàticament de Google Classroom / Workspace">
+            <span id="edtech-autoid-label">Classroom</span>
+          </button>
+        </div>
+        <div class="edtech-input-wrap" id="wrap-alumne">
+          <label for="inp-alumne"><i data-lucide="user" style="width:13px;height:13px;"></i> Nom i Cognoms</label>
+          <input type="text" id="inp-alumne" placeholder="Nom i cognoms" autocomplete="name" required>
+        </div>
+        <div class="edtech-input-wrap" id="wrap-grup">
+          <label for="inp-grup"><i data-lucide="users" style="width:13px;height:13px;"></i> Grup</label>
+          <input type="text" id="inp-grup" class="short-input" placeholder="Ex: Grup A" required>
+        </div>
+      </div>
+
+      <div class="edtech-progress-zone">
+        <div class="edtech-progress-pill">
+          <div class="edtech-progress-text">
+            <span id="edtech-progress-label">0/6 activitats completades</span>
+            <span id="edtech-progress-pct">0%</span>
+          </div>
+          <div class="edtech-progress-track">
+            <div class="edtech-progress-fill" id="edtech-progress-fill"></div>
+          </div>
+        </div>
+
+        <select id="edtech-jump-select" class="edtech-jump-select" aria-label="Anar directament a una activitat">
+          <option value="">Saltar a activitat...</option>
+        </select>
+
+        <button type="button" id="edtech-btn-sound" class="edtech-icon-btn" title="Activar o silenciar efectes de so" aria-label="Efectes de so">
+          <i data-lucide="volume-2" style="width:15px;height:15px;"></i>
+        </button>
+
+        <button type="button" id="edtech-btn-tour" class="edtech-icon-btn" title="Visita guiada per l'aplicació" aria-label="Visita guiada">
+          <i data-lucide="compass" style="width:15px;height:15px;"></i>
+          <span>Guia</span>
+        </button>
+
+        <button type="button" id="edtech-btn-submit" class="edtech-btn-submit">
+          <i data-lucide="send" style="width:14px;height:14px;"></i>
+          <span>Finalitzar i Enviar Respostes</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="edtech-pages-wrap">
+
+
+  <!-- =========================================================
+       PÀGINA 1: PORTADA DE COL·LECCIÓ (JESÚS DE NATZARET · NÚM. 1)
+       ========================================================= -->
+  <section class="page cover-page" id="sec-portada">
+    <div class="cover-art-bleed">
+      <img src="img/docx_media_image1.jpg" alt="El País de Jesús: Geografia física de Palestina al segle I" class="cover-bg">
+      <div class="cover-overlay"></div>
+      <div class="cover-wc-wash"></div>
+    </div>
+
+    <div class="cover-content">
+      <div>
+        <div class="cover-masthead">
+          <div class="cover-collection-brand">
+            <span class="cover-collection-label">Col·lecció didàctica d'història bíblica</span>
+            <span class="cover-collection-name">Jesús de Natzaret</span>
+          </div>
+          <div class="cover-issue-badge">
+            <span class="cover-issue-label">Revista</span>
+            <span class="cover-issue-number">Núm. 1</span>
+          </div>
+        </div>
+
+        <div class="cover-title-block">
+          <div class="cover-kicker">Geografia física · Orografia · Hidrografia · Clima</div>
+          <h1 class="cover-main-heading">
+            El País de Jesús
+            <span>Geografia física de Palestina</span>
+          </h1>
+          <div class="cover-divider"></div>
+          <p class="cover-subtitle">
+            Dossier didàctic d'exploració orogràfica, hidrogràfica i climàtica de la Palestina del segle I
+          </p>
+          <div class="cover-author-credit">Carles Maria Rivas</div>
+          <div class="cover-pub-date">Novembre 2026</div>
+        </div>
+      </div>
+
+      <div class="cover-bottom">
+        <div class="cover-highlights-grid">
+          <div class="cover-hl-item">
+            <span class="cover-hl-num">01</span>
+            <span class="cover-hl-title">Terra de contrasts</span>
+            <span class="cover-hl-desc">Dels cims nevats de l'Hermon (2.760 m) fins a la fossa tectònica de la Mar Morta (-430 m).</span>
+          </div>
+          <div class="cover-hl-item">
+            <span class="cover-hl-num">02</span>
+            <span class="cover-hl-title">Galilea i Samaria</span>
+            <span class="cover-hl-desc">La vall fèrtil del nord, el llac de Genesaret (-210 m) i la fractura històrica samaritana.</span>
+          </div>
+          <div class="cover-hl-item">
+            <span class="cover-hl-num">03</span>
+            <span class="cover-hl-title">Judea i el Riu Jordà</span>
+            <span class="cover-hl-desc">La serralada calcària, Jerusalem, el Segon Temple i l'espina dorsal hídrica del país.</span>
+          </div>
+          <div class="cover-hl-item">
+            <span class="cover-hl-num">04</span>
+            <span class="cover-hl-title">Clima i Quadern Gràfic</span>
+            <span class="cover-hl-desc">Estacions, vents del desert (sherquijje i khamsin), taula comparativa i atles il·lustrat.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 2: ÍNDEX DE CONTINGUTS I EL NOM DE LA TERRA
+       ========================================================= -->
+  <section class="page" id="sec-sumari">
+    <div class="wc-page-bg bg-wc-1"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">Índex de continguts · El nom de la terra</span>
+      </header>
+
+      <div class="p2-grid">
+        <!-- Columna esquerra: Índex de continguts navegable + Mapa Mediterrània -->
+        <aside class="toc-panel" style="padding: 3.4mm 3.8mm;">
+          <div>
+            <div class="toc-header" style="padding-bottom: 1.5mm; margin-bottom: 1.8mm;">
+              <h2 class="toc-title" style="font-size: 12pt;">Índex de continguts</h2>
+            </div>
+
+            <ul class="toc-list" style="gap: 1.45mm;">
+              <li class="toc-item" style="padding-bottom: 1.15mm;">
+                <a href="#sec-portada" class="toc-link">
+                  <span class="toc-num">00</span>
+                  <span class="toc-name">Portada: El País de Jesús</span>
+                  <span class="toc-page">1</span>
+                </a>
+              </li>
+
+              <li class="toc-item" style="padding-bottom: 1.15mm;">
+                <a href="#sec-sumari" class="toc-link">
+                  <span class="toc-num">•</span>
+                  <span class="toc-name">El nom (Canaan, Israel, Palestina)</span>
+                  <span class="toc-page">2</span>
+                </a>
+              </li>
+
+              <li class="toc-item" style="padding-bottom: 1.15mm;">
+                <a href="#sec-1" class="toc-link">
+                  <span class="toc-num">01</span>
+                  <span class="toc-name">1. Un territori petit de contrasts gegants</span>
+                  <span class="toc-page">3</span>
+                </a>
+              </li>
+
+              <li class="toc-item" style="padding-bottom: 1.15mm;">
+                <a href="#sec-2" class="toc-link">
+                  <span class="toc-num">02</span>
+                  <span class="toc-name">2. Galilea: La vall fèrtil del nord i el llac de la vida</span>
+                  <span class="toc-page">4</span>
+                </a>
+              </li>
+
+              <li class="toc-item" style="padding-bottom: 1.15mm;">
+                <a href="#sec-3" class="toc-link">
+                  <span class="toc-num">03</span>
+                  <span class="toc-name">3. Samaria: Centralitat muntanyosa i fissura històrica</span>
+                  <span class="toc-page">5</span>
+                </a>
+              </li>
+
+              <li class="toc-item" style="padding-bottom: 1.15mm;">
+                <a href="#sec-4" class="toc-link">
+                  <span class="toc-num">04</span>
+                  <span class="toc-name">4. Judea: La serralada àrida, la Ciutat Santa i la Mar Morta</span>
+                  <span class="toc-page">6</span>
+                </a>
+              </li>
+
+              <li class="toc-item" style="padding-bottom: 1.15mm;">
+                <a href="#sec-5" class="toc-link">
+                  <span class="toc-num">05</span>
+                  <span class="toc-name">5. El Riu Jordà i la fossa tectònica: L'espina dorsal d'aigua</span>
+                  <span class="toc-page">7</span>
+                </a>
+              </li>
+
+              <li class="toc-item" style="padding-bottom: 1.15mm;">
+                <a href="#sec-6" class="toc-link">
+                  <span class="toc-num">06</span>
+                  <span class="toc-name">6. Clima, vents i vegetació en temps de Jesús</span>
+                  <span class="toc-page">7</span>
+                </a>
+              </li>
+
+              <li class="toc-item" style="padding-bottom: 1.15mm;">
+                <a href="#sec-7" class="toc-link">
+                  <span class="toc-num">07</span>
+                  <span class="toc-name">7. Taula comparativa de les regions</span>
+                  <span class="toc-page">8</span>
+                </a>
+              </li>
+
+              <li class="toc-item" style="padding-bottom: 1.15mm;">
+                <a href="#sec-8" class="toc-link">
+                  <span class="toc-num">08</span>
+                  <span class="toc-name">8. Glossari didàctic</span>
+                  <span class="toc-page">9</span>
+                </a>
+              </li>
+
+              <li class="toc-item" style="padding-bottom: 1.15mm;">
+                <a href="#sec-9" class="toc-link">
+                  <span class="toc-num">09</span>
+                  <span class="toc-name">9. Resum gràfic: El Quadern de Camp (S. I dC)</span>
+                  <span class="toc-page">10–12</span>
+                </a>
+              </li>
+
+              <li class="toc-item">
+                <a href="#sec-10" class="toc-link">
+                  <span class="toc-num">10</span>
+                  <span class="toc-name">10. Bibliografia</span>
+                  <span class="toc-page">13</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="comic-slide-card" style="padding: 1.8mm 2mm; margin-top: 2mm;">
+            <div class="comic-slide-top" style="margin-bottom: 1mm; padding-bottom: 0.8mm;">
+              <div class="comic-slide-top-left">
+                <span class="comic-slide-badge indigo" style="font-size: 6pt; padding: 0.25mm 1.5mm;">Situació</span>
+                <span class="comic-slide-title" style="font-size: 7.2pt;">Conca de la Mediterrània</span>
+              </div>
+            </div>
+            <img src="img/docx_media_image2.jpg" alt="Conca de la Mediterrània" style="width: 100%; height: 34mm; object-fit: contain; background: #FFFFFF;">
+            <p class="comic-caption" style="font-size: 6.5pt; line-height: 1.25; margin-top: 1mm; padding-top: 0.8mm;">
+              <strong>Cruïlla d'imperis:</strong> Situació de Palestina a l'extrem oriental de la Mediterrània.
+            </p>
+          </div>
+        </aside>
+
+        <!-- Columna dreta: Secció "El nom" + Mapes verticals en proporció natural -->
+        <div style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div class="section-banner" style="padding: 3mm 4.8mm; margin-bottom: 3mm;">
+              <div class="section-banner-left">
+                <span class="section-kicker">Marc geogràfic i denominacions històriques</span>
+                <h2 class="section-main-title">El nom</h2>
+              </div>
+              <span class="section-num-watermark">00</span>
+            </div>
+
+            <p class="drop-cap" style="font-size: 8.65pt; line-height: 1.44; margin-bottom: 2.2mm;">
+              El país on va viure Jesús, nosaltres el podem anomenar <strong>Terra Santa</strong>, però al llarg de la història ha rebut denominacions diverses. Abans d'instal·lar-s'hi els hebreus que havien sortit d'Egipte aquella terra era coneguda amb el nom de <strong>Canaan</strong> i els seus habitants eren anomenats cananeus. Era un conjunt de ciutats sotmeses a la influència d'Egipte. La Bíblia l'anomena sovint <strong>terra d'Israel</strong>. Era el nom que també designava el patriarca Jacob i que serví per designar tot el conjunt del poble de Déu. Més tard, els grecs l'anomenaren <strong>Palestina</strong>, que vol dir país dels filisteus (poble guerrer que antigament s'havia instal·lat a la zona costanera). Aquest nom va ser utilitzat fins a la creació de l'actual estat jueu, el 1948, per al qual van adoptar el nom d'Israel.
+            </p>
+
+            <p style="font-size: 8.65pt; line-height: 1.44; margin-bottom: 2.8mm;">
+              Palestina o la terra d'Israel és la franja costanera que s'estén des del Líban fins a Egipte. Confina al nord amb la muntanya de <strong>l'Hermon</strong> (2.760 m) i al sud amb el desert del <strong>Nègueb</strong>, que s'estén cap a la península del Sinaí.
+            </p>
+          </div>
+
+          <!-- Parell de mapes verticals (image3.png 563x1024 i image5.png 776x1024) en la seva proporció exacta sense barres blanques ni retalls -->
+          <div style="display: grid; grid-template-columns: 0.84fr 1.16fr; gap: 3.5mm; align-items: stretch;">
+            <div class="comic-slide-card" style="padding: 2mm 2.2mm; justify-content: space-between;">
+              <div class="comic-slide-top" style="margin-bottom: 1mm; padding-bottom: 0.8mm;">
+                <div class="comic-slide-top-left">
+                  <span class="comic-slide-badge olive" style="font-size: 6.2pt; padding: 0.3mm 1.6mm;">Mapa físic</span>
+                  <span class="comic-slide-title" style="font-size: 7.4pt;">Relleu i comarques</span>
+                </div>
+              </div>
+              <img src="img/docx_media_image3.jpg" alt="Mapa físic de Palestina a l'Antic Testament" style="width: 100%; height: 80mm; object-fit: contain; background: #FAF6EE;">
+              <p class="comic-caption" style="font-size: 6.65pt; line-height: 1.26;">
+                <strong>Relleu físic de Palestina:</strong> La franja costanera, la serralada central i la depressió del Jordà.
+              </p>
+            </div>
+
+            <div class="comic-slide-card" style="padding: 2mm 2.2mm; justify-content: space-between;">
+              <div class="comic-slide-top" style="margin-bottom: 1mm; padding-bottom: 0.8mm;">
+                <div class="comic-slide-top-left">
+                  <span class="comic-slide-badge" style="font-size: 6.2pt; padding: 0.3mm 1.6mm;">Mapa polític</span>
+                  <span class="comic-slide-title" style="font-size: 7.4pt;">Regions en temps de Jesús</span>
+                </div>
+              </div>
+              <img src="img/docx_media_image5.jpg" alt="Palestina: El País de Jesús (Mapa de les regions i ciutats)" style="width: 100%; height: 80mm; object-fit: contain; background: #FAF6EE;">
+              <p class="comic-caption" style="font-size: 6.65pt; line-height: 1.26;">
+                <strong>Palestina en temps de Jesús:</strong> Galilea, Samaria, Judea, Idumea, Perea i la Decàpolis.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 1</span>
+          <span>· El País de Jesús: Geografia física de Palestina</span>
+        </div>
+        <span class="footer-page-num">2</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 3: 1. UN TERRITORI PETIT DE CONTRASTS GEGANTS
+       ========================================================= -->
+  <section class="page" id="sec-1">
+    <div class="wc-page-bg bg-wc-2"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">1. Un territori petit de contrasts gegants</span>
+      </header>
+
+      <div class="section-banner" style="padding: 3.2mm 5.2mm; margin-bottom: 3.2mm;">
+        <div class="section-banner-left">
+          <span class="section-kicker">Dimensions, límits i secció transversal d'Oest a Est</span>
+          <h2 class="section-main-title">1. Un territori petit de contrasts gegants</h2>
+        </div>
+        <span class="section-num-watermark">01</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-bottom: 3.2mm; align-items: start;">
+        <div>
+          <p class="drop-cap" style="font-size: 8.4pt; line-height: 1.42; margin-bottom: 2mm;">
+            T'imagines un lloc on puguis passar en menys d'un dia de caminada des de cims de gairebé 3.000 metres coberts de neu fins al punt més profund i asfixiant de la superfície del planeta Terra? Això no és una llegenda de fantasia ni el decorat d'una pel·lícula d'aventures: és la franja de terra on va néixer, caminar i predicar Jesús de Natzaret fa exactament dos mil·lennis. Coneguda al llarg dels segles com <strong>Canaan</strong>, <strong>terra d'Israel</strong>, <strong>Terra Santa</strong> o <strong>Palestina</strong> (nom d'origen grec derivat dels filisteus que habitaven la costa), aquesta petita franja del Llevant mediterrani actuava com un pont orogràfic i comercial decisiu entre les grans potències de l'Antiguitat: Egipte al sud, Síria i Mesopotàmia al nord i l'Imperi Romà a l'oest.
+          </p>
+          <p style="font-size: 8.4pt; line-height: 1.42; margin-bottom: 2mm;">
+            Si observem les seves dimensions, Palestina és un país sorprenentment petit. Té la forma d'un quadrilàter d'uns <strong>250 quilòmetres de llargada</strong> de nord a sud, amb una amplada que varia des dels amb prou feines <strong>40 km al nord fins als 140 km al sud</strong>. La seva superfície total és d'uns <strong>25.000 km²</strong> (perquè us feu una idea, és força més petita que Catalunya, que en té uns 41.000 km²). Tanmateix, en aquest espai tan reduït s'hi concentren una varietat de paisatges, climes i relleus que deixaven bocabadats els mateixos viatgers romans.
+          </p>
+          <p style="font-size: 8.4pt; line-height: 1.42; margin-bottom: 0;">
+            Si féssim un tall transversal a l'alçada de Jerusalem, viatjant des de les onades del Mar Mediterrani cap a l'est fins a les terres de Transjordània, creuaríem quatre grans franges o regions topogràfiques paral·leles:
+          </p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 2mm;">
+          <div class="groups-grid" style="gap: 1.6mm;">
+            <div class="group-card indigo" style="padding: 1.7mm 2.8mm;">
+              <div class="group-card-title"><span>1. Les Planes Costaneres Mediterrànies</span><span style="font-size: 6.8pt; color: var(--wc-indigo);">Oest · 0 m</span></div>
+              <p style="font-size: 7.8pt; line-height: 1.32;">Una franja sorrenca i fèrtil a la vorera del mar, on se situaven ports rics com <strong>Cesarea Marítima</strong> i <strong>Jaffa</strong>.</p>
+            </div>
+
+            <div class="group-card gold" style="padding: 1.7mm 2.8mm;">
+              <div class="group-card-title"><span>2. La Serralada Central de Muntanyes</span><span style="font-size: 6.8pt; color: var(--wc-ochre-deep);">Centre · +750 a +1.027 m</span></div>
+              <p style="font-size: 7.8pt; line-height: 1.32;">L'espina dorsal de la nació d'Israel. Una fita rocosa que baixa des de les muntanyes de Galilea al nord, passa pels turons de Samaria al centre, i s'alça a la regió desèrtica i muntanyosa de Judea al sud (amb cims com <strong>Hebron a 1.027 m</strong> i <strong>Jerusalem a 750–800 m</strong>).</p>
+            </div>
+
+            <div class="group-card crimson" style="padding: 1.7mm 2.8mm;">
+              <div class="group-card-title"><span>3. La Depressió del Riu Jordà i la Mar Morta</span><span style="font-size: 6.8pt; color: var(--wc-crimson);">Fossa · -210 a -430 m</span></div>
+              <p style="font-size: 7.8pt; line-height: 1.32;">La fossa tectònica més profunda del planeta. El Riu Jordà neix als peus de <strong>l'Hermon</strong>, travessa el <strong>Llac de Genesaret (-210 m)</strong> i descendeix fins a la <strong>Mar Morta</strong>, situada a uns <strong>-430 metres</strong> sota el nivell del mar.</p>
+            </div>
+
+            <div class="group-card olive" style="padding: 1.7mm 2.8mm;">
+              <div class="group-card-title"><span>4. L'Altiplà de Transjordània</span><span style="font-size: 6.8pt; color: var(--wc-olive);">Est · Altiplans</span></div>
+              <p style="font-size: 7.8pt; line-height: 1.32;">Les altures situades a l'est del Jordà, on s'estenien <strong>Perea</strong> i la lliga de ciutats grecoromanes de la <strong>Decàpolis</strong>.</p>
+            </div>
+          </div>
+
+          <div class="wc-callout" style="padding: 2.2mm 3.2mm;">
+            <div class="callout-title" style="font-size: 8pt; margin-bottom: 0.8mm;">⛰️ El Tall Transversal d'Oest a Est</div>
+            <p style="font-size: 7.65pt; line-height: 1.32; margin-bottom: 0;">
+              Infografia en 3D on es mostra visualment el contrast dramàtic d'altituds: des de les platges del Mediterrani, pujant cap als 800 metres de Jerusalem i caient en picat fins als 430 metres sota el nivell del mar a la Mar Morta.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Infografia a pàgina completa en horitzontal per a màxima llegibilitat dels rètols -->
+      <div class="comic-slide-card" style="margin-top: auto; padding: 2.2mm 2.8mm;">
+        <div class="comic-slide-top">
+          <div class="comic-slide-top-left">
+            <span class="comic-slide-badge indigo">Infografia 3D</span>
+            <span class="comic-slide-title">Perfil Topogràfic de la Terra de Jesús: Tall Transversal d'Oest a Est</span>
+          </div>
+          <span class="comic-slide-era">0 m (Mediterrani) → +800 m (Jerusalem) → -430 m (Mar Morta)</span>
+        </div>
+        <img src="img/docx_media_image4.jpg" alt="Perfil Topogràfic de la Terra de Jesús: Tall Transversal d'Oest a Est" style="width: 100%; height: 93mm; object-fit: contain; background: #FAF6EE;">
+        <p class="comic-caption">
+          <strong>Secció orogràfica d'Oest a Est:</strong> Observa com en menys de 80 km en línia recta el relleu puja des del nivell del mar fins als cims de Judea i es desploma més de 1.200 metres fins a la fossa tectònica de la Mar Morta.
+        </p>
+      </div>
+
+      
+      <div class="edtech-trigger-slot" data-activity-id="act-1"></div>
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 1</span>
+          <span>· 1. Un territori petit de contrasts gegants</span>
+        </div>
+        <span class="footer-page-num">3</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 4: 2. GALILEA: LA VALL FÈRTIL DEL NORD I EL LLAC DE LA VIDA
+       ========================================================= -->
+  <section class="page" id="sec-2">
+    <div class="wc-page-bg bg-wc-4"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">2. Galilea: La vall fèrtil del nord i el llac de la vida</span>
+      </header>
+
+      <div class="section-banner olive" style="padding: 3.2mm 5.2mm; margin-bottom: 3.2mm;">
+        <div class="section-banner-left">
+          <span class="section-kicker">La regió septentrional · Escenari de la infància i vida pública de Jesús</span>
+          <h2 class="section-main-title">2. Galilea: La vall fèrtil del nord i el llac de la vida</h2>
+        </div>
+        <span class="section-num-watermark">02</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 72mm 1fr; gap: 5mm; flex: 1; align-items: stretch;">
+        <!-- Columna esquerra: Text íntegre de Galilea + Callout -->
+        <div style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <p class="drop-cap" style="font-size: 8.35pt; line-height: 1.42; margin-bottom: 2.2mm;">
+              Imagina un paisatge verd, verdíssim, xop de rosada al matí, on els turons estan coberts de terrasses d'oliveres, vinyes, camps de blat i figueres. Això és <strong>Galilea</strong>, la regió septentrional de Palestina on Jesús va passar la seva infància i on va desenvolupar la major part de la seva vida pública. Assentada als peus dels estreps de les muntanyes del Líban i dominada al nord per la majestuosa figura del <strong>Mont Hermon (2.760 m)</strong>, Galilea era la zona més rica, amb més aigua i més agrícola de tot el país.
+            </p>
+            <p style="font-size: 8.35pt; line-height: 1.42; margin-bottom: 2.2mm;">
+              El cor bategant de Galilea era el seu impressionant llac d'aigua dolça, conegut indistintament com a <strong>Llac de Genesaret</strong>, <strong>Mar de Galilea</strong> o <strong>Mar de Tiberíades</strong>. Aquest llac fa uns <strong>21 km de nord a sud</strong> i té una amplada màxima de <strong>12 km</strong>, trobant-se integrat en la fossa tectònica a uns <strong>210 metres sota el nivell del mar Mediterrani</strong>. Envoltat de muntanyes suaus, el llac patia tempestes imprevisibles quan els vents freds baixaven de cop des dels cims de l'Hermon i xocaven contra l'aire càlid i humit de la fossa del llac.
+            </p>
+            <p style="font-size: 8.35pt; line-height: 1.42; margin-bottom: 0;">
+              En temps de Jesús, Galilea tenia una població estimada d'uns <strong>300.000 habitants</strong>. Era una zona plena de vida pesquera i agrària. A la part muntanyenca hi havia pobles petits com <strong>Natzaret</strong> (que significa «mirador», un poblet de turó on va créixer Jesús), <strong>Canà</strong> («canyar») i <strong>Naïm</strong> («bonic»). A la vorera del llac hi havia ciutats pròsperes d'artesans i pescadors com <strong>Cafarnaüm</strong> (la ciutat d'adopció de Jesús), <strong>Betsaida</strong>, <strong>Corozaïm</strong> i la gran capital romana de <strong>Tiberíades</strong>. Degut a la seva proximitat amb rutes comercials internacionals com la <strong>Via Maris</strong>, Galilea acollia molts comerciants estrangers, per la qual cosa els jueus estrictes de Jerusalem l'anomenaven de forma despectiva <em>«Galilea dels Gentils»</em> (el mot gentil vol dir «no jueu» o pagà).
+            </p>
+          </div>
+
+          <div class="wc-callout olive" style="padding: 2.5mm 3.5mm; margin-top: 2mm;">
+            <div class="callout-title" style="color: var(--wc-olive); font-size: 8pt; margin-bottom: 1mm;">🌾 Clau geogràfica de Galilea</div>
+            <p style="font-size: 7.5pt; line-height: 1.32; margin-bottom: 0;">
+              <strong>• Altituds extremes:</strong> Del Mont Hermon (+2.760 m) i el Mont Tabor (+562 m) fins al Llac de Genesaret (-210 m).<br>
+              <strong>• Riquesa vital:</strong> Conreus mediterranis (blat, vinya i olivera), pesca abundant i pas de la <em>Via Maris</em>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Columna dreta: Les dues làmines panoràmiques 16:9 de Galilea a mida gran i sense retallar -->
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 3mm;">
+          <div class="comic-slide-card" style="padding: 2.2mm 2.6mm;">
+            <div class="comic-slide-top">
+              <div class="comic-slide-top-left">
+                <span class="comic-slide-badge olive">Panoràmica I</span>
+                <span class="comic-slide-title">Orografia de Galilea: Del Mont Hermon a Natzaret, Canà i Cafarnaüm</span>
+              </div>
+              <span class="comic-slide-era">Mont Hermon · 2.760 m</span>
+            </div>
+            <img src="img/docx_media_image6.jpg" alt="Panoràmica de Galilea: Mont Hermon, Natzaret, Canà de Galilea, Cafarnaüm i Llac de Galilea" style="width: 100%; height: 61mm; object-fit: contain; background: #FAF6EE;">
+            <p class="comic-caption">
+              <strong>El nord muntanyós i fèrtil:</strong> Des de les neus perpètues de l'Hermon (2.760 m) baixen les aigües que reguen les valls agrícoles de Natzaret i Canà fins al llac.
+            </p>
+          </div>
+
+          <div class="comic-slide-card" style="padding: 2.2mm 2.6mm;">
+            <div class="comic-slide-top">
+              <div class="comic-slide-top-left">
+                <span class="comic-slide-badge indigo">Panoràmica II</span>
+                <span class="comic-slide-title">El Mar de Tiberíades o Llac de Genesaret (-210 m)</span>
+              </div>
+              <span class="comic-slide-era">21 × 12 km · Aigua dolça</span>
+            </div>
+            <img src="img/docx_media_image7.jpg" alt="Galilea · Mar de Tiberíades: Llac de Genesaret (-210 m), Cafarnaüm, Planura de Genesaret i Muntanya de les Benaurances" style="width: 100%; height: 61mm; object-fit: contain; background: #FAF6EE;">
+            <p class="comic-caption">
+              <strong>La cubeta del Llac de Genesaret (-210 m):</strong> Envoltat per Cafarnaüm, la Planura de Genesaret i la Muntanya de les Benaurances, és l'escenari central del ministeri de Jesús.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="edtech-trigger-slot" data-activity-id="act-2"></div>
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 1</span>
+          <span>· 2. Galilea: La vall fèrtil del nord i el llac de la vida</span>
+        </div>
+        <span class="footer-page-num">4</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 5: 3. SAMARIA: CENTRALITAT MUNTANYOSA I FISSURA HISTÒRICA
+       ========================================================= -->
+  <section class="page" id="sec-3">
+    <div class="wc-page-bg bg-wc-5"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">3. Samaria: Centralitat muntanyosa i fissura històrica</span>
+      </header>
+
+      <div class="section-banner terracotta" style="padding: 3.2mm 5.2mm; margin-bottom: 3.2mm;">
+        <div class="section-banner-left">
+          <span class="section-kicker">La regió central · Entre Galilea al nord i Judea al sud</span>
+          <h2 class="section-main-title">3. Samaria: Centralitat muntanyosa i fissura històrica</h2>
+        </div>
+        <span class="section-num-watermark">03</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 5.5mm; margin-bottom: 3.5mm; align-items: start;">
+        <div>
+          <p class="drop-cap" style="font-size: 8.85pt; line-height: 1.48; margin-bottom: 2.5mm;">
+            A la zona central de Palestina, encaixada exactament entre Galilea al nord i Judea al sud, s'estenia la regió de <strong>Samaria</strong>. Orogràficament, és una terra d'un nivell urbà elevat, amb turons de relleu suau, valls agràries fèrtils i muntanyes emblemàtiques com el <strong>Mont Garizim (850 m)</strong> i el <strong>Mont Ebal</strong>.
+          </p>
+          <p style="font-size: 8.85pt; line-height: 1.48; margin-bottom: 0;">
+            Saps per què viatjar per Samaria era un motiu de grandíssima tensió en temps de Jesús? Els samaritans descendien de la barreja entre la població local i els colons estrangers enviats pels assiris l'any <strong>722 aC</strong>. Rebutjaven Jerusalem com a centre religiós i reconeixien únicament els cinc primers llibres de la Bíblia, el <strong>Pentateuc (la Torà)</strong>. Ells tenien el seu propi santuari a la muntanya de <strong>Garizim</strong>, a prop de la ciutat de <strong>Siquem</strong> i el pou de <strong>Sicar</strong>. Entre jueus i samaritans existia un odi profund i visceral: molts jueus galileus preferien donar una immensa volta creuant el riu Jordà per no haver de trepitjar sòl samarità!
+          </p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 2.2mm;">
+          <div class="wc-callout crimson" style="padding: 2.6mm 3.6mm;">
+            <div class="callout-title" style="font-size: 8.2pt; margin-bottom: 1mm;">🏛️ Geografia i història d'una frontera interior</div>
+            <p style="font-size: 7.8pt; line-height: 1.36; margin-bottom: 1.2mm;">
+              <strong>• El pas de Siquem i el Pou de Sicar:</strong> Encaixat entre el Mont Garizim (850 m) i el Mont Ebal, constituïa el nus de comunicacions de la serralada central i l'escenari del diàleg de Jesús amb la dona samaritana (Jn 4).
+            </p>
+            <p style="font-size: 7.8pt; line-height: 1.36; margin-bottom: 0;">
+              <strong>• La ruta alternativa per Perea:</strong> Per evitar l'hostilitat samaritana, nombroses caravanes de pelegrins galileus baixaven a la depressió del Jordà i caminaven per la riba oriental (Perea) fins a Jericó abans de pujar a Jerusalem.
+            </p>
+          </div>
+
+          <div class="pull-quote" style="padding: 2.4mm 3.5mm; font-size: 10pt;">
+            «Mentre molts pelegrins evitaven Samaria fent volta pel Jordà, Jesús travessà la regió, s'aturà al Pou de Sicar i posà un samarità com a model d'amor al proïsme.»
+          </div>
+        </div>
+      </div>
+
+      <!-- Làmina panoràmica de Samaria a tota l'amplada de la pàgina (proporció 16:9 exacta) -->
+      <div class="comic-slide-card" style="margin-top: auto; padding: 2.4mm 3mm;">
+        <div class="comic-slide-top">
+          <div class="comic-slide-top-left">
+            <span class="comic-slide-badge">Panoràmica de Samaria</span>
+            <span class="comic-slide-title">Els turons de Samaria: El Mont Garizim (850 m), el Mont Ebal i les valls de terrasses agrícoles</span>
+          </div>
+          <span class="comic-slide-era">Samaria central · Siquem i Sicar</span>
+        </div>
+        <img src="img/docx_media_image8.jpg" alt="Panoràmica de Samaria amb el Mont Garizim i el Mont Ebal" style="width: 100%; height: 102mm; object-fit: contain; background: #FAF6EE;">
+        <p class="comic-caption">
+          <strong>Orografia suau i conreus mediterranis:</strong> A diferència de l'escarpada Judea, els turons calcaris de Samaria s'obren en amples valls d'oliverars, vinyes i camps de blat custodiats pels cims bessons del Garizim i l'Ebal.
+        </p>
+      </div>
+
+      
+      <div class="edtech-trigger-slot" data-activity-id="act-3"></div>
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 1</span>
+          <span>· 3. Samaria: Centralitat muntanyosa i fissura històrica</span>
+        </div>
+        <span class="footer-page-num">5</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 6: 4. JUDEA: LA SERRALADA ÀRIDA, LA CIUTAT SANTA I LA MAR MORTA
+       ========================================================= -->
+  <section class="page" id="sec-4">
+    <div class="wc-page-bg bg-wc-6"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">4. Judea: La serralada àrida, la Ciutat Santa i el punt més baix de la Terra</span>
+      </header>
+
+      <div class="section-banner crimson" style="padding: 3.2mm 5.2mm; margin-bottom: 3.2mm;">
+        <div class="section-banner-left">
+          <span class="section-kicker">La regió meridional · Roca calcària, el Segon Temple i el desert de Judà</span>
+          <h2 class="section-main-title">4. Judea: La serralada àrida, la Ciutat Santa i el punt més baix</h2>
+        </div>
+        <span class="section-num-watermark">04</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 72mm 1fr; gap: 5mm; flex: 1; align-items: stretch;">
+        <!-- Columna esquerra: Text íntegre de Judea + Callout -->
+        <div style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <p class="drop-cap" style="font-size: 8.35pt; line-height: 1.43; margin-bottom: 2.2mm;">
+              Si Galilea era el verd i la vida, <strong>Judea</strong> era la pedra, la majestuositat i la severitat del desert. Situada al sud de Palestina, era la regió més extensa, muntanyosa i despoblada (uns <strong>600.000 habitants</strong>). Una serralada escarpada de turons de roca calcària travessava la regió de nord a sud, assolint altures d'uns <strong>1.027 metres a Hebron</strong> i d'uns <strong>750–800 metres a Jerusalem</strong>, abans de precipitar-se de cop cap al desert de Judà.
+            </p>
+            <p style="font-size: 8.35pt; line-height: 1.43; margin-bottom: 2.2mm;">
+              El cor absolut de Judea i de tot el món jueu era <strong>Jerusalem</strong>. Enclavada a les muntanyes sobre els monts <strong>Morià</strong> i <strong>Sió</strong>, Jerusalem era una ciutat fortificada envoltada de valls profundes: la <strong>Vall del Cedró</strong> a l'est (que la separava del Mont de les Oliveres), la <strong>Vall del Tiropeó</strong> al centre i la <strong>Vall d'Hinnom o Gehenna</strong> al sud. A la part més alta de la ciutat resplendia el monumental <strong>Segon Temple d'Herodes</strong>, una estructura de marbre blanc i làmines d'or pur que reflectia la llum del sol a desenes de quilòmetres de distància.
+            </p>
+            <p style="font-size: 8.35pt; line-height: 1.43; margin-bottom: 0;">
+              Al costat contrari de les altures de Jerusalem, descendint cap a l'orient, s'arribava a <strong>Jericó</strong> (l'oasi tropical dels palmerars i residència dels sacerdots) i a la fondalada de la <strong>Mar Morta</strong>. Situada a <strong>392–430 metres sota el nivell del mar</strong>, la Mar Morta és una massa d'aigua tan hipersalina i mineralitzada que fa impossible qualsevol vida aquàtica (d'aquí el seu nom). Envoltat de penya-segats àrids i la comunitat monàstica dels essenis a <strong>Qumran</strong>, aquest paisatge mineral contrastava absolutament amb l'oasi verd de Galilea.
+            </p>
+          </div>
+
+          <div class="wc-callout crimson" style="padding: 2.5mm 3.5mm; margin-top: 2mm;">
+            <div class="callout-title" style="font-size: 8pt; margin-bottom: 1mm;">🕍 Topografia sagrada de Judea</div>
+            <p style="font-size: 7.5pt; line-height: 1.32; margin-bottom: 0;">
+              <strong>• Cims de la serralada:</strong> Hebron (1.027 m), Jerusalem (750–800 m) i Betlem.<br>
+              <strong>• Valls de Jerusalem:</strong> Cedró (est), Tiropeó (centre) i Hinnom / Gehenna (sud).<br>
+              <strong>• Depressió oriental:</strong> Oasi de Jericó, Qumran i Mar Morta (-430 m).
+            </p>
+          </div>
+        </div>
+
+        <!-- Columna dreta: Mapa de Judea (image9.jpeg) i Panoràmica de Jerusalem i el Temple (image10.png) en format gran 16:9 -->
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 3mm;">
+          <div class="comic-slide-card" style="padding: 2.2mm 2.6mm;">
+            <div class="comic-slide-top">
+              <div class="comic-slide-top-left">
+                <span class="comic-slide-badge">Cartografia de Judea</span>
+                <span class="comic-slide-title">Mapa de Judea en temps de Jesús (Segle I dC)</span>
+              </div>
+              <span class="comic-slide-era">De Joppe i Emaús a la Mar Morta</span>
+            </div>
+            <img src="img/docx_media_image9.jpg" alt="Mapa de Judea en temps de Jesús (segle I dC)" style="width: 100%; height: 61mm; object-fit: contain; background: #FAF6EE;">
+            <p class="comic-caption">
+              <strong>Demarcació meridional:</strong> La serralada de Judea entre la costa mediterrània, Samaria al nord, Idumea al sud i la Mar Morta a l'est.
+            </p>
+          </div>
+
+          <div class="comic-slide-card" style="padding: 2.2mm 2.6mm;">
+            <div class="comic-slide-top">
+              <div class="comic-slide-top-left">
+                <span class="comic-slide-badge indigo">Panoràmica de Jerusalem</span>
+                <span class="comic-slide-title">Jerusalem, el Mont Morià i el Segon Temple d'Herodes</span>
+              </div>
+              <span class="comic-slide-era">750–800 m d'altitud</span>
+            </div>
+            <img src="img/docx_media_image10.jpg" alt="Jerusalem, Mont Morià, Temple de Jerusalem, Muntanya de les Oliveres, Vall de Cedró i Vall de Hinnom" style="width: 100%; height: 61mm; object-fit: contain; background: #FAF6EE;">
+            <p class="comic-caption">
+              <strong>La Ciutat Santa sobre la roca:</strong> L'esplanada del Temple de Jerusalem envoltada per la Vall de Cedró, la Muntanya de les Oliveres i la Vall d'Hinnom.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="edtech-trigger-slot" data-activity-id="act-4"></div>
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 1</span>
+          <span>· 4. Judea: La serralada àrida, la Ciutat Santa i la Mar Morta</span>
+        </div>
+        <span class="footer-page-num">6</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 7: 5. EL RIU JORDÀ I LA FOSSA TECTÒNICA · 6. CLIMA, VENTS I VEGETACIÓ
+       ========================================================= -->
+  <section class="page" id="sec-5">
+    <div class="wc-page-bg bg-wc-7"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">5. El Riu Jordà i la fossa tectònica · 6. Clima, vents i vegetació</span>
+      </header>
+
+      <div class="section-banner" style="padding: 3.2mm 5.2mm; margin-bottom: 3.2mm;">
+        <div class="section-banner-left">
+          <span class="section-kicker">Hidrografia de la falla del Rift i règim meteorològic mediterrani</span>
+          <h2 class="section-main-title">5. El Riu Jordà i la fossa tectònica · 6. Clima, vents i vegetació</h2>
+        </div>
+        <span class="section-num-watermark">05</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 74mm 1fr; gap: 5mm; flex: 1; align-items: stretch;">
+        <!-- Columna esquerra: Text íntegre de les seccions 5 i 6 -->
+        <div style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <h3 class="sub-heading slate" style="margin-top: 0; margin-bottom: 1.6mm; font-size: 9.4pt;">
+              <span class="num-pill">5</span>
+              El Riu Jordà: L'espina dorsal d'aigua
+            </h3>
+            <p class="drop-cap" style="font-size: 8.1pt; line-height: 1.38; margin-bottom: 1.8mm;">
+              El <strong>Riu Jordà</strong> és l'autèntica espina dorsal hídrica de Palestina. Neix a les fonts dels peus del <strong>Mont Hermon</strong> (al nord), baixa ràpidament formant la petita fossa del <strong>Llac Huleh</strong>, s'aboca al <strong>Llac de Genesaret (-210 m)</strong> i des d'allà serpenteja de forma majestuosa al llarg d'uns <strong>100 km en línia recta</strong> (que es converteixen en <strong>més de 300 km de meandres</strong>) fins a desembocar a la <strong>Mar Morta (-430 m)</strong>.
+            </p>
+            <p style="font-size: 8.1pt; line-height: 1.38; margin-bottom: 2.4mm;">
+              A la vall del Jordà, el clima és profundament càlid i tropical. El riu era el lloc per excel·lència de la predicació i el baptisme de <strong>Joan Baptista</strong>, així com la frontera natural amb la regió de <strong>Perea</strong> i la <strong>Decàpolis</strong> (la lliga de les deu ciutats d'estil i cultura grecoromana com <strong>Gerasa</strong>, <strong>Gadara</strong> i <strong>Escitòpolis</strong>).
+            </p>
+
+            <h3 class="sub-heading" id="sec-6" style="margin-top: 0; margin-bottom: 1.6mm; font-size: 9.4pt;">
+              <span class="num-pill">6</span>
+              Clima, vents i vegetació en temps de Jesús
+            </h3>
+            <p style="font-size: 8.1pt; line-height: 1.38; margin-bottom: 1.6mm;">
+              Quin clima feia quan Jesús caminava pels camins de Palestina? El clima era de tipus <strong>mediterrani càlid</strong>, caracteritzat per l'existència de pràcticament dues úniques estacions climàtiques:
+            </p>
+
+            <div class="groups-grid" style="gap: 1.3mm; margin-bottom: 1.8mm;">
+              <div class="group-card gold" style="padding: 1.4mm 2.4mm;">
+                <div class="group-card-title" style="font-size: 7.8pt;"><span>• L'Estiu (de maig a octubre)</span><span>Sec i càlid</span></div>
+                <p style="font-size: 7.45pt; line-height: 1.3;">Molt sec, assolellat i càlid. A Jerusalem les temperatures podien superar els <strong>40 °C</strong>, mentre que a la fossa de Jericó i la Mar Morta la xafogor era extremadament intensa.</p>
+              </div>
+              <div class="group-card indigo" style="padding: 1.4mm 2.4mm;">
+                <div class="group-card-title" style="font-size: 7.8pt;"><span>• L'Hivern (de novembre a abril)</span><span>Plujós i fresc</span></div>
+                <p style="font-size: 7.45pt; line-height: 1.3;">Plujós i fresc. A les muntanyes de Judea i Jerusalem la temperatura mitjana de gener voltava els <strong>10 °C</strong> i les nits podien ser molt fredes.</p>
+              </div>
+            </div>
+
+            <p style="font-size: 8.1pt; line-height: 1.38; margin-bottom: 0;">
+              Més que el fred o la calor, el que més preocupava els habitants de l'època eren els vents. A la primavera era freqüent el <strong>sherquijje</strong> (un siroco càlid i eixut de l'est), i a l'estiu el <strong>khamsin</strong> (un vent abrasador del desert procedent del sud-est que portava pols en suspensió i ressecava les collites). Pel que fa a la vegetació, en temps de Jesús les muntanyes de Palestina estaven cobertes d'amplis boscos de <strong>roures, oliveres, pins i figueres</strong>, molt més frondosos que en la geografia àrida actual.
+            </p>
+          </div>
+        </div>
+
+        <!-- Columna dreta: Làmines 16:9 del Riu Jordà (image12.png) i Desert de Judea / Mar Morta (image11.png) -->
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 3mm;">
+          <div class="comic-slide-card" style="padding: 2.2mm 2.6mm;">
+            <div class="comic-slide-top">
+              <div class="comic-slide-top-left">
+                <span class="comic-slide-badge indigo">Hidrografia</span>
+                <span class="comic-slide-title">La Vall del Riu Jordà: De la Mar de Galilea a Jericó i la Mar Morta</span>
+              </div>
+              <span class="comic-slide-era">100 km rectes · 300 km de meandres</span>
+            </div>
+            <img src="img/docx_media_image12.jpg" alt="Mapa il·lustrat del Riu Jordà entre Cisjordània i Transjordània" style="width: 100%; height: 61mm; object-fit: contain; background: #FAF6EE;">
+            <p class="comic-caption">
+              <strong>L'artèria fluvial de la Fossa Tectònica:</strong> El curs sinuós del Jordà enllaça el llac de Galilea (-210 m) amb l'oasi de Jericó i la Mar Morta (-430 m), separant Cisjordània de Transjordània.
+            </p>
+          </div>
+
+          <div class="comic-slide-card" style="padding: 2.2mm 2.6mm;">
+            <div class="comic-slide-top">
+              <div class="comic-slide-top-left">
+                <span class="comic-slide-badge">La Fossa Profunda</span>
+                <span class="comic-slide-title">El Desert de Judea i la Mar Morta (-430 m sota el nivell del mar)</span>
+              </div>
+              <span class="comic-slide-era">Punt més baix de la Terra</span>
+            </div>
+            <img src="img/docx_media_image11.jpg" alt="Panoràmica del Desert de Judea i la Mar Morta a -430 m s.m." style="width: 100%; height: 61mm; object-fit: contain; background: #FAF6EE;">
+            <p class="comic-caption">
+              <strong>Desembocadura endorreica i hipersalina:</strong> Les aigües del Jordà moren a la Mar Morta (-430 m), al peu dels penya-segats calcaris del Desert de Judea, on l'evaporació extrema impedeix tota vida aquàtica.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="edtech-trigger-slot" data-activity-id="act-5"></div>
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 1</span>
+          <span>· 5. El Riu Jordà i la fossa tectònica · 6. Clima, vents i vegetació</span>
+        </div>
+        <span class="footer-page-num">7</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 8: 7. TAULA COMPARATIVA DE LES REGIONS
+       ========================================================= -->
+  <section class="page" id="sec-7">
+    <div class="wc-page-bg bg-wc-8"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">7. Taula comparativa de les regions</span>
+      </header>
+
+      <div class="section-banner" style="padding: 3mm 5mm; margin-bottom: 2.6mm;">
+        <div class="section-banner-left">
+          <span class="section-kicker">Síntesi d'orografia, hidrografia, enclavaments i economia regional</span>
+          <h2 class="section-main-title">7. Taula comparativa de les regions</h2>
+        </div>
+        <span class="section-num-watermark">07</span>
+      </div>
+
+      <p style="font-size: 8.5pt; margin-bottom: 2.2mm;">
+        Sintetitzem els aspectes físics clau de la terra de Jesús en la següent taula comparativa:
+      </p>
+
+      <table class="social-table" style="margin-bottom: 3.2mm;">
+        <thead>
+          <tr>
+            <th style="width: 15%;">Regió</th>
+            <th style="width: 23%;">Orografia / Altitud</th>
+            <th style="width: 20%;">Accidents Hídrics</th>
+            <th style="width: 21%;">Enclavaments Clau</th>
+            <th style="width: 21%;">Clima i Economia</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="tier-badge tier-3" style="margin-bottom: 0; text-align: center;">Galilea</span>
+            </td>
+            <td>Muntanyosa i fèrtil (Mont Hermon 2.760 m, Tabor 562 m)</td>
+            <td>Llac de Genesaret / Mar de Galilea (-210 m)</td>
+            <td>Natzaret, Cafarnaüm, Canà, Naïm, Tiberíades</td>
+            <td>Mediterrani humit. Agricultura (olivera, blat, vinya) i pesca.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="tier-badge tier-2" style="margin-bottom: 0; text-align: center;">Samaria</span>
+            </td>
+            <td>Turons de relleu suau (Mont Garizim 850 m, Mont Ebal)</td>
+            <td>Fonts de Sicar i valls de regadiu</td>
+            <td>Samaria-Sebaste, Siquem, Pou de Sicar</td>
+            <td>Clima temperat. Terrasses agràries i ramaderia.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="tier-badge tier-1" style="margin-bottom: 0; text-align: center;">Judea</span>
+            </td>
+            <td>Muntanyosa, calcària i àrida (Hebron 1.027 m, Jerusalem 750 m)</td>
+            <td>Mar Morta (-430 m) i torrents desèrtics (Cedró)</td>
+            <td>Jerusalem, Betlem, Jericó, Betània, Emaús</td>
+            <td>Càlid i eixut / desert. Comerç, ramaderia i oli d'oliva.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="tier-badge tier-4" style="margin-bottom: 0; text-align: center;">Perea</span>
+            </td>
+            <td>Altiplans i zones desèrtiques a l'est del Jordà</td>
+            <td>Riu Jordà (curs inferior)</td>
+            <td>Muntanya de Maqueronte, Betània més enllà del Jordà</td>
+            <td>Clima càlid i àrid. Ramaderia de carners i pastures.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="tier-badge tier-2" style="margin-bottom: 0; text-align: center;">Decàpolis</span>
+            </td>
+            <td>Muntanyes i altiplans de Transjordània nord-est</td>
+            <td>Rius Yarmuk i Yabbok</td>
+            <td>Escitòpolis, Gadara, Gerasa, Pèl·la</td>
+            <td>Mediterrani continental. Ciutats grecoromanes i comerç.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Làmina d'estudi 19: Matriu de Contrastos a tota l'amplada -->
+      <div class="comic-slide-card" style="margin-top: auto; padding: 2.2mm 2.8mm;">
+        <div class="comic-slide-top">
+          <div class="comic-slide-top-left">
+            <span class="comic-slide-badge">Síntesi Visual</span>
+            <span class="comic-slide-title">Matriu de Contrastos: Tres Regions, Tres Mons (Galilea, Samària i Judea)</span>
+          </div>
+          <span class="comic-slide-era">Quadern de Camp · Segle I dC</span>
+        </div>
+        <img src="img/docx_media_image19.jpg" alt="Matriu de Contrastos: Tres Regions, Tres Mons" style="width: 100%; height: 95mm; object-fit: contain; background: #FAF6EE;">
+        <p class="comic-caption">
+          <strong>Síntesi visual de les tres regions cisjordanes:</strong> Comparació directa del relleu, l'altitud, el règim hídric i l'economia principal de Galilea, Samaria i Judea.
+        </p>
+      </div>
+
+      
+      <div class="edtech-trigger-slot" data-activity-id="act-6"></div>
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 1</span>
+          <span>· 7. Taula comparativa de les regions</span>
+        </div>
+        <span class="footer-page-num">8</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 9: 8. GLOSSARI DIDÀCTIC
+       ========================================================= -->
+  <section class="page" id="sec-8">
+    <div class="wc-page-bg bg-wc-9"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">8. Glossari didàctic de geografia física i històrica</span>
+      </header>
+
+      <div class="section-banner" style="padding: 2.8mm 5mm; margin-bottom: 2.4mm;">
+        <div class="section-banner-left">
+          <span class="section-kicker">Vocabulari fonamental d'orografia, hidrografia, clima i toponímia bíblica</span>
+          <h2 class="section-main-title">8. Glossari didàctic</h2>
+        </div>
+        <span class="section-num-watermark">08</span>
+      </div>
+
+      <p style="font-size: 8.3pt; margin-bottom: 2mm;">
+        Consulta aquest glossari per consolidar tots els termes geogràfics, topònims i fenòmens climàtics del dossier:
+      </p>
+
+      <table class="glossary-table" style="margin-bottom: 2.6mm;">
+        <thead>
+          <tr>
+            <th>Terme geogràfic / històric</th>
+            <th>Definició i context orogràfic al segle I</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Canaan</td>
+            <td>Nom antic de la terra d'Israel abans de l'arribada dels hebreus sortits d'Egipte, sotmesa a la influència cananea i egípcia.</td>
+          </tr>
+          <tr>
+            <td>Decàpolis</td>
+            <td>Lliga de deu ciutats de cultura grecoromana situades principalment a la Transjordània, com Gadara i Gerasa.</td>
+          </tr>
+          <tr>
+            <td>Galilea</td>
+            <td>Regió muntanyenca i molt fèrtil del nord de Palestina, escenari de la infància i ministeri principal de Jesús.</td>
+          </tr>
+          <tr>
+            <td>Garizim (Mont)</td>
+            <td>Muntanya de 850 metres d'altitud a Samaria, on els samaritans tenien el seu temple i lloc sagrat de culte.</td>
+          </tr>
+          <tr>
+            <td>Gehenna (Vall d'Hinnom)</td>
+            <td>Vall profunda al sud de Jerusalem que servia d'abocador de la ciutat, cremador de gasos i símbol bíblic del càstig.</td>
+          </tr>
+          <tr>
+            <td>Genesaret (Llac de)</td>
+            <td>Conegut també com Mar de Galilea o de Tiberíades. Llac d'aigua dolça a -210 m sota el nivell del mar, ric en pesca.</td>
+          </tr>
+          <tr>
+            <td>Hermon (Mont)</td>
+            <td>El cim més alt de la regió (2.760 m), situat al nord extrem, les neus del qual alimenten les fonts del Riu Jordà.</td>
+          </tr>
+          <tr>
+            <td>Jordà (Riu)</td>
+            <td>Riu principal de Palestina que flueix de nord a sud per la fossa tectònica, unint el llac de Genesaret amb la Mar Morta.</td>
+          </tr>
+          <tr>
+            <td>Judea</td>
+            <td>Regió meridional de Palestina, àrida i muntanyosa, on es trobaven la ciutat santa de Jerusalem i el Segon Temple.</td>
+          </tr>
+          <tr>
+            <td>Khamsin</td>
+            <td>Vent abrasador del sud-est procedent del desert que bufava a l'estiu, elevant les temperatures i ressecant el camp.</td>
+          </tr>
+          <tr>
+            <td>Mar Morta</td>
+            <td>Llac hipersalí situat a la major depressió continental de la Terra (-430 m sota el nivell del mar), on no és possible la vida aquàtica.</td>
+          </tr>
+          <tr>
+            <td>Perea</td>
+            <td>Territori situat a l'altra banda (est) del riu Jordà, d'altiplans i pastures desèrtiques.</td>
+          </tr>
+          <tr>
+            <td>Samaria</td>
+            <td>Regió central de Palestina entre Galilea i Judea, habitada pels samaritans, amb qui els jueus mantenien un odi històric.</td>
+          </tr>
+          <tr>
+            <td>Sherquijje</td>
+            <td>Vent càlid i eixut de l'est (siroco) que bufava durant la primavera a Palestina.</td>
+          </tr>
+          <tr>
+            <td>Tabor (Mont)</td>
+            <td>Muntanya aïllada de forma cònica (562 m) situada a la plana de Galilea.</td>
+          </tr>
+          <tr>
+            <td>Via Maris</td>
+            <td>Antiga ruta comercial internacional que vorejava la costa mediterrània i travessava Galilea connectant Egipte i Síria.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="wc-callout olive" style="margin-top: auto; padding: 2.4mm 3.8mm;">
+        <div class="callout-title" style="color: var(--wc-olive); font-size: 8.1pt; margin-bottom: 0.8mm;">🧭 Com la geografia il·lumina els relats dels Evangelis</div>
+        <p style="font-size: 7.7pt; line-height: 1.35; margin-bottom: 0;">
+          Conèixer el relleu i el clima de Palestina ens permet entendre per què als Evangelis sempre es parla de <strong>«pujar a Jerusalem»</strong> (situada a 750–800 m d'altitud) i de <strong>«baixar a Jericó»</strong> (situada a la depressió del Jordà, amb més de 1.000 metres de desnivell pel desert de Judà), o per què les tempestes sobtades al <strong>Llac de Genesaret (-210 m)</strong> posaven a prova les barques dels pescadors de Cafarnaüm.
+        </p>
+      </div>
+
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 1</span>
+          <span>· 8. Glossari didàctic</span>
+        </div>
+        <span class="footer-page-num">9</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 10: 9. RESUM GRÀFIC (I) — LÀMINES 01 I 02
+       ========================================================= -->
+  <section class="page" id="sec-9">
+    <div class="wc-page-bg bg-wc-2"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">9. Resum gràfic (I) · El Quadern de Camp (Làmines 1–2)</span>
+      </header>
+
+      <div class="comic-section-header">
+        <span class="comic-kicker">🗺️ Resum gràfic · El Quadern de Camp (S. I dC): Viatge orogràfic i climàtic per Palestina</span>
+        <span class="comic-page-badge">Part 1 de 3 · Làmines 01–02</span>
+      </div>
+
+      <div class="comic-sheet-landscape-pair">
+        <!-- Làmina 01 -->
+        <div class="comic-slide-card">
+          <div class="comic-slide-top">
+            <div class="comic-slide-top-left">
+              <span class="comic-slide-badge">Làmina 01</span>
+              <span class="comic-slide-title">Geografia Física de Palestina al Segle I: Un Viatge Orogràfic i Climàtic</span>
+            </div>
+            <span class="comic-slide-era">El Quadern de Camp · S. I dC</span>
+          </div>
+          <img src="img/docx_media_image14.jpg" alt="Làmina 01: Geografia Física de Palestina al Segle I: Un Viatge Orogràfic i Climàtic">
+          <p class="comic-caption">
+            <strong>Visió de conjunt del territori:</strong> De l'Alta i Baixa Galilea al nord, passant pels turons centrals de Samaria i la serralada de Judea fins a la Mar Morta i el desert del Nègueb.
+          </p>
+        </div>
+
+        <!-- Làmina 02 -->
+        <div class="comic-slide-card">
+          <div class="comic-slide-top">
+            <div class="comic-slide-top-left">
+              <span class="comic-slide-badge indigo">Làmina 02</span>
+              <span class="comic-slide-title">Un Territori Petit de Contrasts Gegants: Superfície (25.000 km²) i Tall Transversal</span>
+            </div>
+            <span class="comic-slide-era">250 km Nord-Sud · 4 Franges</span>
+          </div>
+          <img src="img/docx_media_image13.jpg" alt="Làmina 02: Dimensions comparades amb Catalunya i tall transversal d'Oest a Est">
+          <p class="comic-caption">
+            <strong>Escala i desnivell extrem:</strong> Comparació dels 25.000 km² de Palestina amb Catalunya (41.000 km²) i esquema de les quatre franges topogràfiques d'oest a est (0 m → +800 m → -430 m).
+          </p>
+        </div>
+      </div>
+
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 1</span>
+          <span>· 9. Resum gràfic: El Quadern de Camp (I)</span>
+        </div>
+        <span class="footer-page-num">10</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 11: 9. RESUM GRÀFIC (II) — LÀMINES 03 I 04
+       ========================================================= -->
+  <section class="page" id="sec-9-2">
+    <div class="wc-page-bg bg-wc-4"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">9. Resum gràfic (II) · Galilea i Samaria (Làmines 3–4)</span>
+      </header>
+
+      <div class="comic-section-header">
+        <span class="comic-kicker">🗺️ Resum gràfic · El Quadern de Camp (S. I dC): Galilea i Samaria</span>
+        <span class="comic-page-badge">Part 2 de 3 · Làmines 03–04</span>
+      </div>
+
+      <div class="comic-sheet-landscape-pair">
+        <!-- Làmina 03 -->
+        <div class="comic-slide-card">
+          <div class="comic-slide-top">
+            <div class="comic-slide-top-left">
+              <span class="comic-slide-badge olive">Làmina 03</span>
+              <span class="comic-slide-title">Galilea: La Vall Fèrtil del Nord, el Mont Hermon (+2.760 m) i el Llac de Genesaret (-210 m)</span>
+            </div>
+            <span class="comic-slide-era">Natzaret · Canà · Cafarnaüm</span>
+          </div>
+          <img src="img/docx_media_image16.jpg" alt="Làmina 03: Galilea, Mont Hermon, cultius mediterranis i Llac de Genesaret">
+          <p class="comic-caption">
+            <strong>L'ecosistema galileu:</strong> Terrasses d'oliveres, vinyes i blat als pobles de turó (Natzaret, Canà) i activitat pesquera intensa a la cubeta del Llac de Genesaret (-210 m), sotmesa a tempestes sobtades.
+          </p>
+        </div>
+
+        <!-- Làmina 04 -->
+        <div class="comic-slide-card">
+          <div class="comic-slide-top">
+            <div class="comic-slide-top-left">
+              <span class="comic-slide-badge">Làmina 04</span>
+              <span class="comic-slide-title">Samaria: Centralitat Muntanyosa, el Mont Garizim (+850 m) i la Fissura Històrica</span>
+            </div>
+            <span class="comic-slide-era">Mont Garizim · Pou de Sicar</span>
+          </div>
+          <img src="img/docx_media_image15.jpg" alt="Làmina 04: Samaria, Mont Garizim, Pou de Sicar i rutes de pelegrinatge">
+          <p class="comic-caption">
+            <strong>El cor geogràfic i el cisma del 722 aC:</strong> Relleu suau d'alta fertilitat agrícola presidit pel santuari samarità del Mont Garizim (+850 m) i el Pou de Sicar, que molts pelegrins jueus evitaven vorejant el Jordà.
+          </p>
+        </div>
+      </div>
+
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 1</span>
+          <span>· 9. Resum gràfic: El Quadern de Camp (II)</span>
+        </div>
+        <span class="footer-page-num">11</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 12: 9. RESUM GRÀFIC (III) — LÀMINES 05 I 06
+       ========================================================= -->
+  <section class="page" id="sec-9-3">
+    <div class="wc-page-bg bg-wc-6"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">9. Resum gràfic (III) · Judea, Mar Morta, Riu Jordà i Clima (Làmines 5–6)</span>
+      </header>
+
+      <div class="comic-section-header">
+        <span class="comic-kicker">🗺️ Resum gràfic · El Quadern de Camp (S. I dC): Judea, la Mar Morta, el Jordà i els Vents</span>
+        <span class="comic-page-badge">Part 3 de 3 · Làmines 05–06</span>
+      </div>
+
+      <div class="comic-sheet-landscape-pair">
+        <!-- Làmina 05 -->
+        <div class="comic-slide-card">
+          <div class="comic-slide-top">
+            <div class="comic-slide-top-left">
+              <span class="comic-slide-badge">Làmina 05</span>
+              <span class="comic-slide-title">Judea i la Mar Morta: De la Ciutat Santa (+750/800 m) al Punt Més Baix de la Terra (-430 m)</span>
+            </div>
+            <span class="comic-slide-era">Jerusalem · Qumran · Mar Morta</span>
+          </div>
+          <img src="img/docx_media_image18.jpg" alt="Làmina 05: Judea, Jerusalem, Segon Temple, Desert de Judà i Mar Morta (-430 m)">
+          <p class="comic-caption">
+            <strong>La pedra i el desert:</strong> Des de l'altiplà calcari de Jerusalem (+750–800 m) i l'esplanada del Segon Temple fins al desplom vertiginós del Desert de Judà, les coves de Qumran i la Mar Morta (-430 m).
+          </p>
+        </div>
+
+        <!-- Làmina 06 -->
+        <div class="comic-slide-card">
+          <div class="comic-slide-top">
+            <div class="comic-slide-top-left">
+              <span class="comic-slide-badge indigo">Làmina 06</span>
+              <span class="comic-slide-title">El Riu Jordà (300 km de meandres) i el Règim Climàtic (Estiu, Hivern, Sherquijje i Khamsin)</span>
+            </div>
+            <span class="comic-slide-era">Fossa Tectònica · Clima i Vents</span>
+          </div>
+          <img src="img/docx_media_image17.jpg" alt="Làmina 06: El Riu Jordà i el clima, vents i vegetació de Palestina al segle I">
+          <p class="comic-caption">
+            <strong>Hidrografia i meteorologia:</strong> El curs serpentejant del Jordà des de l'Hermon fins a la Mar Morta i el contrast entre l'hivern plujós (10 °C) i l'estiu sec (>40 °C) marcat pels vents del desert (<em>sherquijje</em> i <em>khamsin</em>).
+          </p>
+        </div>
+      </div>
+
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 1</span>
+          <span>· 9. Resum gràfic: El Quadern de Camp (III)</span>
+        </div>
+        <span class="footer-page-num">12</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 13: 10. BIBLIOGRAFIA + COLOFÓ I TRANSPARÈNCIA IA
+       ========================================================= -->
+  <section class="page" id="sec-10">
+    <div class="wc-page-bg bg-wc-10"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">Bibliografia</span>
+      </header>
+
+      <div class="section-banner" style="margin-bottom: 2.5mm; padding: 2.8mm 5mm;">
+        <div class="section-banner-left">
+          <h2 class="section-main-title">Bibliografia</h2>
+        </div>
+        <span class="section-num-watermark">10</span>
+      </div>
+
+      <div class="biblio-wrap">
+        <div>
+          <div class="biblio-columns">
+            <div class="biblio-entry"><strong>Aldeán, Z.</strong> (2020, 1 d'octubre). <em>Mapa interactivo: Palestina en tiempos de Jesús</em>. Educaplay.</div>
+            <div class="biblio-entry"><strong>Balancin, M. E., Storniolo, I., &amp; Bortolini, J.</strong> (2005). <em>Guia de leitura aos mapas da bíblia</em>. Editora Paulus.</div>
+            <div class="biblio-entry"><strong>Connolly, P.</strong> (1994). <em>The Holy Land: A geographical and historical guide to the land of the Bible</em>. Oxford University Press.</div>
+            <div class="biblio-entry"><strong>Context Històric, Geogràfic i Socio-Religiós de la Palestina del Segle I.</strong> (2026). <em>Guia didàctica d'orografia, hidrografia i cartografia per a 3r d'ESO</em>. Dossier docent del quadern de treball.</div>
+            <div class="biblio-entry"><strong>Crossan, J. D., &amp; Reed, J. L.</strong> (2001). <em>Jesús desenterrado: El Jesús de la historia a la luz de la arqueología y la geografía regional</em>. Editorial Crítica.</div>
+            <div class="biblio-entry"><strong>El País de Jesús: Geografia física i regional de la Terra Santa.</strong> (s. f.). <em>Dossier d'estudi orogràfic, climàtic i hidrogràfic al segle I</em>. Quadern didàctic de la matèria de Religió.</div>
+            <div class="biblio-entry"><strong>Gibson, S., Finkelstein, I., &amp; Talmon, L.</strong> (2023). <em>Spatial analysis and GIS mapping of 1st-century settlement patterns, roads, and trade routes in Palestine</em>. Academic Press.</div>
+            <div class="biblio-entry"><strong>González Jurado, M. (Coord.).</strong> (2021, 7 de maig). <em>Mapa de Palestina en tiempos de Jesús: Análisis geográfico y político del siglo I</em>. Proyecto Galilea, Asociación MIES &amp; Diócesis de Málaga.</div>
+            <div class="biblio-entry"><strong>Guió Palestina en temps de Jesús: Un viatge orogràfic i climàtic.</strong> (2026). <em>Document d'anàlisi topogràfica i tall transversal d'Oest a Est</em>. Material audiovisual didàctic.</div>
+            <div class="biblio-entry"><strong>Herca, J.</strong> (2025). <em>Jerusalén en tiempos de Jesús: Topografía, geografía urbana y mapas de relieve de Palestina</em>. Buscando a Jesús / Urantiapedia.</div>
+            <div class="biblio-entry"><strong>Jeremias, J.</strong> (1977). <em>Jerusalén en tiempos de Jesús: Estudio de historia económica, topografía urbana y entorno geográfico</em>. Ediciones Cristiandad.</div>
+            <div class="biblio-entry"><strong>Kochav, S.</strong> (2005). <em>Grandes civilizaciones del pasado: Israel (Geografía histórica, asentamientos y cartografía)</em>. Ediciones Folio.</div>
+            <div class="biblio-entry"><strong>Levine, L. I.</strong> (2008). Jerusalem in Jewish history, tradition, and memory: Topography and spatial development. In T. Mayer &amp; S. A. Mourad (Eds.), <em>Jerusalem: Idea and reality</em> (pp. 27–47). Routledge.</div>
+            <div class="biblio-entry"><strong>López, A.</strong> (2021). <em>Palestina en tiempos de Jesús: Geografía física, regiones y organización territorial</em>. SlideShare.</div>
+            <div class="biblio-entry"><strong>Magness, J.</strong> (2024). <em>Jerusalem through the ages: From its beginnings to the Crusades (An archaeological and geographical survey)</em>. Oxford University Press.</div>
+            <div class="biblio-entry"><strong>Map of Palestine in Jesus Time: Understanding the Physical and Regional Geography.</strong> (2025). <em>Educational Biblical Geography Series</em>. Historical Geography Portal.</div>
+            <div class="biblio-entry"><strong>Mártir, C.</strong> (2023). <em>Palestina en tiempos de Jesús: Cartografía e hidrografía del siglo I</em>. SlideShare.</div>
+            <div class="biblio-entry"><strong>Perfil Topogràfic i Cartografia Digital de la Palestina del Segle I.</strong> (2026). <em>Atles d'imatges i seccions verticals de relleu (Galilea, Samaria, Judea, Vall del Jordà i Mar Morta)</em> [Atles cartogràfic]. Dipòsit de recursos del quadern.</div>
+            <div class="biblio-entry"><strong>Ritmeyer, L.</strong> (2006). <em>The Quest: Revealing the Temple Mount in Jerusalem (Topographical and architectural analysis)</em>. Carta Jerusalem.</div>
+            <div class="biblio-entry"><strong>Saulnier, C., &amp; Rolland, B.</strong> (1983). <em>A Palestina no Tempo de Jesus: Geografia, orografia e ambiente regional</em>. Editora Paulinas.</div>
+          </div>
+        </div>
+
+        <!-- Colofó de Copyright + Declaració de Transparència d'Ús de la IA (Nivell IRIS 3) -->
+        <div class="colophon-iris-box" style="margin-top: 2.2mm;">
+          <div class="colophon-top-row">
+            <div class="colophon-logos">
+              <img src="img/logo_crm.jpg" alt="Logotip CRM carlespd@outlook.com" class="colophon-crm-logo">
+              <img src="img/cc_by_sa.jpg" alt="CC BY-SA 4.0" class="colophon-cc-logo">
+            </div>
+            <div class="colophon-author-info">
+              <strong>&copy; 2026 Carles Maria Rivas</strong> &middot; Correu de referència: <strong>carlespd@outlook.com</strong><br>
+              Col·lecció <em>&laquo;Jesús de Natzaret&raquo;</em> &middot; Número 1: <em>El País de Jesús: Geografia física de Palestina</em> &middot; Els continguts educatius tenen la llicència <strong>CC BY-SA 4.0</strong>.
+            </div>
+          </div>
+          <div class="colophon-iris-text">
+            <span class="iris-badge">Transparència IA &middot; Nivell IRIS 3</span>
+            <strong>Declaració de transparència d'ús de la IA:</strong> Aquest material ha estat elaborat amb el suport d'aplicacions d'Intel·ligència Artificial Generativa, especialment Google Gemini i Microsoft Copilot, per a estructurar continguts, esborranys i dissenyar imatges (Nivell IRIS 3). El contingut ha estat sotmès a revisió crítica exhaustiva, adaptació curricular i verificació de fonts per part de l'autor.
+          </div>
+        </div>
+      </div>
+
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 1</span>
+          <span>&middot; El País de Jesús: Geografia física de Palestina</span>
+        </div>
+        <span class="footer-page-num">13</span>
+      </footer>
+    </div>
+  </section>
+
+
+  </main>
+
+  <footer class="edtech-app-footer">
+    <div>
+      <strong>© 2026 Carles Maria Rivas</strong> (carlespd@outlook.com) · Col·lecció «Jesús de Natzaret» · Llicència <strong>CC BY-SA 4.0</strong> · Transparència IA Nivell IRIS 3
+    </div>
+    <button type="button" id="btn-config-docent" class="edtech-btn-docent" hidden>
+      <i data-lucide="settings" style="width:14px;height:14px;"></i>
+      <span>Configuració Docent (Vincular Google Sheet)</span>
+    </button>
+  </footer>
+
+  <div class="edtech-drawer-backdrop" id="edtech-drawer-backdrop"></div>
+
+  <aside class="edtech-drawer" id="edtech-drawer" role="dialog" aria-modal="false" aria-hidden="true" aria-labelledby="drawer-act-title">
+    <div class="edtech-drawer-header">
+      <div>
+        <div class="edtech-drawer-badge" id="drawer-act-badge">Activitat interactiva</div>
+        <h2 class="edtech-drawer-title" id="drawer-act-title">Títol de l'activitat</h2>
+        <p class="edtech-drawer-subtitle" id="drawer-act-subtitle"></p>
+      </div>
+      <button type="button" id="edtech-drawer-close" class="edtech-drawer-close" aria-label="Tancar panell lateral">
+        <i data-lucide="x" style="width:18px;height:18px;"></i>
+      </button>
+    </div>
+
+    <div class="edtech-drawer-body" id="edtech-drawer-body"></div>
+
+    <div class="edtech-drawer-footer">
+      <div class="edtech-drawer-score-banner" id="drawer-score-banner" style="display:none;"></div>
+      <div class="edtech-drawer-actions">
+        <button type="button" id="edtech-drawer-back" class="edtech-btn-secondary">
+          <i data-lucide="arrow-left" style="width:15px;height:15px;"></i>
+          <span>Tornar al dossier</span>
+        </button>
+        <button type="button" id="edtech-drawer-check" class="edtech-btn-primary">
+          <i data-lucide="check-circle-2" style="width:16px;height:16px;"></i>
+          <span>Desar i comprovar activitat</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="edtech-lightbox" id="edtech-lightbox" hidden>
+    <button type="button" id="edtech-lightbox-close" class="edtech-lightbox-close">Tancar (Esc)</button>
+    <img id="edtech-lightbox-img" src="" alt="">
+    <p id="edtech-lightbox-cap" class="edtech-lightbox-caption"></p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

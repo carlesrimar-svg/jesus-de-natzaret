@@ -1,0 +1,3734 @@
+/* ==========================================================================
+   COL·LECCIÓ: JESÚS DE NATZARET — SISTEMA DE DISSENY EDITORIAL
+   Autor: Carles Maria Rivas (carlespd@outlook.com) · Llicència CC BY-SA 4.0
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
+
+:root {
+  --paper-white: #FFFFFF;
+  --paper-cream: #FDFBF7;
+  --wc-ochre: #C58B3B;
+  --wc-ochre-deep: #9A631A;
+  --wc-gold: #D8A44E;
+  --wc-sienna: #A44A28;
+  --wc-terracotta: #A44A28;
+  --wc-crimson: #7C1F1E;
+  --wc-indigo: #1B3F5E;
+  --wc-indigo-deep: #0F263A;
+  --wc-Cobalt: #2B5B84;
+  --wc-olive: #4A5E28;
+  --ink-dark: #1A1612;
+  --ink-body: #2A241E;
+  --ink-soft: #4A4035;
+  --ink-muted: #5C5145;
+  --border-ochre: rgba(168, 122, 58, 0.45);
+  --border-indigo: rgba(27, 63, 94, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@page {
+  size: 210mm 297mm;
+  margin: 0;
+}
+
+body {
+  background: #1E1E1E;
+  font-family: 'Merriweather', Georgia, serif;
+  color: var(--ink-body);
+  font-size: 9.1pt;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   ESTRUCTURA DE PÀGINA: VORES EN BLANC + FONS AQUAREL·LA ATMOSFÈRICA
+   ========================================================================== */
+.page {
+  width: 210mm;
+  height: 297mm;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--paper-white);
+  page-break-after: always;
+  break-after: page;
+  display: flex;
+  flex-direction: column;
+}
+
+.page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+/* Capa de fons d'aquarel·la amb vores suaus en blanc al voltant del full */
+.wc-page-bg {
+  position: absolute;
+  inset: 3.5mm;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.36;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 3mm;
+  -webkit-mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 78%, rgba(0,0,0,0.5) 92%, transparent 100%);
+  mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 78%, rgba(0,0,0,0.5) 92%, transparent 100%);
+}
+
+.bg-wc-1 { background-image: url('img/fons_1.jpg'); }
+.bg-wc-2 { background-image: url('img/fons_2.jpg'); }
+.bg-wc-3 { background-image: url('img/fons_3.jpg'); }
+.bg-wc-4 { background-image: url('img/fons_4.jpg'); }
+.bg-wc-5 { background-image: url('img/fons_5.jpg'); }
+.bg-wc-6 { background-image: url('img/fons_6.jpg'); }
+.bg-wc-7 { background-image: url('img/fons_7.jpg'); }
+.bg-wc-8 { background-image: url('img/fons_8.jpg'); }
+.bg-wc-9 { background-image: url('img/fons_9.jpg'); }
+.bg-wc-10 { background-image: url('img/fons_10.jpg'); }
+
+.page-inner {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  margin: 8.5mm 12.5mm 10.5mm 12.5mm;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   CAPÇALERA SIMPLIFICADA AMB LOGOTIP MÉS GRAN I PEU DE PÀGINA
+   ========================================================================== */
+.running-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1.8mm;
+  margin-bottom: 3.5mm;
+  border-bottom: 1.5px solid var(--wc-ochre);
+  position: relative;
+}
+.running-header::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--wc-indigo), var(--wc-ochre), transparent);
+  opacity: 0.45;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+}
+.header-logo-crm {
+  height: 11.5mm;
+  width: auto;
+  border-radius: 1.5mm;
+  mix-blend-mode: multiply;
+}
+.header-section-tag {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 11pt;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--wc-indigo-deep);
+}
+
+.running-footer {
+  margin-top: auto;
+  padding-top: 2mm;
+  border-top: 1px solid var(--border-ochre);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 7.4pt;
+  color: var(--ink-muted);
+}
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+}
+.footer-collection {
+  font-family: 'Cinzel', serif;
+  font-weight: 800;
+  color: var(--wc-indigo-deep);
+  letter-spacing: 0.04em;
+}
+.footer-issue-pill {
+  background: var(--wc-ochre);
+  color: #fff;
+  font-weight: 700;
+  font-size: 6.8pt;
+  padding: 0.4mm 1.8mm;
+  border-radius: 2px;
+  letter-spacing: 0.04em;
+}
+.footer-page-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--wc-indigo) 0%, var(--wc-indigo-deep) 100%);
+  color: #fff;
+  font-family: 'Cinzel', serif;
+  font-weight: 800;
+  font-size: 8pt;
+  width: 6.4mm;
+  height: 6.4mm;
+  border-radius: 50%;
+  border: 1px solid var(--wc-ochre);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+/* ==========================================================================
+   BANNERS DE SECCIÓ AMB PINZELLADA D'AQUAREL·LA
+   ========================================================================== */
+.section-banner {
+  position: relative;
+  padding: 3.8mm 6mm;
+  margin-bottom: 3.8mm;
+  border-radius: 4px 12px 4px 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(125deg, rgba(15, 38, 58, 0.94) 0%, rgba(27, 63, 94, 0.88) 65%, rgba(197, 139, 59, 0.85) 100%);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(27, 63, 94, 0.16);
+  border-left: 5px solid var(--wc-ochre);
+}
+.section-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('img/fons_3.jpg');
+  background-size: cover;
+  background-position: center;
+  mix-blend-mode: soft-light;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.section-banner.crimson {
+  background: linear-gradient(125deg, rgba(94, 18, 18, 0.95) 0%, rgba(142, 42, 35, 0.88) 68%, rgba(197, 139, 59, 0.85) 100%);
+}
+.section-banner.olive {
+  background: linear-gradient(125deg, rgba(45, 62, 20, 0.95) 0%, rgba(74, 94, 40, 0.88) 68%, rgba(197, 139, 59, 0.85) 100%);
+}
+.section-banner.terracotta {
+  background: linear-gradient(125deg, rgba(112, 42, 18, 0.95) 0%, rgba(164, 74, 40, 0.88) 68%, rgba(197, 139, 59, 0.85) 100%);
+}
+
+.section-banner-left {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5mm;
+}
+.section-kicker {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 10.5pt;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #F9E2AF;
+}
+.section-main-title {
+  font-family: 'Cinzel', serif;
+  font-size: 15pt;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  color: #FFFFFF;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.35);
+}
+.section-num-watermark {
+  position: relative;
+  z-index: 2;
+  font-family: 'Cinzel', serif;
+  font-size: 29pt;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.25);
+  line-height: 1;
+}
+
+/* Subtítols sense abús de majúscules */
+h3.sub-heading {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 10.4pt;
+  font-weight: 900;
+  color: var(--wc-crimson);
+  letter-spacing: 0.01em;
+  margin: 3mm 0 1.8mm 0;
+  padding-bottom: 1mm;
+  border-bottom: 1.5px solid var(--border-ochre);
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+}
+h3.sub-heading.slate {
+  color: var(--wc-indigo);
+  border-bottom-color: var(--border-indigo);
+}
+h3.sub-heading .num-pill {
+  background: linear-gradient(135deg, var(--wc-crimson), var(--wc-sienna));
+  color: #fff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 7.4pt;
+  font-weight: 800;
+  padding: 0.5mm 2.2mm;
+  border-radius: 2px 6px 2px 6px;
+}
+h3.sub-heading.slate .num-pill {
+  background: linear-gradient(135deg, var(--wc-indigo-deep), var(--wc-Cobalt));
+}
+
+p {
+  text-align: justify;
+  hyphens: auto;
+  margin-bottom: 2.3mm;
+}
+
+.drop-cap::first-letter {
+  float: left;
+  font-family: 'Cinzel', serif;
+  font-size: 32pt;
+  line-height: 0.8;
+  padding-top: 1mm;
+  padding-right: 2.5mm;
+  color: var(--wc-sienna);
+  font-weight: 900;
+  text-shadow: 1px 2px 0px rgba(197, 139, 59, 0.25);
+}
+
+/* ==========================================================================
+   MARCS D'IMATGES AMB FONS D'AQUAREL·LA I VORES SUAUS
+   ========================================================================== */
+
+/* 1. MARC D'IMATGE D'AQUAREL·LA */
+.fig-watercolor {
+  position: relative;
+  background-color: #FAF3E6;
+  background-image:
+    linear-gradient(135deg, rgba(255, 252, 245, 0.58) 0%, rgba(244, 230, 204, 0.68) 100%),
+    url('img/fons_2.jpg');
+  background-size: cover;
+  background-position: center;
+  padding: 3mm;
+  border-radius: 4px 12px 4px 12px;
+  box-shadow: 0 4px 14px rgba(154, 99, 26, 0.12);
+  border: 1.5px solid rgba(197, 139, 59, 0.55);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.fig-watercolor .wc-img-wrap {
+  position: relative;
+  background: rgba(255, 255, 255, 0.65);
+  overflow: hidden;
+  border-radius: 3px 8px 3px 8px;
+  padding: 1.2mm;
+}
+.fig-watercolor .wc-img-wrap img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 2px 6px 2px 6px;
+  -webkit-mask-image: radial-gradient(ellipse 97% 95% at 50% 50%, #000 82%, rgba(0,0,0,0.68) 92%, transparent 100%);
+  mask-image: radial-gradient(ellipse 97% 95% at 50% 50%, #000 82%, rgba(0,0,0,0.68) 92%, transparent 100%);
+  filter: saturate(1.06) contrast(1.02);
+}
+.fig-watercolor.infographic .wc-img-wrap img {
+  -webkit-mask-image: radial-gradient(ellipse 99% 99% at 50% 50%, #000 93%, transparent 100%);
+  mask-image: radial-gradient(ellipse 99% 99% at 50% 50%, #000 93%, transparent 100%);
+}
+
+/* 2. MARC D'IMATGE ARQUEOLÒGICA AMB FONS D'AQUAREL·LA */
+.fig-archaeology {
+  position: relative;
+  background-color: #F4EFE6;
+  background-image:
+    linear-gradient(135deg, rgba(248, 244, 236, 0.62) 0%, rgba(226, 234, 242, 0.68) 100%),
+    url('img/fons_6.jpg');
+  background-size: cover;
+  background-position: center;
+  padding: 3mm;
+  border: 1.5px solid rgba(27, 63, 94, 0.55);
+  outline: 1px solid rgba(197, 139, 59, 0.55);
+  outline-offset: -3.5px;
+  border-radius: 4px 10px 4px 10px;
+  box-shadow: 0 4px 14px rgba(15, 38, 58, 0.12);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.fig-archaeology img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 2px 6px 2px 6px;
+  border: 1px solid rgba(197, 139, 59, 0.45);
+}
+
+.mag-caption {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 7.3pt;
+  line-height: 1.35;
+  color: var(--ink-body);
+  padding-top: 1.6mm;
+  margin-top: 1.4mm;
+  border-top: 1px dashed rgba(168, 122, 58, 0.55);
+}
+.mag-caption strong {
+  color: var(--wc-indigo-deep);
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   QUADRES DE TEXT I DESTACATS AMB TEXTURA D'AQUAREL·LA
+   ========================================================================== */
+.wc-callout {
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(197, 139, 59, 0.45);
+  border-left: 4px solid var(--wc-ochre);
+  border-radius: 3px 10px 3px 10px;
+  padding: 3.2mm 4.2mm;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(154, 99, 26, 0.07);
+}
+.wc-callout::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('img/fons_2.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.28;
+  z-index: 0;
+  pointer-events: none;
+}
+.wc-callout > * {
+  position: relative;
+  z-index: 1;
+}
+.wc-callout.indigo {
+  border-left-color: var(--wc-indigo);
+}
+.wc-callout.crimson {
+  border-left-color: var(--wc-crimson);
+}
+.wc-callout.olive {
+  border-left-color: var(--wc-olive);
+}
+
+.callout-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 8.6pt;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--wc-crimson);
+  margin-bottom: 1.4mm;
+  display: flex;
+  align-items: center;
+  gap: 1.5mm;
+}
+
+.pull-quote {
+  position: relative;
+  background-color: rgba(255, 252, 245, 0.92);
+  background-image:
+    linear-gradient(135deg, rgba(255, 253, 248, 0.72), rgba(245, 232, 208, 0.78)),
+    url('img/fons_4.jpg');
+  background-size: cover;
+  border-top: 2px solid var(--wc-ochre);
+  border-bottom: 2px solid var(--wc-ochre);
+  padding: 3mm 4mm;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 11.4pt;
+  line-height: 1.35;
+  color: var(--wc-indigo-deep);
+  text-align: center;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   PÀGINA 1: PORTADA DE COL·LECCIÓ «JESÚS DE NATZARET · NÚM. 2»
+   ========================================================================== */
+.cover-page {
+  background: var(--paper-white);
+}
+.cover-art-bleed {
+  position: absolute;
+  inset: 4mm;
+  border-radius: 4mm;
+  overflow: hidden;
+  z-index: 1;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+}
+.cover-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+.cover-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 27, 43, 0.90) 0%,
+    rgba(18, 39, 60, 0.64) 32%,
+    rgba(25, 35, 45, 0.12) 55%,
+    rgba(22, 16, 11, 0.82) 81%,
+    rgba(14, 10, 7, 0.95) 100%
+  );
+}
+.cover-wc-wash {
+  position: absolute;
+  inset: 0;
+  background-image: url('img/fons_1.jpg');
+  background-size: cover;
+  mix-blend-mode: soft-light;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.cover-content {
+  position: relative;
+  z-index: 4;
+  height: 100%;
+  padding: 14mm 15mm 14mm 15mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #fff;
+}
+
+.cover-masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.75);
+  padding-bottom: 3.5mm;
+}
+.cover-collection-brand {
+  display: flex;
+  flex-direction: column;
+}
+.cover-collection-label {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 11pt;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #F5D78E;
+}
+.cover-collection-name {
+  font-family: 'Cinzel', serif;
+  font-size: 17pt;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #FFFFFF;
+  line-height: 1.1;
+}
+.cover-issue-badge {
+  display: flex;
+  align-items: center;
+  gap: 2.5mm;
+  background: linear-gradient(135deg, #D4AF37 0%, #9A6B16 100%);
+  color: #14100B;
+  padding: 1.8mm 4mm;
+  border-radius: 3px 10px 3px 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+  border: 1px solid #FFF2C2;
+}
+.cover-issue-label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 7.5pt;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.cover-issue-number {
+  font-family: 'Cinzel', serif;
+  font-size: 16pt;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.cover-title-block {
+  margin-top: 6mm;
+  text-align: center;
+}
+.cover-kicker {
+  display: inline-block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 8.2pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #FFF3D1;
+  background: linear-gradient(90deg, rgba(124, 31, 30, 0.88), rgba(164, 74, 40, 0.88));
+  border: 1px solid rgba(245, 215, 142, 0.65);
+  padding: 1.5mm 5.5mm;
+  margin-bottom: 4.5mm;
+  border-radius: 2px 8px 2px 8px;
+}
+.cover-main-heading {
+  font-family: 'Cinzel', serif;
+  font-size: 31pt;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: #FFFFFF;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+}
+.cover-main-heading span {
+  display: block;
+  color: #F5D78E;
+  font-size: 24.5pt;
+  margin-top: 1.5mm;
+}
+.cover-divider {
+  width: 65mm;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #F5D78E, transparent);
+  margin: 4mm auto;
+}
+.cover-subtitle {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 15pt;
+  color: #FFF8EB;
+  max-width: 150mm;
+  margin: 0 auto;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+  text-align: center;
+}
+.cover-author-credit {
+  margin-top: 4.5mm;
+  display: inline-block;
+  font-family: 'Cinzel', serif;
+  font-size: 11pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #F5D78E;
+  background: rgba(15, 30, 46, 0.82);
+  border: 1px solid rgba(245, 215, 142, 0.6);
+  padding: 1.4mm 6mm;
+  border-radius: 20px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+}
+
+.cover-pub-date {
+  margin-top: 3.2mm;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 9.5pt;
+  font-style: italic;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 248, 235, 0.72);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.85);
+  text-align: center;
+}
+
+.cover-bottom {
+  margin-top: auto;
+}
+.cover-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3.5mm;
+  background: rgba(14, 22, 30, 0.88);
+  border: 1px solid rgba(245, 215, 142, 0.55);
+  border-top: 3px solid #D4AF37;
+  padding: 4.5mm 5mm;
+  border-radius: 4px 12px 4px 12px;
+}
+.cover-hl-item {
+  border-right: 1px solid rgba(245, 215, 142, 0.25);
+  padding-right: 3mm;
+}
+.cover-hl-item:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+.cover-hl-num {
+  font-family: 'Cinzel', serif;
+  font-size: 11pt;
+  font-weight: 800;
+  color: #F5D78E;
+  display: block;
+}
+.cover-hl-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 8.2pt;
+  font-weight: 800;
+  color: #FFFFFF;
+  display: block;
+  margin-bottom: 0.8mm;
+  line-height: 1.2;
+}
+.cover-hl-desc {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 6.8pt;
+  color: #DBD2C3;
+  line-height: 1.3;
+}
+
+/* ==========================================================================
+   PÀGINA 2: ÍNDEX DE CONTINGUTS NAVEGABLE + INTRODUCCIÓ
+   ========================================================================== */
+.p2-grid {
+  display: grid;
+  grid-template-columns: 70mm 1fr;
+  gap: 5.5mm;
+  flex: 1;
+}
+
+.toc-panel {
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.90);
+  border: 1.5px solid rgba(197, 139, 59, 0.55);
+  border-top: 4px solid var(--wc-indigo);
+  border-radius: 4px 12px 4px 12px;
+  padding: 4mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(27, 63, 94, 0.08);
+}
+.toc-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('img/fons_5.jpg');
+  background-size: cover;
+  opacity: 0.30;
+  z-index: 0;
+  pointer-events: none;
+}
+.toc-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.toc-header {
+  border-bottom: 1.5px solid var(--wc-ochre);
+  padding-bottom: 2mm;
+  margin-bottom: 2.5mm;
+}
+.toc-title {
+  font-family: 'Cinzel', serif;
+  font-size: 13pt;
+  font-weight: 800;
+  color: var(--wc-indigo-deep);
+}
+
+.toc-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2.1mm;
+}
+.toc-item {
+  border-bottom: 0.5px dashed rgba(168, 122, 58, 0.55);
+  padding-bottom: 1.6mm;
+}
+.toc-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.toc-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.8mm;
+  text-decoration: none;
+  color: inherit;
+}
+.toc-num {
+  font-family: 'Cinzel', serif;
+  font-size: 9.5pt;
+  font-weight: 900;
+  color: var(--wc-sienna);
+  min-width: 5.5mm;
+}
+.toc-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 7.9pt;
+  font-weight: 700;
+  color: var(--ink-dark);
+  flex: 1;
+  line-height: 1.22;
+}
+.toc-page {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 7.5pt;
+  font-weight: 800;
+  color: #fff;
+  background: var(--wc-indigo);
+  padding: 0.2mm 1.7mm;
+  border-radius: 2px;
+}
+.toc-sublist {
+  list-style: none;
+  padding-left: 5.5mm;
+  margin-top: 1mm;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6mm;
+}
+.toc-sublink {
+  display: flex;
+  justify-content: space-between;
+  text-decoration: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 6.9pt;
+  color: var(--ink-muted);
+  line-height: 1.22;
+}
+
+/* ==========================================================================
+   TAULES I FITXES D'AQUAREL·LA (PÀGINES 3–11)
+   ========================================================================== */
+.sanhedrin-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4mm;
+  margin: 1.5mm 0 0 0;
+}
+.sanhedrin-list li {
+  background-color: rgba(255, 255, 255, 0.92);
+  background-image: linear-gradient(90deg, rgba(252, 246, 235, 0.7), rgba(255, 255, 255, 0.9));
+  border: 1px solid var(--border-ochre);
+  border-left: 3.5px solid var(--wc-indigo);
+  padding: 1.6mm 3mm;
+  border-radius: 2px 6px 2px 6px;
+  font-size: 8.4pt;
+  line-height: 1.35;
+}
+.sanhedrin-list li strong {
+  color: var(--wc-indigo-deep);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.social-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: rgba(255, 255, 255, 0.93);
+  border: 1.5px solid var(--wc-ochre);
+  border-radius: 4px 10px 4px 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(27, 63, 94, 0.08);
+}
+.social-table thead th {
+  background: linear-gradient(135deg, var(--wc-indigo-deep) 0%, var(--wc-indigo) 100%);
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 8.2pt;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 3mm 3.5mm;
+  text-align: left;
+  border-bottom: 2.5px solid var(--wc-ochre);
+}
+.social-table tbody tr:nth-child(even) {
+  background: rgba(247, 238, 222, 0.55);
+}
+.social-table tbody td {
+  padding: 3mm 3.5mm;
+  border-bottom: 1px solid var(--border-ochre);
+  vertical-align: top;
+  font-size: 8.5pt;
+  line-height: 1.42;
+  text-align: left;
+}
+.social-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.tier-badge {
+  display: inline-block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 8.6pt;
+  color: #fff;
+  padding: 1mm 2.4mm;
+  border-radius: 2px 6px 2px 6px;
+  margin-bottom: 0.8mm;
+  width: 100%;
+}
+.tier-1 { background: linear-gradient(135deg, var(--wc-crimson), var(--wc-sienna)); }
+.tier-2 { background: linear-gradient(135deg, var(--wc-indigo-deep), var(--wc-Cobalt)); }
+.tier-3 { background: linear-gradient(135deg, #3A4D1C, var(--wc-olive)); }
+.tier-4 { background: linear-gradient(135deg, #4A3A2C, #6E5844); }
+
+.groups-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.7mm;
+}
+.group-card {
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.92);
+  background-image:
+    linear-gradient(135deg, rgba(255, 253, 249, 0.78), rgba(247, 238, 222, 0.82)),
+    url('img/fons_2.jpg');
+  background-size: cover;
+  border: 1px solid var(--border-ochre);
+  border-left: 4px solid var(--wc-indigo);
+  border-radius: 2px 8px 2px 8px;
+  padding: 1.8mm 3mm;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+.group-card.crimson { border-left-color: var(--wc-crimson); }
+.group-card.gold { border-left-color: var(--wc-ochre); }
+.group-card.olive { border-left-color: var(--wc-olive); }
+.group-card.terracotta { border-left-color: var(--wc-sienna); }
+.group-card.dark { border-left-color: #4A3E35; }
+
+.group-card-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 8.3pt;
+  font-weight: 800;
+  color: var(--ink-dark);
+  margin-bottom: 0.4mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.group-card p {
+  font-size: 7.9pt;
+  line-height: 1.34;
+  margin-bottom: 0;
+}
+
+.temple-courts {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.3mm;
+  margin: 1.5mm 0;
+}
+.temple-courts li {
+  background-color: rgba(255, 255, 255, 0.92);
+  background-image: linear-gradient(90deg, rgba(252, 246, 235, 0.75), rgba(255, 255, 255, 0.92));
+  border: 1px solid var(--border-ochre);
+  border-left: 4px solid var(--wc-ochre);
+  padding: 1.4mm 3mm;
+  border-radius: 2px 6px 2px 6px;
+  font-size: 8.2pt;
+  line-height: 1.32;
+}
+.temple-courts li strong {
+  color: var(--wc-crimson);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Taula del Glossari (Pàgina 11) + Colofó IA IRIS 3 */
+.glossary-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid var(--wc-ochre);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+.glossary-table thead th {
+  background: linear-gradient(135deg, var(--wc-indigo-deep) 0%, var(--wc-indigo) 100%);
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 8pt;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 1.9mm 3mm;
+  text-align: left;
+  border-bottom: 2px solid var(--wc-ochre);
+}
+.glossary-table tbody tr:nth-child(even) {
+  background: rgba(247, 238, 222, 0.5);
+}
+.glossary-table tbody td {
+  padding: 1.35mm 3mm;
+  border-bottom: 0.5px solid var(--border-ochre);
+  font-size: 7.7pt;
+  line-height: 1.26;
+}
+.glossary-table tbody td:first-child {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  color: var(--wc-crimson);
+  width: 42mm;
+  border-right: 1px solid var(--border-ochre);
+}
+
+/* Colofó de Copyright + Transparència IA (Nivell IRIS 3) */
+.colophon-iris-box {
+  position: relative;
+  margin-top: auto;
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid var(--wc-ochre);
+  border-left: 5px solid var(--wc-indigo);
+  border-radius: 4px 12px 4px 12px;
+  padding: 2.8mm 4.5mm;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(27, 63, 94, 0.10);
+}
+.colophon-iris-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('img/fons_1.jpg');
+  background-size: cover;
+  opacity: 0.28;
+  z-index: 0;
+  pointer-events: none;
+}
+.colophon-iris-box > * {
+  position: relative;
+  z-index: 1;
+}
+.colophon-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4mm;
+  padding-bottom: 1.8mm;
+  margin-bottom: 1.8mm;
+  border-bottom: 1px dashed var(--border-ochre);
+}
+.colophon-logos {
+  display: flex;
+  align-items: center;
+  gap: 3.5mm;
+}
+.colophon-crm-logo {
+  height: 13.5mm;
+  width: auto;
+  border-radius: 3px;
+  border: 1px solid rgba(197, 139, 59, 0.45);
+}
+.colophon-cc-logo {
+  height: 8mm;
+  width: auto;
+}
+.colophon-author-info {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 7.4pt;
+  line-height: 1.38;
+  color: var(--ink-dark);
+  text-align: right;
+}
+.colophon-iris-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 6.85pt;
+  line-height: 1.36;
+  color: var(--ink-body);
+  text-align: justify;
+}
+.iris-badge {
+  display: inline-block;
+  background: var(--wc-indigo);
+  color: #fff;
+  font-weight: 800;
+  font-size: 6.5pt;
+  padding: 0.3mm 1.8mm;
+  border-radius: 2px;
+  letter-spacing: 0.03em;
+  margin-right: 1mm;
+}
+
+
+/* ==========================================================================
+   ESTILS DE LES 3 SECCIONS ESPECIALS DE LA COL·LECCIÓ
+   1. Ponts amb el present (Connexió vital i actualitat · Diàleg Fe-Cultura)
+   2. El racó del curiós / Sabies que...? (Anècdotes i dades sorprenents)
+   3. Expedient d'investigació · Detectius del passat (Repte d'investigació)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   SECCIÓ A: PONTS AMB EL PRESENT (Connexió vital i actualitat)
+   -------------------------------------------------------------------------- */
+.vital-bridge-box {
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid rgba(27, 63, 94, 0.45);
+  border-left: 5px solid var(--wc-indigo);
+  border-radius: 4px 14px 4px 14px;
+  padding: 4mm 5mm;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(27, 63, 94, 0.09);
+}
+.vital-bridge-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('img/fons_5.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.30;
+  z-index: 0;
+  pointer-events: none;
+}
+.vital-bridge-box > * {
+  position: relative;
+  z-index: 1;
+}
+.vital-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1.5px solid var(--border-ochre);
+  padding-bottom: 2mm;
+  margin-bottom: 3mm;
+}
+.vital-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.8mm;
+  background: linear-gradient(135deg, var(--wc-indigo-deep), var(--wc-Cobalt));
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 7.6pt;
+  font-weight: 800;
+  padding: 0.8mm 3mm;
+  border-radius: 20px;
+  letter-spacing: 0.03em;
+}
+.vital-subtitle-tag {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: var(--wc-sienna);
+}
+.vital-title {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 11.2pt;
+  font-weight: 900;
+  color: var(--wc-indigo-deep);
+  line-height: 1.28;
+  margin-bottom: 2.2mm;
+}
+.vital-debate-prompt {
+  margin-top: 2.5mm;
+  background: rgba(255, 250, 240, 0.92);
+  border: 1px dashed var(--wc-ochre);
+  border-left: 3.5px solid var(--wc-sienna);
+  padding: 2mm 3.5mm;
+  border-radius: 3px 8px 3px 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 8.1pt;
+  line-height: 1.38;
+  color: var(--ink-dark);
+}
+.vital-debate-prompt strong {
+  color: var(--wc-crimson);
+}
+
+/* --------------------------------------------------------------------------
+   SECCIÓ B: EL RACÓ DEL CURIÓS · SABIES QUE...? (Càpsules sorprenents)
+   -------------------------------------------------------------------------- */
+.curious-section-wrap {
+  position: relative;
+  background-color: rgba(255, 253, 248, 0.90);
+  border: 1.5px solid rgba(197, 139, 59, 0.55);
+  border-radius: 6px 14px 6px 14px;
+  padding: 3.8mm 4.8mm;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(154, 99, 26, 0.08);
+}
+.curious-section-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('img/fons_4.jpg');
+  background-size: cover;
+  opacity: 0.28;
+  z-index: 0;
+  pointer-events: none;
+}
+.curious-section-wrap > * {
+  position: relative;
+  z-index: 1;
+}
+.curious-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1.5px solid var(--wc-ochre);
+  padding-bottom: 1.8mm;
+  margin-bottom: 3mm;
+}
+.curious-main-title {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 11.5pt;
+  font-weight: 900;
+  color: var(--wc-crimson);
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+}
+.curious-grid-4 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3mm;
+}
+.curious-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3mm;
+}
+.curious-card {
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.93);
+  background-image:
+    linear-gradient(135deg, rgba(255, 253, 248, 0.82), rgba(246, 235, 214, 0.85)),
+    url('img/fons_2.jpg');
+  background-size: cover;
+  border: 1px solid rgba(197, 139, 59, 0.5);
+  border-top: 3px solid var(--wc-ochre);
+  border-radius: 3px 10px 3px 10px;
+  padding: 2.6mm 3.4mm;
+  display: flex;
+  gap: 2.8mm;
+  align-items: flex-start;
+  box-shadow: 0 2px 8px rgba(154, 99, 26, 0.06);
+}
+.curious-card.crimson { border-top-color: var(--wc-crimson); }
+.curious-card.indigo  { border-top-color: var(--wc-indigo); }
+.curious-card.olive   { border-top-color: var(--wc-olive); }
+
+.curious-num-circle {
+  flex-shrink: 0;
+  width: 7.2mm;
+  height: 7.2mm;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--wc-ochre), var(--wc-sienna));
+  color: #FFFFFF;
+  font-family: 'Cinzel', serif;
+  font-size: 8.5pt;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+.curious-card.crimson .curious-num-circle { background: linear-gradient(135deg, var(--wc-crimson), var(--wc-sienna)); }
+.curious-card.indigo .curious-num-circle  { background: linear-gradient(135deg, var(--wc-indigo-deep), var(--wc-Cobalt)); }
+.curious-card.olive .curious-num-circle   { background: linear-gradient(135deg, #3A4D1C, var(--wc-olive)); }
+
+.curious-card-body h4 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 8.3pt;
+  font-weight: 800;
+  color: var(--ink-dark);
+  margin-bottom: 0.8mm;
+  line-height: 1.22;
+}
+.curious-card-body p {
+  font-size: 7.9pt;
+  line-height: 1.36;
+  margin-bottom: 0;
+  color: var(--ink-body);
+}
+
+/* --------------------------------------------------------------------------
+   SECCIÓ C: EXPEDIENT D'INVESTIGACIÓ · DETECTIUS DEL PASSAT (Repte CSI)
+   -------------------------------------------------------------------------- */
+.investigation-dossier {
+  position: relative;
+  background-color: rgba(255, 253, 249, 0.94);
+  border: 1.5px solid rgba(27, 63, 94, 0.55);
+  border-top: 4.5px solid var(--wc-crimson);
+  border-radius: 4px 14px 4px 14px;
+  padding: 4mm 5mm;
+  overflow: hidden;
+  box-shadow: 0 5px 16px rgba(15, 38, 58, 0.11);
+}
+.investigation-dossier::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('img/fons_8.jpg');
+  background-size: cover;
+  opacity: 0.28;
+  z-index: 0;
+  pointer-events: none;
+}
+.investigation-dossier > * {
+  position: relative;
+  z-index: 1;
+}
+.dossier-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1.5px solid var(--border-ochre);
+  padding-bottom: 2mm;
+  margin-bottom: 3mm;
+}
+.dossier-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.8mm;
+  background: linear-gradient(135deg, var(--wc-crimson), var(--wc-sienna));
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 7.6pt;
+  font-weight: 800;
+  padding: 0.8mm 3.2mm;
+  border-radius: 3px 8px 3px 8px;
+  letter-spacing: 0.04em;
+}
+.dossier-title {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 12pt;
+  font-weight: 900;
+  color: var(--wc-indigo-deep);
+  line-height: 1.25;
+  margin-bottom: 2mm;
+}
+.clues-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3mm;
+  margin: 2.5mm 0 3mm 0;
+}
+.clue-card {
+  background-color: rgba(255, 255, 255, 0.92);
+  background-image:
+    linear-gradient(135deg, rgba(255, 253, 248, 0.82), rgba(235, 241, 246, 0.84)),
+    url('img/fons_6.jpg');
+  background-size: cover;
+  border: 1px solid rgba(27, 63, 94, 0.35);
+  border-left: 3.5px solid var(--wc-indigo);
+  border-radius: 3px 8px 3px 8px;
+  padding: 2.2mm 3mm;
+}
+.clue-card h5 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 8pt;
+  font-weight: 800;
+  color: var(--wc-indigo-deep);
+  margin-bottom: 0.8mm;
+}
+.clue-card p {
+  font-size: 7.65pt;
+  line-height: 1.34;
+  margin-bottom: 0;
+}
+
+.guide-questions-panel {
+  background-color: rgba(255, 251, 242, 0.95);
+  border: 1.5px solid var(--wc-ochre);
+  border-radius: 4px 10px 4px 10px;
+  padding: 2.8mm 4mm;
+}
+.guide-questions-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 8.4pt;
+  font-weight: 800;
+  color: var(--wc-crimson);
+  margin-bottom: 2mm;
+  display: flex;
+  align-items: center;
+  gap: 1.8mm;
+}
+.guide-q-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8mm;
+}
+.guide-q-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 2.5mm;
+  font-size: 8.1pt;
+  line-height: 1.38;
+}
+.guide-q-num {
+  flex-shrink: 0;
+  background: var(--wc-indigo);
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 7pt;
+  font-weight: 800;
+  padding: 0.3mm 1.8mm;
+  border-radius: 3px;
+  margin-top: 0.3mm;
+}
+
+/* ==========================================================================
+   SECCIÓ 4: HISTÒRIA GRÀFICA EN VINYETES (Crònica il·lustrada)
+   ========================================================================== */
+.comic-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(95deg, var(--wc-indigo-deep) 0%, var(--wc-crimson) 55%, var(--wc-ochre) 100%);
+  color: #FFFFFF;
+  padding: 2mm 4.2mm;
+  border-radius: 3px 10px 3px 6px;
+  margin-bottom: 2.4mm;
+  box-shadow: 0 2px 6px rgba(15, 38, 58, 0.18);
+  border-left: 4px solid var(--wc-gold);
+}
+.comic-section-header .comic-kicker {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 7.6pt;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+.comic-section-header .comic-page-badge {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 6.9pt;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.22);
+  padding: 0.4mm 2.4mm;
+  border-radius: 10px;
+}
+
+/* Contenidor per a planxa vertical completa (1 pàgina de PDF vertical per pàgina de revista) */
+.comic-sheet-portrait {
+  background-color: rgba(255, 253, 248, 0.94);
+  background-image:
+    linear-gradient(135deg, rgba(255, 252, 244, 0.85), rgba(244, 232, 212, 0.85)),
+    url('img/fons_2.jpg');
+  background-size: cover;
+  border: 1.5px solid rgba(181, 84, 53, 0.45);
+  border-radius: 4px 10px 4px 10px;
+  padding: 2.5mm;
+  box-shadow: 0 3px 10px rgba(74, 44, 24, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.comic-sheet-portrait img {
+  width: 100%;
+  max-height: 222mm;
+  object-fit: contain;
+  border-radius: 3px;
+  border: 1px solid rgba(74, 44, 24, 0.25);
+  background: #FFFFFF;
+}
+
+/* Contenidor per a 2 planxes horitzontals (16:9) apilades en 1 pàgina de revista */
+.comic-sheet-landscape-pair {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.8mm;
+  flex: 1;
+}
+.comic-slide-card {
+  background-color: rgba(255, 253, 248, 0.94);
+  background-image:
+    linear-gradient(135deg, rgba(255, 252, 244, 0.86), rgba(244, 232, 212, 0.86)),
+    url('img/fons_4.jpg');
+  background-size: cover;
+  border: 1.5px solid rgba(168, 122, 58, 0.52);
+  border-radius: 4px 10px 4px 10px;
+  padding: 2mm 2.6mm;
+  box-shadow: 0 3px 10px rgba(74, 44, 24, 0.12);
+  display: flex;
+  flex-direction: column;
+}
+.comic-slide-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2mm;
+  margin-bottom: 1.3mm;
+  padding-bottom: 1mm;
+  border-bottom: 1px solid rgba(168, 122, 58, 0.35);
+}
+.comic-slide-top-left {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+}
+.comic-slide-badge {
+  background: linear-gradient(135deg, var(--wc-crimson), var(--wc-sienna));
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 6.7pt;
+  font-weight: 800;
+  padding: 0.35mm 2mm;
+  border-radius: 2px 6px 2px 6px;
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+}
+.comic-slide-badge.indigo {
+  background: linear-gradient(135deg, var(--wc-indigo-deep), var(--wc-Cobalt));
+}
+.comic-slide-badge.olive {
+  background: linear-gradient(135deg, #2D3E14, var(--wc-olive));
+}
+.comic-slide-title {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 8.3pt;
+  font-weight: 900;
+  color: var(--ink-dark);
+}
+.comic-slide-era {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 6.8pt;
+  font-weight: 800;
+  color: var(--wc-indigo-deep);
+  background: rgba(197, 139, 59, 0.22);
+  border: 1px solid rgba(197, 139, 59, 0.55);
+  padding: 0.3mm 2mm;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+.comic-slide-card img {
+  width: 100%;
+  height: 96.5mm;
+  object-fit: contain;
+  border-radius: 3px;
+  border: 1px solid rgba(74, 44, 24, 0.25);
+  background: #FAF6EE;
+  display: block;
+}
+.comic-caption {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 7.15pt;
+  line-height: 1.3;
+  color: var(--ink-body);
+  text-align: left;
+  margin-top: 1.2mm;
+  padding-top: 1mm;
+  border-top: 1px dashed rgba(168, 122, 58, 0.45);
+}
+.comic-caption strong {
+  color: var(--wc-crimson);
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   SECCIO DE BIBLIOGRAFIA DE REFERENCIA (APA 7a EDICIO)
+   ========================================================================== */
+.biblio-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: calc(100% - 20mm);
+  box-sizing: border-box;
+}
+
+.biblio-note {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 8pt;
+  line-height: 1.4;
+  color: var(--ink-dark);
+  background: rgba(255, 255, 255, 0.65);
+  border-left: 3.5px solid var(--wc-gold);
+  padding: 2mm 3.5mm;
+  border-radius: 4px;
+  margin-bottom: 3mm;
+}
+
+.biblio-columns {
+  column-count: 2;
+  column-gap: 5.5mm;
+  flex: 1;
+}
+
+.biblio-entry {
+  padding-left: 6.5mm;
+  text-indent: -6.5mm;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 8.7pt;
+  line-height: 1.4;
+  margin-bottom: 3mm;
+  color: #2C2621;
+  text-align: justify;
+  break-inside: avoid;
+}
+
+.biblio-entry em {
+  font-style: italic;
+  color: var(--wc-indigo-deep);
+}
+
+.biblio-entry strong {
+  color: #1E1A17;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   CITACIONS BÍBLIQUES TEXTUALS (BCI — BÍBLIA CATALANA INTERCONFESSIONAL)
+   Tipografia dedicada Crimson Pro, capçalera amb sigla BCI i versicles rubricats
+   ========================================================================== */
+.bci-scripture {
+  position: relative;
+  background-color: #FCF8EE;
+  background-image: linear-gradient(135deg, rgba(254, 251, 243, 0.95) 0%, rgba(246, 236, 214, 0.93) 100%);
+  border: 1px solid rgba(176, 128, 52, 0.62);
+  border-left: 4px solid #8B261D;
+  box-shadow: inset 2px 0 0 rgba(216, 164, 78, 0.55), 0 2px 9px rgba(120, 82, 24, 0.08);
+  border-radius: 3px 9px 3px 9px;
+  padding: 2mm 3.4mm 2.2mm 3.6mm;
+  margin: 1.4mm 0 2mm 0;
+  overflow: hidden;
+}
+.bci-scripture::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('img/fons_4.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.22;
+  z-index: 0;
+  pointer-events: none;
+}
+.bci-scripture > * {
+  position: relative;
+  z-index: 1;
+}
+
+.bci-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2mm;
+  padding-bottom: 1mm;
+  margin-bottom: 1.4mm;
+  border-bottom: 1px solid rgba(180, 134, 62, 0.4);
+}
+.bci-ref-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 7.7pt;
+  font-weight: 800;
+  color: #6E1D16;
+  letter-spacing: 0.03em;
+}
+.bci-sigla-badge {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 6.2pt;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5A3E14;
+  background: rgba(216, 164, 78, 0.28);
+  border: 1px solid rgba(180, 134, 62, 0.58);
+  padding: 0.25mm 1.8mm;
+  border-radius: 9px;
+  white-space: nowrap;
+}
+
+.bci-scripture .bci-body {
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 8.8pt;
+  line-height: 1.32;
+  color: #211A13;
+  font-weight: 400;
+}
+.bci-scripture .bci-body p {
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  margin-bottom: 0.95mm;
+  text-align: justify;
+  hyphens: auto;
+}
+.bci-scripture .bci-body p:last-child {
+  margin-bottom: 0;
+}
+.bci-scripture .bci-body.bci-cols-2 {
+  column-count: 2;
+  column-gap: 4.4mm;
+  column-rule: 0.8px solid rgba(197, 139, 59, 0.42);
+}
+
+.bci-dual-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 4.2mm;
+  align-items: start;
+}
+.bci-subpassage-label {
+  font-family: 'Cinzel', serif;
+  font-size: 7.1pt;
+  font-weight: 800;
+  color: #6E1D16;
+  margin-bottom: 0.7mm;
+  display: block;
+  border-bottom: 0.8px dashed rgba(180, 134, 62, 0.45);
+  padding-bottom: 0.35mm;
+}
+
+sup.bci-v {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 5.7pt;
+  font-weight: 800;
+  color: #8B261D;
+  vertical-align: super;
+  line-height: 0;
+  margin-right: 0.45mm;
+  margin-left: 0.2mm;
+  font-style: normal;
+}
+
+.bci-scripture .bci-body .bci-poetry {
+  padding-left: 2.6mm;
+  border-left: 1.5px solid rgba(197, 139, 59, 0.55);
+  margin: 0.7mm 0 0.9mm 0.6mm;
+  text-align: left !important;
+  hyphens: none;
+}
+.bci-poetry-line {
+  display: block;
+  text-indent: -1.5mm;
+  padding-left: 1.5mm;
+  line-height: 1.27;
+}
+.bci-scripture .bci-body em {
+  font-style: italic;
+  color: #3A2516;
+}
+
+/* Estils especifics de la revista */
+
+    /* Ajustos específics per al Número Especial 4 */
+    .cover-art-bleed {
+      background-color: #0C1B2B;
+    }
+    .cover-art-bleed .cover-bg {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      top: 74.5mm;
+      height: 214.5mm;
+      object-fit: cover;
+      object-position: center 28%;
+      z-index: 1;
+    }
+    .cover-page .cover-wc-wash {
+      top: 74.5mm;
+      height: 214.5mm;
+      z-index: 2;
+      opacity: 0.25;
+      mix-blend-mode: multiply;
+    }
+    .cover-art-bleed .cover-overlay-r4 {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: auto;
+      height: 74.5mm;
+      z-index: 3;
+      pointer-events: none;
+      background: #0C1B2B;
+      border-bottom: 1.5px solid rgba(216, 164, 78, 0.85);
+      box-shadow: 0 3px 12px rgba(10, 20, 32, 0.22);
+    }
+    .glossary-table.glossary-3col tbody td:first-child {
+      width: 34mm;
+    }
+    .glossary-table.glossary-3col tbody td:nth-child(2) {
+      width: 38mm;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--wc-indigo-deep);
+      border-right: 1px solid var(--border-ochre);
+    }
+    .ethic-dilemma-box {
+      margin-top: 1.8mm;
+      background: rgba(255, 250, 240, 0.94);
+      border: 1px dashed var(--wc-ochre);
+      border-left: 3.5px solid var(--wc-crimson);
+      padding: 1.8mm 3mm;
+      border-radius: 3px 8px 3px 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 7.75pt;
+      line-height: 1.34;
+      color: var(--ink-dark);
+      text-align: justify;
+    }
+    .ethic-dilemma-box strong {
+      color: var(--wc-crimson);
+    }
+    .episode-card {
+      position: relative;
+      background-color: rgba(255, 255, 255, 0.91);
+      border: 1px solid rgba(197, 139, 59, 0.45);
+      border-top: 3px solid var(--wc-indigo);
+      border-radius: 4px 12px 4px 12px;
+      padding: 2.8mm 3.8mm;
+      box-shadow: 0 3px 10px rgba(27, 63, 94, 0.06);
+    }
+    .episode-card.crimson-top {
+      border-top-color: var(--wc-crimson);
+    }
+    .episode-card.olive-top {
+      border-top-color: var(--wc-olive);
+    }
+    .episode-card.ochre-top {
+      border-top-color: var(--wc-ochre);
+    }
+    .episode-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 2mm;
+      border-bottom: 1.2px solid var(--border-ochre);
+      padding-bottom: 1mm;
+      margin-bottom: 1.8mm;
+    }
+    .episode-title {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 9.6pt;
+      font-weight: 900;
+      color: var(--wc-indigo-deep);
+      line-height: 1.22;
+    }
+    .episode-ref {
+      flex-shrink: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 7.1pt;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, var(--wc-crimson), var(--wc-sienna));
+      padding: 0.4mm 2.2mm;
+      border-radius: 10px;
+    }
+    .episode-card p {
+      font-size: 8.05pt;
+      line-height: 1.37;
+      margin-bottom: 1.4mm;
+    }
+    .fig-contain-clean {
+      -webkit-mask-image: none !important;
+      mask-image: none !important;
+      object-fit: contain !important;
+      background: #FAF5EA;
+    }
+    .comic-slide-card img {
+      height: 92.5mm;
+      object-fit: contain;
+    }
+    .sinopsi-table tbody td {
+      padding: 2.15mm 2.5mm !important;
+      font-size: 7.5pt !important;
+      line-height: 1.29 !important;
+    }
+  
+/* ==========================================================================
+   COL·LECCIÓ «JESÚS DE NATZARET» — ESTILS DE L'APLICACIÓ INTERACTIVA EDTECH
+   Autor: Carles Maria Rivas (carlespd@outlook.com) · Llicència CC BY-SA 4.0
+   ========================================================================== */
+
+:root {
+  --edtech-bar-h: 58px;
+  --edtech-drawer-w: 520px;
+}
+
+@media screen {
+  html {
+    background: #1B232C;
+  }
+
+  body {
+    background: radial-gradient(circle at top center, #243342 0%, #161E26 65%, #11161C 100%) !important;
+    min-height: 100vh;
+    padding-top: 0 !important;
+    padding-bottom: 32px;
+    margin: 0;
+  }
+
+  .edtech-pages-wrap {
+    transition: padding-right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  @media (min-width: 1320px) {
+    body.drawer-open .edtech-topbar {
+      width: calc(100% - var(--edtech-drawer-w));
+    }
+    body.drawer-open .edtech-pages-wrap {
+      padding-right: calc(var(--edtech-drawer-w) + 16px);
+    }
+  }
+
+  .page {
+    width: min(210mm, 100%) !important;
+    margin: 22px auto !important;
+    border-radius: 4px;
+    box-shadow: 0 14px 44px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.25);
+    scroll-margin-top: calc(var(--edtech-bar-h) + 14px);
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .page:not(.cover-page) {
+    height: auto !important;
+    min-height: 297mm;
+    overflow: visible !important;
+  }
+
+  .cover-page {
+    aspect-ratio: 210 / 297;
+    height: auto !important;
+    min-height: 297mm;
+  }
+
+  /* Cursors d'ampliació per a imatges, mapes, infografies i vinyetes */
+  .page:not(.cover-page) img:not(.header-logo-crm):not(.colophon-crm-logo):not(.colophon-cc-logo) {
+    cursor: zoom-in;
+    transition: filter 0.2s ease, transform 0.2s ease;
+  }
+
+  .page:not(.cover-page) img:not(.header-logo-crm):not(.colophon-crm-logo):not(.colophon-cc-logo):hover {
+    filter: brightness(1.03);
+  }
+}
+
+/* ==========================================================================
+   BARRA SUPERIOR ENGANXOSA (IDENTIFICACIÓ, PROGRÉS I ENVIAMENT)
+   ========================================================================== */
+.edtech-topbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 820;
+  min-height: var(--edtech-bar-h);
+  background: linear-gradient(90deg, rgba(13, 32, 50, 0.98) 0%, rgba(23, 52, 78, 0.98) 55%, rgba(13, 32, 50, 0.98) 100%);
+  border-bottom: 2px solid rgba(216, 164, 78, 0.85);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(8px);
+  color: #FFFDF8;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  display: flex;
+  align-items: center;
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.edtech-topbar-inner {
+  width: 100%;
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: 7px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.edtech-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.edtech-brand-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1.5px solid #D8A44E;
+  flex-shrink: 0;
+}
+
+.edtech-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.16;
+}
+
+.edtech-brand-kicker {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #F5D78E;
+}
+
+.edtech-brand-title {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 210px;
+}
+
+.edtech-student-form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.edtech-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(245, 215, 142, 0.4);
+  border-radius: 7px;
+  padding: 4px 8px;
+}
+
+.edtech-input-wrap label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #F5D78E;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.edtech-input-wrap input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 105px;
+  width: 132px;
+}
+
+.edtech-input-wrap input.email-input {
+  min-width: 135px;
+  width: 168px;
+}
+
+.edtech-input-wrap input.short-input {
+  min-width: 68px;
+  width: 78px;
+}
+
+.edtech-autoid-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(216, 164, 78, 0.22);
+  color: #FFE29E;
+  border: 1px solid rgba(216, 164, 78, 0.65);
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.edtech-autoid-btn:hover {
+  background: #D8A44E;
+  color: #0F263A;
+}
+
+.edtech-autoid-btn.is-verified {
+  background: #DCFCE7;
+  color: #166534;
+  border-color: #4D7C0F;
+}
+
+.edtech-autoid-btn.is-classroom-hint {
+  background: #F59E0B;
+  color: #0F263A;
+  border-color: #FEF08A;
+}
+
+.edtech-input-wrap input::placeholder {
+  color: rgba(255, 248, 235, 0.55);
+  font-weight: 400;
+}
+
+.edtech-input-wrap.input-error {
+  border-color: #FCA5A5;
+  background: rgba(185, 28, 28, 0.25);
+}
+
+.edtech-progress-zone {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.edtech-progress-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 136px;
+}
+
+.edtech-progress-text {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #FFF3D1;
+  gap: 6px;
+}
+
+.edtech-progress-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.edtech-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #D8A44E, #7CB342);
+  border-radius: 99px;
+  transition: width 0.35s ease;
+}
+
+.edtech-jump-select {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFDF8;
+  border: 1px solid rgba(245, 215, 142, 0.4);
+  border-radius: 7px;
+  padding: 5px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+  max-width: 150px;
+}
+
+.edtech-jump-select option {
+  background: #0F263A;
+  color: #FFFFFF;
+}
+
+.edtech-btn-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #D8A44E 0%, #B87B22 100%);
+  color: #141A21;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12.5px;
+  font-weight: 800;
+  border: 1px solid #FFE29E;
+  border-radius: 8px;
+  padding: 7px 13px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+  transition: transform 0.16s ease, filter 0.16s ease;
+  white-space: nowrap;
+}
+
+.edtech-btn-submit:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   DISPARADORS COMPACTES DINS EL FLUX DEL DOSSIER (TRIGGERS)
+   ========================================================================== */
+.edtech-trigger-slot {
+  margin-top: auto;
+  padding-top: 2.8mm;
+  margin-bottom: 1.5mm;
+}
+
+.edtech-trigger-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2.6mm 4mm;
+  background: linear-gradient(135deg, rgba(255, 251, 242, 0.96) 0%, rgba(247, 238, 220, 0.96) 100%);
+  border: 1.5px solid rgba(197, 139, 59, 0.72);
+  border-left: 4.5px solid #1B3F5E;
+  border-radius: 4px 12px 4px 12px;
+  box-shadow: 0 4px 12px rgba(27, 63, 94, 0.09);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.edtech-trigger-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(27, 63, 94, 0.15);
+  border-color: #9A631A;
+}
+
+.edtech-trigger-card.is-done {
+  border-left-color: #4A5E28;
+  background: linear-gradient(135deg, rgba(244, 249, 238, 0.97) 0%, rgba(235, 244, 226, 0.97) 100%);
+  border-color: rgba(74, 94, 40, 0.55);
+}
+
+.edtech-trigger-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.edtech-trigger-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #0F263A;
+  color: #F5D78E;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.edtech-trigger-card.is-done .edtech-trigger-icon {
+  background: #4A5E28;
+  color: #FFFFFF;
+}
+
+.edtech-trigger-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.edtech-trigger-kicker {
+  font-size: 7.4pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #7C1F1E;
+}
+
+.edtech-trigger-card.is-done .edtech-trigger-kicker {
+  color: #364B18;
+}
+
+.edtech-trigger-title {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 9.2pt;
+  font-weight: 900;
+  color: #0F263A;
+  line-height: 1.25;
+}
+
+.edtech-trigger-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.edtech-status-badge {
+  font-size: 7.5pt;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: rgba(197, 139, 59, 0.18);
+  color: #7A4B0E;
+  border: 1px solid rgba(197, 139, 59, 0.45);
+  white-space: nowrap;
+}
+
+.edtech-trigger-card.is-done .edtech-status-badge {
+  background: rgba(74, 94, 40, 0.16);
+  color: #2E4212;
+  border-color: rgba(74, 94, 40, 0.45);
+}
+
+.edtech-trigger-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #0F263A;
+  color: #FFF8EB;
+  font-size: 7.8pt;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.edtech-trigger-card.is-done .edtech-trigger-cta {
+  background: #3B4F1E;
+}
+
+/* ==========================================================================
+   PANELL LATERAL DESPLEGABLE (SLIDE-OVER DRAWER NO BLOQUEJANT)
+   ========================================================================== */
+.edtech-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 22, 34, 0.48);
+  backdrop-filter: blur(2px);
+  z-index: 930;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+@media (min-width: 1320px) {
+  .edtech-drawer-backdrop {
+    display: none;
+  }
+}
+
+body.drawer-open .edtech-drawer-backdrop {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.edtech-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(var(--edtech-drawer-w), 100vw);
+  background: #FCF9F2;
+  border-left: 3px solid #D8A44E;
+  box-shadow: -10px 0 36px rgba(0, 0, 0, 0.34);
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(102%);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: #1A1612;
+}
+
+body.drawer-open .edtech-drawer {
+  transform: translateX(0) !important;
+}
+
+.edtech-drawer-header {
+  background: linear-gradient(135deg, #0F263A 0%, #1B3F5E 100%);
+  color: #FFFFFF;
+  padding: 15px 18px;
+  border-bottom: 2px solid #D8A44E;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.edtech-drawer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #F5D78E;
+  margin-bottom: 4px;
+}
+
+.edtech-drawer-title {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.28;
+  color: #FFFFFF;
+}
+
+.edtech-drawer-subtitle {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: rgba(255, 248, 235, 0.85);
+  margin-top: 5px;
+}
+
+.edtech-drawer-close {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.edtech-drawer-close:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.edtech-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 18px 20px;
+}
+
+.edtech-drawer-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: rgba(27, 63, 94, 0.07);
+  border: 1px solid rgba(27, 63, 94, 0.2);
+  border-left: 3.5px solid #1B3F5E;
+  border-radius: 6px;
+  padding: 9px 11px;
+  font-size: 12.5px;
+  line-height: 1.42;
+  color: #1A242F;
+  margin-bottom: 14px;
+}
+
+.edtech-chart-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(168, 122, 58, 0.35);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.edtech-chart-caption {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0F263A;
+  margin-bottom: 6px;
+}
+
+.edtech-chart-box {
+  position: relative;
+  width: 100%;
+  height: 175px;
+}
+
+/* Targetes d'exercici dins el Drawer */
+.edtech-item-card {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(168, 122, 58, 0.38);
+  border-radius: 9px;
+  padding: 11px 13px;
+  margin-bottom: 10px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.edtech-item-card.is-correct {
+  border-color: #4A5E28;
+  background: #F4FAEC;
+}
+
+.edtech-item-card.is-wrong {
+  border-color: #B91C1C;
+  background: #FEF2F2;
+}
+
+.edtech-item-q {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1A1612;
+  line-height: 1.42;
+  margin-bottom: 8px;
+}
+
+.edtech-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.edtech-opt-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid rgba(27, 63, 94, 0.22);
+  border-radius: 7px;
+  background: #FDFBF7;
+  font-size: 12.6px;
+  line-height: 1.38;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.edtech-opt-label:hover {
+  background: #F4EFE4;
+  border-color: #C58B3B;
+}
+
+.edtech-opt-label input[type="radio"] {
+  margin-top: 2px;
+  accent-color: #0F263A;
+  flex-shrink: 0;
+}
+
+.edtech-select {
+  width: 100%;
+  background: #FDFBF7;
+  border: 1.5px solid rgba(27, 63, 94, 0.35);
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12.6px;
+  font-weight: 600;
+  color: #0F263A;
+  cursor: pointer;
+}
+
+.edtech-classify-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.edtech-cat-btn {
+  flex: 1 1 auto;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 7px;
+  border: 1.5px solid rgba(27, 63, 94, 0.32);
+  background: #FDFBF7;
+  color: #0F263A;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.edtech-cat-btn:hover {
+  border-color: #C58B3B;
+  background: #F7EEDC;
+}
+
+.edtech-cat-btn.selected {
+  background: #0F263A;
+  color: #FFF8EB;
+  border-color: #0F263A;
+}
+
+/* SortableJS targetes ordenables */
+.edtech-sort-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.edtech-sort-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(168, 122, 58, 0.48);
+  border-radius: 9px;
+  padding: 9px 10px;
+  cursor: grab;
+  user-select: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.edtech-sort-item:active {
+  cursor: grabbing;
+}
+
+.edtech-sort-item.sortable-ghost {
+  opacity: 0.45;
+  background: #F5E6C4;
+}
+
+.edtech-sort-item.is-correct {
+  border-color: #4A5E28;
+  background: #F4FAEC;
+}
+
+.edtech-sort-item.is-wrong {
+  border-color: #B91C1C;
+  background: #FEF2F2;
+}
+
+.edtech-sort-pos {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #0F263A;
+  color: #F5D78E;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.edtech-sort-text {
+  flex: 1;
+  font-size: 12.6px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #1A1612;
+}
+
+.edtech-sort-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.edtech-move-btn {
+  background: #F3ECDC;
+  border: 1px solid rgba(168, 122, 58, 0.45);
+  color: #1A1612;
+  width: 24px;
+  height: 20px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.edtech-move-btn:hover {
+  background: #D8A44E;
+  color: #0F263A;
+}
+
+.edtech-feedback-msg {
+  margin-top: 7px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 11.8px;
+  line-height: 1.38;
+  font-weight: 600;
+}
+
+.is-correct .edtech-feedback-msg {
+  background: rgba(74, 94, 40, 0.14);
+  color: #253A0E;
+}
+
+.is-wrong .edtech-feedback-msg {
+  background: rgba(185, 28, 28, 0.11);
+  color: #7F1D1D;
+}
+
+.edtech-drawer-footer {
+  padding: 12px 18px;
+  background: #F4EDE0;
+  border-top: 1.5px solid rgba(168, 122, 58, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.edtech-drawer-score-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #0F263A;
+  background: #FFFFFF;
+  border: 1px solid rgba(168, 122, 58, 0.45);
+  padding: 7px 11px;
+  border-radius: 7px;
+}
+
+.edtech-drawer-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edtech-btn-primary {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #0F263A;
+  color: #FFFFFF;
+  border: 1px solid #0F263A;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.edtech-btn-primary:hover {
+  background: #1B3F5E;
+}
+
+.edtech-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: #FFFFFF;
+  color: #0F263A;
+  border: 1.5px solid rgba(27, 63, 94, 0.35);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.edtech-btn-secondary:hover {
+  background: #FAF3E6;
+}
+
+/* ==========================================================================
+   PEU DE PÀGINA DE L'APLICACIÓ I BOTÓ DOCENT INTEL·LIGENT
+   ========================================================================== */
+.edtech-app-footer {
+  max-width: 210mm;
+  margin: 14px auto 0;
+  padding: 14px 18px;
+  background: rgba(13, 32, 50, 0.92);
+  border: 1px solid rgba(216, 164, 78, 0.55);
+  border-radius: 8px;
+  color: rgba(255, 248, 235, 0.88);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.edtech-btn-docent {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(216, 164, 78, 0.16);
+  color: #F5D78E;
+  border: 1px solid rgba(216, 164, 78, 0.65);
+  border-radius: 7px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.edtech-btn-docent:hover {
+  background: rgba(216, 164, 78, 0.3);
+}
+
+.edtech-btn-docent[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   BOTONS D'UTILITAT TOPBAR I COMPONENTS GAMIFICATS CREATIUS
+   ========================================================================== */
+.edtech-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.11);
+  color: #FFF8EB;
+  border: 1px solid rgba(245, 215, 142, 0.45);
+  border-radius: 7px;
+  padding: 5px 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.edtech-icon-btn:hover {
+  background: rgba(216, 164, 78, 0.25);
+  border-color: #FFE29E;
+}
+
+.edtech-icon-btn.is-muted {
+  opacity: 0.68;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* Piràmide esglaonada reactiva */
+.edtech-pyramid-list {
+  align-items: center;
+}
+
+.edtech-pyramid-list .edtech-sort-item {
+  transition: width 0.2s ease, transform 0.16s ease;
+}
+
+.edtech-pyramid-list .edtech-sort-item:nth-child(1) { width: 76%; }
+.edtech-pyramid-list .edtech-sort-item:nth-child(2) { width: 84%; }
+.edtech-pyramid-list .edtech-sort-item:nth-child(3) { width: 92%; }
+.edtech-pyramid-list .edtech-sort-item:nth-child(4) { width: 100%; }
+
+/* Hotspot d'imatge + banc d'etiquetes */
+.edtech-hotspot-stage {
+  position: relative;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #C58B3B;
+  margin-bottom: 10px;
+  background: #141A21;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.edtech-hotspot-stage img {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: default !important;
+}
+
+.edtech-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #7C1F1E;
+  color: #FFF8EB;
+  border: 2.5px solid #FFE29E;
+  font-weight: 900;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+  z-index: 4;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.edtech-pin:hover,
+.edtech-pin.active-pin {
+  transform: translate(-50%, -50%) scale(1.16);
+  background: #D8A44E;
+  color: #0F263A;
+}
+
+.edtech-pin.filled-pin {
+  background: #4A5E28;
+  color: #FFFFFF;
+}
+
+.edtech-pin.pin-ok { background: #2E6F20; border-color: #BBF7D0; }
+.edtech-pin.pin-err { background: #B91C1C; border-color: #FECACA; }
+
+.edtech-tag-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+  background: #F4EDE0;
+  border: 1.5px dashed #C58B3B;
+  border-radius: 9px;
+  margin-bottom: 10px;
+}
+
+.edtech-tag-chip {
+  background: #0F263A;
+  color: #FFF8EB;
+  border: 1.5px solid #D8A44E;
+  border-radius: 99px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: grab;
+  user-select: none;
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+
+.edtech-tag-chip:hover {
+  transform: translateY(-1px);
+  background: #1B3F5E;
+}
+
+.edtech-tag-chip.selected-chip {
+  background: #D8A44E;
+  color: #0F263A;
+  box-shadow: 0 0 0 3px rgba(124, 31, 30, 0.35);
+}
+
+.edtech-tag-chip.used-chip {
+  opacity: 0.45;
+  background: #5C5145;
+}
+
+.edtech-hotspot-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.edtech-hotspot-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(27, 63, 94, 0.32);
+  border-radius: 8px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+.edtech-hotspot-slot.active-slot {
+  border-color: #D8A44E;
+  background: #FFF9EE;
+}
+
+.edtech-hotspot-slot.is-correct { border-color: #4A5E28; background: #F4FAEC; }
+.edtech-hotspot-slot.is-wrong { border-color: #B91C1C; background: #FEF2F2; }
+
+.edtech-pin-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #7C1F1E;
+  color: #FFF;
+  font-weight: 900;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.edtech-slot-clear {
+  background: #EFE6D5;
+  border: none;
+  color: #7C1F1E;
+  font-weight: 800;
+  border-radius: 5px;
+  padding: 2px 7px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+/* Rough.js Connector amb fletxes */
+.edtech-arrow-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 56px 1fr;
+  gap: 8px 0;
+  align-items: stretch;
+  margin-bottom: 10px;
+  padding: 4px 0;
+}
+
+.edtech-arrow-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.edtech-arrow-col {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  justify-content: space-between;
+  z-index: 4;
+}
+
+.edtech-arrow-node {
+  position: relative;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(27, 63, 94, 0.35);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: #1A1612;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.edtech-arrow-node.selected-node {
+  border-color: #D8A44E;
+  background: #FFF8EA;
+  box-shadow: 0 0 0 3px rgba(216, 164, 78, 0.35);
+}
+
+.edtech-arrow-node.linked-node {
+  border-color: #1B3F5E;
+  background: #F4F7FA;
+}
+
+.edtech-arrow-node.is-correct { border-color: #4A5E28; background: #F4FAEC; }
+.edtech-arrow-node.is-wrong { border-color: #B91C1C; background: #FEF2F2; }
+
+.edtech-port-dot {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #0F263A;
+  border: 2px solid #F5D78E;
+}
+
+.edtech-arrow-col.left-col .edtech-port-dot { right: -6px; }
+.edtech-arrow-col.right-col .edtech-port-dot { left: -6px; }
+
+/* Leaflet Mapa Interactiu */
+.edtech-leaflet-box {
+  width: 100%;
+  height: 235px;
+  border-radius: 10px;
+  border: 2px solid #1B3F5E;
+  overflow: hidden;
+  margin-bottom: 10px;
+  background: #DCE8F2;
+  z-index: 1;
+}
+
+.edtech-map-marker {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #7C1F1E;
+  color: #FFF8EB;
+  border: 2px solid #FFE29E;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+.edtech-map-marker.assigned {
+  background: #4A5E28;
+  border-color: #FFFFFF;
+}
+
+.edtech-mission-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(27, 63, 94, 0.35);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 7px;
+  cursor: pointer;
+  font-size: 12.4px;
+}
+
+.edtech-mission-card.active-mission {
+  border-color: #D8A44E;
+  background: #FFF9EE;
+  box-shadow: 0 0 0 2px rgba(216, 164, 78, 0.35);
+}
+
+.edtech-mission-card.is-correct { border-color: #4A5E28; background: #F4FAEC; }
+.edtech-mission-card.is-wrong { border-color: #B91C1C; background: #FEF2F2; }
+
+.edtech-loc-pill {
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 800;
+  background: #EFE6D5;
+  color: #5C5145;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.edtech-mission-card.assigned .edtech-loc-pill {
+  background: #0F263A;
+  color: #F5D78E;
+}
+
+/* Sopa de lletres (Word Search) */
+.edtech-ws-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+  max-width: 356px;
+  margin: 0 auto 12px;
+  background: #0F263A;
+  padding: 7px;
+  border-radius: 10px;
+  border: 2px solid #D8A44E;
+  user-select: none;
+  touch-action: none;
+}
+
+.edtech-ws-cell {
+  aspect-ratio: 1;
+  background: #FDFBF7;
+  border-radius: 4px;
+  font-weight: 800;
+  font-size: 13px;
+  color: #0F263A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.12s ease, transform 0.1s ease;
+}
+
+.edtech-ws-cell.ws-start,
+.edtech-ws-cell.ws-hover {
+  background: #F5D78E;
+  color: #0F263A;
+  transform: scale(1.06);
+}
+
+.edtech-ws-cell.ws-found {
+  background: #4A5E28;
+  color: #FFFFFF;
+}
+
+.edtech-ws-cell.ws-hint-pulse {
+  background: #7C1F1E;
+  color: #FFE29E;
+  transform: scale(1.12);
+}
+
+.edtech-ws-cell.ws-missed {
+  background: #B91C1C;
+  color: #FFFFFF;
+}
+
+/* Multi-bucket Drag & Drop */
+.edtech-deck-zone {
+  min-height: 48px;
+  padding: 8px;
+  background: #F3ECDC;
+  border: 1.5px dashed #C58B3B;
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.edtech-buckets-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.edtech-bucket {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(27, 63, 94, 0.35);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.edtech-bucket-head {
+  background: #0F263A;
+  color: #F5D78E;
+  padding: 6px 10px;
+  font-size: 12.2px;
+  font-weight: 800;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.edtech-bucket-drop {
+  min-height: 48px;
+  padding: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #FCF9F2;
+}
+
+.edtech-drag-chip {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(168, 122, 58, 0.55);
+  border-radius: 7px;
+  padding: 7px 9px;
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 600;
+  cursor: grab;
+  user-select: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.edtech-drag-chip.is-correct { border-color: #4A5E28; background: #F4FAEC; }
+.edtech-drag-chip.is-wrong { border-color: #B91C1C; background: #FEF2F2; }
+
+.edtech-chip-cycle {
+  background: #EFE6D5;
+  border: 1px solid #C58B3B;
+  color: #0F263A;
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Tauler d'escacs del poder (2x2) */
+.edtech-chess-tray {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.edtech-chess-piece {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #FFFFFF;
+  border: 1.5px solid #1B3F5E;
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.edtech-chess-piece.selected-piece {
+  border-color: #7C1F1E;
+  background: #FFF7E6;
+  box-shadow: 0 0 0 3px rgba(216, 164, 78, 0.45);
+}
+
+.edtech-chess-piece.placed-piece {
+  opacity: 0.48;
+}
+
+.edtech-chess-glyph {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.edtech-chess-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 2.5px solid #0F263A;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.edtech-chess-sq {
+  min-height: 118px;
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  cursor: pointer;
+  border: 1px solid rgba(15, 38, 58, 0.18);
+  transition: box-shadow 0.15s ease;
+}
+
+.edtech-chess-sq.sq-light { background: #FAF2E4; }
+.edtech-chess-sq.sq-dark  { background: #E3D1B2; }
+.edtech-chess-sq.is-correct { background: #EAF6DD; box-shadow: inset 0 0 0 3px #4A5E28; }
+.edtech-chess-sq.is-wrong   { background: #FEECEC; box-shadow: inset 0 0 0 3px #B91C1C; }
+
+.edtech-chess-desc {
+  font-size: 11.4px;
+  line-height: 1.32;
+  color: #1A1612;
+  font-weight: 600;
+}
+
+.edtech-chess-occupant {
+  background: #0F263A;
+  color: #F5D78E;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+/* Simulador Rellotge de Sol */
+.edtech-sundial-stage {
+  background: linear-gradient(180deg, #0F263A 0%, #244861 58%, #EAE0CC 100%);
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 2px solid #D8A44E;
+  margin-bottom: 12px;
+  color: #FFFDF8;
+}
+
+.edtech-sundial-svg {
+  width: 100%;
+  height: 138px;
+  display: block;
+}
+
+.edtech-sundial-readout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(15, 38, 58, 0.85);
+  color: #FFF3D1;
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 6px 0;
+}
+
+.edtech-sundial-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.edtech-solar-btn {
+  flex: 1 1 auto;
+  padding: 5px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 226, 158, 0.65);
+  background: rgba(15, 38, 58, 0.78);
+  color: #FFF8EB;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.edtech-solar-btn.active-sun {
+  background: #D8A44E;
+  color: #0F263A;
+}
+
+/* Mots encreuats (Crossword) */
+.edtech-cw-board {
+  display: grid;
+  gap: 3px;
+  justify-content: center;
+  background: #0F263A;
+  padding: 9px;
+  border-radius: 10px;
+  border: 2px solid #D8A44E;
+  margin-bottom: 12px;
+  overflow-x: auto;
+}
+
+.edtech-cw-block {
+  width: 33px;
+  height: 33px;
+  background: #1A3248;
+  border-radius: 3px;
+}
+
+.edtech-cw-cell {
+  width: 33px;
+  height: 33px;
+  position: relative;
+  background: #FFFDF8;
+  border-radius: 4px;
+  border: 1.5px solid #C58B3B;
+}
+
+.edtech-cw-cell.is-correct { background: #E9F6DC; border-color: #4A5E28; }
+.edtech-cw-cell.is-wrong   { background: #FEECEC; border-color: #B91C1C; }
+
+.edtech-cw-num {
+  position: absolute;
+  top: 1px;
+  left: 3px;
+  font-size: 9px;
+  font-weight: 900;
+  color: #7C1F1E;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.edtech-cw-input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 900;
+  color: #0F263A;
+  text-transform: uppercase;
+  outline: none;
+  padding: 4px 0 0;
+}
+
+.edtech-cw-input:focus {
+  background: rgba(216, 164, 78, 0.25);
+}
+
+/* Simulador Sincrotró 3D + IA (Herculà) i Planisferi Astronòmic (Estel de Betlem) */
+.edtech-xray-stage {
+  background: linear-gradient(160deg, #07131E 0%, #0F263A 60%, #163752 100%);
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 2px solid #38BDF8;
+  margin-bottom: 12px;
+  color: #F0F9FF;
+  box-shadow: inset 0 0 22px rgba(56, 189, 248, 0.14);
+}
+
+.edtech-astro-stage {
+  background: linear-gradient(180deg, #070F20 0%, #132546 65%, #1E3557 100%);
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 2px solid #D8A44E;
+  margin-bottom: 12px;
+  color: #FFFDF8;
+  box-shadow: inset 0 0 24px rgba(216, 164, 78, 0.16);
+}
+
+.edtech-sim-svg {
+  width: 100%;
+  height: 142px;
+  display: block;
+}
+
+.edtech-xray-btn {
+  flex: 1 1 auto;
+  padding: 5px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  background: rgba(7, 19, 30, 0.82);
+  color: #E0F2FE;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.edtech-xray-btn.active-xray {
+  background: #38BDF8;
+  color: #07131E;
+}
+
+/* ==========================================================================
+   LIGHTBOX D'IMATGES
+   ========================================================================== */
+.edtech-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 990;
+  background: rgba(10, 16, 24, 0.88);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.edtech-lightbox[hidden] {
+  display: none !important;
+}
+
+.edtech-lightbox img {
+  max-width: 92vw;
+  max-height: 80vh;
+  border-radius: 8px;
+  border: 2px solid #D8A44E;
+  background: #FAF5EA;
+  box-shadow: 0 12px 42px rgba(0, 0, 0, 0.6);
+  object-fit: contain;
+}
+
+.edtech-lightbox-caption {
+  margin-top: 10px;
+  color: #FFF8EB;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  text-align: center;
+  max-width: 780px;
+}
+
+.edtech-lightbox-close {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   RESPONSIVE PER A PANTALLES MITJANES I MÒBILS
+   ========================================================================== */
+@media screen and (max-width: 820px) {
+  html,
+  body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  .edtech-topbar {
+    position: relative;
+  }
+
+  .edtech-student-form {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .edtech-input-wrap {
+    width: 100%;
+    justify-content: space-between;
+    box-sizing: border-box;
+  }
+
+  .edtech-input-wrap input,
+  .edtech-input-wrap input.email-input,
+  .edtech-input-wrap input.short-input {
+    flex: 1;
+    width: auto;
+    min-width: 80px;
+  }
+
+  .edtech-pages-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    padding-left: 8px;
+    padding-right: 8px;
+    box-sizing: border-box;
+  }
+
+  .edtech-brand-title {
+    max-width: 220px;
+  }
+
+  .page {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+    overflow: hidden !important;
+    margin: 12px auto !important;
+    box-sizing: border-box;
+  }
+
+  .page-inner {
+    margin: 5mm 4.5mm 6mm 4.5mm !important;
+  }
+
+  .page-inner,
+  .page-inner > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .running-header,
+  .running-footer {
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+    height: auto !important;
+  }
+
+  .header-section-tag,
+  .cover-kicker {
+    white-space: normal !important;
+    text-align: left;
+  }
+
+  .cover-page {
+    min-height: 520px !important;
+    height: auto !important;
+    aspect-ratio: auto !important;
+  }
+
+  .cover-art-bleed {
+    inset: 2.5mm !important;
+  }
+
+  .cover-art-bleed .cover-bg,
+  .cover-page .cover-wc-wash {
+    position: absolute !important;
+    inset: 0 !important;
+    top: 0 !important;
+    height: 100% !important;
+    object-position: center 20% !important;
+  }
+
+  .cover-art-bleed .cover-overlay,
+  .cover-art-bleed .cover-overlay-r4 {
+    position: absolute !important;
+    inset: 0 !important;
+    height: 100% !important;
+    border-bottom: none !important;
+    background: linear-gradient(
+      180deg,
+      rgba(12, 27, 43, 0.94) 0%,
+      rgba(12, 27, 43, 0.76) 44%,
+      rgba(12, 27, 43, 0.55) 68%,
+      rgba(14, 10, 7, 0.92) 100%
+    ) !important;
+  }
+
+  .cover-content {
+    padding: 7mm 5.5mm !important;
+  }
+
+  .cover-content,
+  .cover-content > *,
+  .cover-title-block {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  .cover-masthead {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .cover-main-heading {
+    font-size: 20pt !important;
+  }
+
+  .cover-main-heading span {
+    font-size: 15pt !important;
+  }
+
+  .cover-subtitle {
+    font-size: 10.5pt !important;
+    max-width: 100% !important;
+  }
+
+  .cover-bottom {
+    margin-top: 16px;
+  }
+
+  .cover-highlights-grid,
+  .p2-grid,
+  .two-col,
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .episodes-grid,
+  .capsules-grid,
+  .bci-dual-grid,
+  .page [style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  .biblio-columns,
+  .bci-scripture .bci-body.bci-cols-2 {
+    column-count: 1 !important;
+  }
+
+  .page table,
+  .comp-table,
+  .sinopsi-table,
+  .glossary-table {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto;
+  }
+
+  .edtech-trigger-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .edtech-trigger-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* ==========================================================================
+   IMPRESSIÓ NETA (AMAGANT LA INTERFÍCIE INTERACTIVA)
+   ========================================================================== */
+@media print {
+  body {
+    padding: 0 !important;
+    background: #FFFFFF !important;
+  }
+
+  .edtech-topbar,
+  .edtech-drawer,
+  .edtech-drawer-backdrop,
+  .edtech-trigger-slot,
+  .edtech-app-footer,
+  .edtech-lightbox {
+    display: none !important;
+  }
+
+  .edtech-pages-wrap {
+    padding: 0 !important;
+  }
+
+  .page {
+    margin: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    page-break-after: always !important;
+  }
+
+  .page:not(.cover-page) {
+    height: 297mm !important;
+    overflow: hidden !important;
+  }
+}

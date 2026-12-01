@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="author" content="Carles Maria Rivas (carlespd@outlook.com)">
+  <meta name="copyright" content="© 2026 Carles Maria Rivas (carlespd@outlook.com) · Llicència Creative Commons Atribució-CompartirIgual 4.0 Internacional (CC BY-SA 4.0)">
+  <meta name="description" content="A la recerca del Jesús històric: les fonts documentals, els evangelis canònics, el problema sinòptic, els testimonis extrabíblics i l'arqueologia dels papirs (Col·lecció Jesús de Natzaret, Número 3).">
+  <meta name="keywords" content="Jesús de Natzaret, Jesús històric, Fonts documentals, Evangelis canònics, Problema Sinòptic, Font Q, Papir P52, Cartes de Sant Pau, Tàcit, Flavi Josep, Talmud, Evangelis apòcrifs, Herculà, Oxirrinc, Religió ESO">
+  <meta name="dcterms.rights" content="© 2026 Carles Maria Rivas (carlespd@outlook.com) · Llicència CC BY-SA 4.0">
+  <title>Jesús de Natzaret · Núm. 3 — Documents històrics sobre Jesús — App Interactiva</title>
+  <script>
+    window.tailwind = { config: { corePlugins: { preflight: false } } };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css">
+  <script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="edtech-topbar" role="banner">
+    <div class="edtech-topbar-inner">
+      <div class="edtech-brand">
+        <a href="../index.html" id="edtech-back-portal" class="edtech-icon-btn" title="Tornar al portal de la col·lecció" style="text-decoration:none;margin-right:4px;"><i data-lucide="layout-grid" style="width:14px;height:14px;"></i><span>Col·lecció</span></a>
+        <img src="img/logo_crm.jpg" alt="CRM" class="edtech-brand-logo">
+        <div class="edtech-brand-text">
+          <span class="edtech-brand-kicker">Col·lecció «Jesús de Natzaret» · App Interactiva</span>
+          <span class="edtech-brand-title">Núm. 3 · Documents històrics</span>
+        </div>
+      </div>
+
+      <div class="edtech-student-form">
+        <div class="edtech-input-wrap edtech-email-wrap" id="wrap-email">
+          <label for="inp-email"><i data-lucide="mail" style="width:13px;height:13px;"></i> Correu</label>
+          <input type="email" id="inp-email" class="email-input" placeholder="alumne@centre.cat" autocomplete="email" required>
+          <button type="button" id="edtech-btn-autoid" class="edtech-autoid-btn" title="Obtenir correu automàticament de Google Classroom / Workspace">
+            <span id="edtech-autoid-label">Classroom</span>
+          </button>
+        </div>
+        <div class="edtech-input-wrap" id="wrap-alumne">
+          <label for="inp-alumne"><i data-lucide="user" style="width:13px;height:13px;"></i> Nom i Cognoms</label>
+          <input type="text" id="inp-alumne" placeholder="Nom i cognoms" autocomplete="name" required>
+        </div>
+        <div class="edtech-input-wrap" id="wrap-grup">
+          <label for="inp-grup"><i data-lucide="users" style="width:13px;height:13px;"></i> Grup</label>
+          <input type="text" id="inp-grup" class="short-input" placeholder="Ex: Grup A" required>
+        </div>
+      </div>
+
+      <div class="edtech-progress-zone">
+        <div class="edtech-progress-pill">
+          <div class="edtech-progress-text">
+            <span id="edtech-progress-label">0/6 activitats completades</span>
+            <span id="edtech-progress-pct">0%</span>
+          </div>
+          <div class="edtech-progress-track">
+            <div class="edtech-progress-fill" id="edtech-progress-fill"></div>
+          </div>
+        </div>
+
+        <select id="edtech-jump-select" class="edtech-jump-select" aria-label="Anar directament a una activitat">
+          <option value="">Saltar a activitat...</option>
+        </select>
+
+        <button type="button" id="edtech-btn-sound" class="edtech-icon-btn" title="Activar o silenciar efectes de so" aria-label="Efectes de so">
+          <i data-lucide="volume-2" style="width:15px;height:15px;"></i>
+        </button>
+
+        <button type="button" id="edtech-btn-tour" class="edtech-icon-btn" title="Visita guiada per l'aplicació" aria-label="Visita guiada">
+          <i data-lucide="compass" style="width:15px;height:15px;"></i>
+          <span>Guia</span>
+        </button>
+
+        <button type="button" id="edtech-btn-submit" class="edtech-btn-submit">
+          <i data-lucide="send" style="width:14px;height:14px;"></i>
+          <span>Finalitzar i Enviar Respostes</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="edtech-pages-wrap">
+
+
+  <!-- =========================================================
+       PÀGINA 1: PORTADA DE COL·LECCIÓ (JESÚS DE NATZARET · NÚM. 3)
+       ========================================================= -->
+  <section class="page cover-page" id="sec-portada">
+    <div class="cover-art-bleed">
+      <img src="img/portada.jpg" alt="Documents històrics sobre Jesús" class="cover-bg">
+      <div class="cover-overlay"></div>
+      <div class="cover-wc-wash"></div>
+    </div>
+
+    <div class="cover-content">
+      <div>
+        <div class="cover-masthead">
+          <div class="cover-collection-brand">
+            <span class="cover-collection-label">Col·lecció didàctica d'història bíblica</span>
+            <span class="cover-collection-name">Jesús de Natzaret</span>
+          </div>
+          <div class="cover-issue-badge">
+            <span class="cover-issue-label">Revista</span>
+            <span class="cover-issue-number">Núm. 3</span>
+          </div>
+        </div>
+
+        <div class="cover-title-block">
+          <div class="cover-kicker">Història · Exegesi · Arqueologia textual · Fonts antigues</div>
+          <h1 class="cover-main-heading">
+            Documents històrics
+            <span>sobre Jesús</span>
+          </h1>
+          <div class="cover-divider"></div>
+          <p class="cover-subtitle">
+            A la recerca del Jesús històric: les fonts documentals, els evangelis i les proves de la història
+          </p>
+          <div class="cover-author-credit">Carles Maria Rivas</div>
+          <div class="cover-pub-date">Novembre 2026</div>
+        </div>
+      </div>
+
+      <div class="cover-bottom">
+        <div class="cover-highlights-grid">
+          <div class="cover-hl-item">
+            <span class="cover-hl-num">01</span>
+            <span class="cover-hl-title">Detectiu de la història</span>
+            <span class="cover-hl-desc">El mètode historiogràfic, l'exegesi i la distinció entre el Jesús de la història i el Crist de la fe.</span>
+          </div>
+          <div class="cover-hl-item">
+            <span class="cover-hl-num">02</span>
+            <span class="cover-hl-title">Evangelis i Font Q</span>
+            <span class="cover-hl-desc">De la tradició oral i el Kerygma al papir Rylands P52, el cànon bíblic i el Problema Sinòptic.</span>
+          </div>
+          <div class="cover-hl-item">
+            <span class="cover-hl-num">03</span>
+            <span class="cover-hl-title">Pau i fonts externes</span>
+            <span class="cover-hl-desc">Les cartes paulines i els testimonis no cristians de Tàcit, Suetoni, Plini el Jove, Flavi Josep i el Talmud.</span>
+          </div>
+          <div class="cover-hl-item">
+            <span class="cover-hl-num">04</span>
+            <span class="cover-hl-title">Còmic i Laboratori CSI</span>
+            <span class="cover-hl-desc">Història gràfica en 10 làmines de la formació dels 4 Evangelis, de la tradició oral a TikTok i els papirs d'Oxirrinc i d'Herculà.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 2: ÍNDEX DE CONTINGUTS I 1. INTRODUCCIÓ: DETECTIU DE LA HISTÒRIA
+       ========================================================= -->
+  <section class="page" id="sec-sumari">
+    <div class="wc-page-bg bg-wc-1"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">Índex de continguts · 1. Introducció: detectiu de la història</span>
+      </header>
+
+      <div class="p2-grid">
+        <!-- Columna esquerra: Índex de continguts navegable -->
+        <aside class="toc-panel">
+          <div>
+            <div class="toc-header">
+              <h2 class="toc-title">Índex de continguts</h2>
+            </div>
+
+            <ul class="toc-list">
+              <li class="toc-item">
+                <a href="#sec-portada" class="toc-link">
+                  <span class="toc-num">00</span>
+                  <span class="toc-name">Portada · Documents històrics sobre Jesús</span>
+                  <span class="toc-page">1</span>
+                </a>
+              </li>
+
+              <li class="toc-item">
+                <a href="#sec-1" class="toc-link">
+                  <span class="toc-num">01</span>
+                  <span class="toc-name">1. Introducció: detectiu de la història</span>
+                  <span class="toc-page">2</span>
+                </a>
+              </li>
+
+              <li class="toc-item">
+                <a href="#sec-2" class="toc-link">
+                  <span class="toc-num">02</span>
+                  <span class="toc-name">2. Els Evangelis canònics</span>
+                  <span class="toc-page">3</span>
+                </a>
+                <ul class="toc-sublist">
+                  <li><a href="#sec-2-1" class="toc-sublink"><span>2.1 Què és un Evangeli?</span><span>3</span></a></li>
+                  <li><a href="#sec-2-2" class="toc-sublink"><span>2.2 Les etapes de formació dels evangelis</span><span>3</span></a></li>
+                  <li><a href="#sec-2-3" class="toc-sublink"><span>2.3 Com van arribar fins a nosaltres? Manuscrits i Cànon</span><span>4</span></a></li>
+                  <li><a href="#sec-2-4" class="toc-sublink"><span>2.4 Anàlisi detallada dels quatre Evangelis canònics</span><span>5</span></a></li>
+                  <li><a href="#sec-2-5" class="toc-sublink"><span>2.5 El Problema Sinòptic i el secret de la Font Q</span><span>6</span></a></li>
+                </ul>
+              </li>
+
+              <li class="toc-item">
+                <a href="#sec-3" class="toc-link">
+                  <span class="toc-num">03</span>
+                  <span class="toc-name">3. Altres documents del Nou Testament</span>
+                  <span class="toc-page">6</span>
+                </a>
+                <ul class="toc-sublist">
+                  <li><a href="#sec-3-1" class="toc-sublink"><span>3.1 Les epístoles paulines (50–62 dC)</span><span>6</span></a></li>
+                  <li><a href="#sec-3-2" class="toc-sublink"><span>3.2 Fets dels Apòstols, Cartes Catòliques i Apocalipsi</span><span>6</span></a></li>
+                </ul>
+              </li>
+
+              <li class="toc-item">
+                <a href="#sec-4" class="toc-link">
+                  <span class="toc-num">04</span>
+                  <span class="toc-name">4. Testimonis extrabíblics</span>
+                  <span class="toc-page">7</span>
+                </a>
+                <ul class="toc-sublist">
+                  <li><a href="#sec-4-1" class="toc-sublink"><span>4.1 La historiografia romana imperial (Tàcit, Suetoni, Plini)</span><span>7</span></a></li>
+                  <li><a href="#sec-4-2" class="toc-sublink"><span>4.2 La literatura jueva: Flavi Josep i el Talmud</span><span>7</span></a></li>
+                  <li><a href="#sec-4-3" class="toc-sublink"><span>4.3 Els evangelis apòcrifs: per què van ser rebutjats?</span><span>8</span></a></li>
+                  <li><a href="#sec-4-4" class="toc-sublink"><span>4.4 Resum historiogràfic de les fonts extrabíbliques</span><span>8</span></a></li>
+                </ul>
+              </li>
+
+              <li class="toc-item">
+                <a href="#sec-ponts" class="toc-link">
+                  <span class="toc-num">05</span>
+                  <span class="toc-name">Ponts amb el present · De la tradició oral a TikTok</span>
+                  <span class="toc-page">9</span>
+                </a>
+              </li>
+
+              <li class="toc-item">
+                <a href="#sec-curios" class="toc-link">
+                  <span class="toc-num">06</span>
+                  <span class="toc-name">El racó del curiós · 8 càpsules «Sabies que...?»</span>
+                  <span class="toc-page">9</span>
+                </a>
+              </li>
+
+              <li class="toc-item">
+                <a href="#sec-investigacio" class="toc-link">
+                  <span class="toc-num">07</span>
+                  <span class="toc-name">Expedient d'investigació · Papirs, Oxirrinc i Herculà</span>
+                  <span class="toc-page">10</span>
+                </a>
+              </li>
+
+              <li class="toc-item">
+                <a href="#sec-historia-grafica" class="toc-link">
+                  <span class="toc-num">08</span>
+                  <span class="toc-name">Història gràfica · L'enigma dels quatre testimonis</span>
+                  <span class="toc-page">12</span>
+                </a>
+              </li>
+
+                            <li class="toc-item">
+                <a href="#sec-5" class="toc-link">
+                  <span class="toc-num">09</span>
+                  <span class="toc-name">5. Glossari de termes clau</span>
+                  <span class="toc-page">17</span>
+                </a>
+              </li>
+
+              <li class="toc-item">
+                <a href="#sec-6" class="toc-link">
+                  <span class="toc-num">10</span>
+                  <span class="toc-name">Bibliografia</span>
+                  <span class="toc-page">18</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <figure class="fig-archaeology" style="margin-top: 1.5mm;">
+            <img src="img/docx_media_doc_1_image2.jpg" alt="Taula d'estudi amb rotlles, còdex i tauletes de cera" style="height: 26mm; object-fit: cover;">
+            <figcaption class="mag-caption">
+              <strong>Les proves sobre la taula:</strong> Rotlles de papir, còdexs enquadernats i tauletes de cera ens permeten reconstruir la memòria del segle I.
+            </figcaption>
+          </figure>
+        </aside>
+
+        <!-- Columna dreta: Guió d'investigació + 1. Introducció -->
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 2.5mm;" id="sec-1">
+          <div class="wc-callout indigo" style="padding: 3mm 4mm;">
+            <div class="callout-title" style="color: var(--wc-indigo);">🔎 Guió d'investigació i presentació</div>
+            <p style="font-size: 8.4pt; line-height: 1.42; margin-bottom: 0;">
+              Benvinguts i benvingudes, detectius de la història! En aquest dossier ens endinsarem en un dels enigmes més fascinants de la humanitat: <strong>Com podem saber del cert qui va ser i què va fer Jesús de Natzaret?</strong> Analitzarem els Evangelis canònics, el corpus del Nou Testament, així com els testimonis de pagans, historiadors romans i fonts jueves. El nostre objectiu no és fer una simple lectura religiosa, sinó aplicar el mètode científic i historiogràfic per descobrir la veritat que s'amaga rere els textos antics.
+            </p>
+          </div>
+
+          <div class="wc-callout crimson" style="padding: 3.2mm 4.2mm;">
+            <div class="callout-title">1. Introducció: detectiu de la història</div>
+            <h3 style="font-family: 'Merriweather', Georgia, serif; font-size: 10.8pt; font-weight: 900; color: var(--ink-dark); margin-bottom: 1.8mm; line-height: 1.22;">
+              Com treballa un detectiu de la història?
+            </h3>
+            <p class="drop-cap" style="font-size: 8.45pt; line-height: 1.44; margin-bottom: 1.8mm;">
+              Imagina per un moment que ets un investigador policial i has de resoldre un cas que va ocórrer fa exactament dos mil anys. No tenim gravacions de vídeo, ni fotografies en alta definició, ni xarxes socials, ni proves d'ADN. Com podem saber si un personatge d'aquella època va existir realment o si és una simple llegenda inventada?
+            </p>
+            <p style="font-size: 8.45pt; line-height: 1.44; margin-bottom: 2mm;">
+              Els historiadors científics fan servir un mètode rigorós: recopilen fonts documentals (manuscrits, cartes, cròniques oficials) i les sotmeten a un examen anomenat <strong>crítica textual</strong> i <strong>exegesi</strong>. Quan analitzen la figura de Jesús, els historiadors fan una distinció metodològica fonamental entre dos conceptes:
+            </p>
+            <ul class="sanhedrin-list" style="margin-bottom: 0;">
+              <li style="font-size: 8.1pt; line-height: 1.38;">
+                <strong style="color: var(--wc-crimson);">El Jesús de la Història:</strong> El personatge humà, jueu de Galilea, que va néixer sota el regnat d'August, va predicar un missatge de transformació social i religiosa, i va ser executat a la creu pel procurador romà Ponç Pilat cap a l'any 30 dC.
+              </li>
+              <li style="font-size: 8.1pt; line-height: 1.38;">
+                <strong style="color: var(--wc-indigo);">El Crist de la Fe:</strong> La confessió teològica i el missatge de salvació que les primeres comunitats cristianes van proclamar després de l'experiència de la Resurrecció, reconeixent-lo com el Fill de Déu i el Messies promès.
+              </li>
+            </ul>
+          </div>
+
+          <figure class="fig-archaeology" style="margin: 0;">
+            <img src="img/docx_media_doc_1_image3.jpg" alt="Jesús de Natzaret ensenyant a les muntanyes de Galilea" style="height: 46mm; object-fit: cover; object-position: 50% 8%;">
+            <figcaption class="mag-caption">
+              <strong>El rabí itinerant de Galilea:</strong> Jesús de Natzaret ensenyant a un grup de dones i homes a les muntanyes de Galilea durant el segle I.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 3</span>
+          <span>· Documents històrics sobre Jesús</span>
+        </div>
+        <span class="footer-page-num">2</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 3: 2. ELS EVANGELIS CANÒNICS (2.1 QUÈ ÉS UN EVANGELI I 2.2 ETAPES DE FORMACIÓ)
+       ========================================================= -->
+  <section class="page" id="sec-2">
+    <div class="wc-page-bg bg-wc-2"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">2. Els Evangelis canònics: origen i etapes de formació</span>
+      </header>
+
+      <div class="section-banner crimson" style="margin-bottom: 2.2mm; padding: 2.4mm 4.5mm;">
+        <div class="section-banner-left">
+          <span class="section-kicker">De la paraula viva al text escrit</span>
+          <h2 class="section-main-title">2. Els Evangelis canònics</h2>
+        </div>
+        <span class="section-num-watermark">02</span>
+      </div>
+
+      <!-- 2.1 Què és un Evangeli? -->
+      <div style="display: grid; grid-template-columns: 1fr 76mm; gap: 4.5mm; align-items: center; margin-bottom: 2.2mm;">
+        <div>
+          <h3 class="sub-heading" id="sec-2-1" style="margin-top: 0; margin-bottom: 1.4mm;">
+            <span class="num-pill">2.1</span>
+            Què és un Evangeli?
+          </h3>
+          <p class="drop-cap" style="font-size: 8.55pt; line-height: 1.42; margin-bottom: 1.6mm;">
+            La paraula «Evangeli» prové del grec <em>Euangelion</em> (εὐαγγέλιον), que significa literalment <strong>«Bona Nova»</strong> o missatge de goig. En l'antiga Roma, aquesta paraula s'utilitzava per anunciar la victòria d'un emperador o el naixement d'un hereu al tron. Els primers cristians van adoptar aquest terme per definir el seu missatge central: Déu ha intervingut en la història humana a través de Jesús.
+          </p>
+          <p style="font-size: 8.55pt; line-height: 1.42; margin-bottom: 0;">
+            És crucial entendre que els Evangelis <strong>no són biografies modernes ni cròniques diàries d'un periodista</strong>. Un biògraf actual busca detalls com la data exacta de naixement, l'alçada, el color dels ulls o els estudis realitzats. Els evangelistes, en canvi, van escriure testimonis catequètics i teològics integrats per relats històrics directes, dissenyats per generar fe i transformar la vida dels seus lectors.
+          </p>
+        </div>
+
+        <figure class="fig-watercolor" style="margin: 0;">
+          <div class="wc-img-wrap">
+            <img src="img/person_writing_on_papyrus_df9a43d4.jpg" alt="Inici de l'Evangeli en grec sobre papir" style="height: 41mm; object-fit: cover;">
+          </div>
+          <figcaption class="mag-caption">
+            <strong><em>Archē tou Euangeliou</em> («Inici de la Bona Nova»):</strong> Les primeres paraules de l'Evangeli de Marc (Mc 1,1) proclamen una notícia d'alliberament i esperança.
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- 2.2 Les etapes de formació dels evangelis -->
+      <h3 class="sub-heading slate" id="sec-2-2" style="margin-top: 0; margin-bottom: 1.4mm;">
+        <span class="num-pill">2.2</span>
+        Les tres etapes fonamentals de formació dels Evangelis
+      </h3>
+      <p style="font-size: 8.5pt; line-height: 1.4; margin-bottom: 2mm;">
+        Els quatre Evangelis que tenim a la Bíblia no van caure del cel ni es van escriure d'un dia per l'altre. La investigació exegètica ha demostrat que la seva formació va seguir un procés gradual i apassionant en tres grans etapes:
+      </p>
+
+      <table class="social-table" style="margin-bottom: 2.4mm;">
+        <thead>
+          <tr>
+            <th style="width: 44mm;">Etapa</th>
+            <th style="width: 30mm;">Cronologia</th>
+            <th>Descripció i esdeveniments clau</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="tier-badge tier-1">1. Etapa històrica</span>
+              <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 6.8pt; color: var(--ink-muted); display: block;">Fets i paraules de Jesús</span>
+            </td>
+            <td style="font-weight: 800; color: var(--wc-crimson);">c. 1 – 30 dC</td>
+            <td>La vida terrenal de Jesús de Natzaret. Els deixebles viuen amb ell, escolten les seves paràboles, veuen els seus signes i presencien la seva condemna i mort a la creu a Jerusalem.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="tier-badge tier-2">2. Tradició oral i Kerygma</span>
+              <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 6.8pt; color: var(--ink-muted); display: block;">Predicació apostòlica</span>
+            </td>
+            <td style="font-weight: 800; color: var(--wc-ochre-deep);">c. 30 – 60 dC</td>
+            <td>Després de l'experiència pasqual, els apòstols proclamen la Resurrecció (<em>Kerygma</em>). El missatge es transmet de viva veu, memoritzant unitats narratives independents: dites de Jesús (<em>logia</em>), paràboles i el relat de la Passió.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="tier-badge tier-3">3. Redacció escrita</span>
+              <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 6.8pt; color: var(--ink-muted); display: block;">Els quatre evangelistes</span>
+            </td>
+            <td style="font-weight: 800; color: var(--wc-olive);">c. 65 – 105 dC</td>
+            <td>Davant la mort dels testimonis directes i l'expansió de les comunitats, els evangelistes actuen com a veritables autors teològics: seleccionen, sintetitzen i redacten els Evangelis per escrit.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Galeria de les 3 etapes -->
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm;">
+        <figure class="fig-watercolor" style="margin: 0;">
+          <div class="wc-img-wrap">
+            <img src="img/man_walking_with_followers_on_169c1679.jpg" alt="Etapa 1: Jesús caminant amb els deixebles" style="height: 36mm; object-fit: cover;">
+          </div>
+          <figcaption class="mag-caption">
+            <strong>1. Etapa històrica (1–30 dC):</strong> Dones i homes caminen amb Jesús per Galilea escoltant directament les seves paràboles i veient els seus gestos.
+          </figcaption>
+        </figure>
+
+        <figure class="fig-watercolor" style="margin: 0;">
+          <div class="wc-img-wrap">
+            <img src="img/apostles_gathering_around_wooden_90ea7ea5.jpg" alt="Etapa 2: Tradició oral i fracció del pa" style="height: 36mm; object-fit: cover;">
+          </div>
+          <figcaption class="mag-caption">
+            <strong>2. Tradició oral (30–60 dC):</strong> Les primeres comunitats es reuneixen per compartir el pa, proclamar el <em>Kerygma</em> i recordar les dites del Mestre.
+          </figcaption>
+        </figure>
+
+        <figure class="fig-watercolor" style="margin: 0;">
+          <div class="wc-img-wrap">
+            <img src="img/person_writing_on_papyrus_51a1997c.jpg" alt="Etapa 3: Redacció escrita dels Evangelis" style="height: 36mm; object-fit: cover;">
+          </div>
+          <figcaption class="mag-caption">
+            <strong>3. Redacció escrita (65–105 dC):</strong> Quan desapareixen els testimonis oculars, els evangelistes posen per escrit la memòria viva de les comunitats.
+          </figcaption>
+        </figure>
+      </div>
+
+      
+      <div class="edtech-trigger-slot" data-activity-id="act-1"></div>
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 3</span>
+          <span>· Documents històrics sobre Jesús</span>
+        </div>
+        <span class="footer-page-num">3</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 4: 2.3 COM VAN ARRIBAR ELS EVANGELIS FINS A NOSALTRES? (P52 I CÀNON)
+       ========================================================= -->
+  <section class="page" id="sec-2-3">
+    <div class="wc-page-bg bg-wc-4"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">2.3 Com van arribar els Evangelis fins a nosaltres? Manuscrits i Cànon</span>
+      </header>
+
+      <h3 class="sub-heading" style="margin-top: 0; margin-bottom: 1.5mm;">
+        <span class="num-pill">2.3</span>
+        Com van arribar els Evangelis fins a nosaltres? La transmissió manuscrita i el Cànon
+      </h3>
+
+      <div style="display: grid; grid-template-columns: 1fr 80mm; gap: 4.5mm; align-items: stretch; margin-bottom: 2.4mm;">
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.8mm;">
+          <p class="drop-cap" style="font-size: 8.35pt; line-height: 1.38; margin-bottom: 0;">
+            A l'antiguitat no hi havia empremtes digitals ni impremtes. Com es van conservar els Evangelis durant segles? Es copiaven a mà en fulls de <strong>papir</strong> (fet amb la medul·la de la tija de la planta del Nil) i posteriorment en <strong>pergamí</strong> (pell d'animal tractada). Els escribes dedicaven mesos de treball minuciós a transcriure cada lletra.
+          </p>
+
+          <div class="wc-callout crimson" style="padding: 2.2mm 3.4mm;">
+            <div class="callout-title" style="margin-bottom: 0.8mm;">📜 El tresor arqueològic del Papir Rylands P52 (c. 125 dC)</div>
+            <p style="font-size: 8.05pt; line-height: 1.36; margin-bottom: 0;">
+              L'evidència arqueològica del Nou Testament és aclaparadora i supera amb escreix qualsevol altre text de l'antiguitat clàssica. Un dels descobriments més fascinants de l'arqueologia textual és el <strong>Papir Rylands P52</strong>, trobat a Egipte i conservat a la Biblioteca John Rylands de Manchester. Aquest fragment, de la mida d'una targeta de crèdit, està datat cap a l'any <strong>125 dC</strong> i conté versets de l'<strong>Evangeli de Joan (capítol 18)</strong>. Sabent que l'autor el va escriure cap al 95–100 dC a Efes (Àsia Menor), que trobem un papir a Egipte l'any 125 demostra la velocitat increïble amb què es van difondre els Evangelis per tot el Mediterrani!
+            </p>
+          </div>
+
+          <figure class="fig-archaeology" style="margin: 0;">
+            <img src="img/docx_media_doc_1_image5.jpg" alt="Taula de laboratori papirològic amb lupa i fragment antic" style="height: 29mm; object-fit: cover;">
+            <figcaption class="mag-caption">
+              <strong>Papirologia i crítica textual:</strong> L'estudi microscòpic de les fibres del papir i de la cal·ligrafia grega uncial permet datar els manuscrits amb gran precisió.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 2mm;">
+          <figure class="fig-archaeology" style="margin: 0;">
+            <img src="img/docx_media_doc_1_image4.png" alt="Fotografia del Papir Rylands P52" style="height: 44mm; object-fit: contain; background: #F5EFE2; padding: 1mm;">
+            <figcaption class="mag-caption">
+              <strong>El Papir Rylands P52 (c. 125 dC):</strong> El fragment de manuscrit del Nou Testament m&eacute;s antic conservat al m&oacute;n, amb el di&agrave;leg entre Jes&uacute;s i Pon&ccedil; Pilat (Jn 18,31-33.37-38). &middot; <em>Fotografia de Domini P&uacute;blic (The John Rylands Library, Universitat de Manchester).</em></figcaption>
+          </figure>
+
+          <figure class="fig-watercolor" style="margin: 0;">
+            <div class="wc-img-wrap">
+              <img src="img/greek_letters_on_papyrus_fragment_6e204f3b.jpg" alt="Detall cal·ligràfic de les lletres gregues sobre papir" style="height: 27mm; object-fit: cover;">
+            </div>
+            <figcaption class="mag-caption">
+              <strong>Escriptura grega uncial:</strong> Lletres majúscules traçades amb càlam sobre les fibres entrecreuades del papir.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- El Cànon Bíblic -->
+      <div style="display: grid; grid-template-columns: 76mm 1fr; gap: 4.5mm; align-items: stretch;">
+        <figure class="fig-watercolor" style="margin: 0; justify-content: space-between;">
+          <div class="wc-img-wrap">
+            <img src="img/bishops_examining_ancient_papyri_5a6e6de9.jpg" alt="Comunitats i bisbes examinant els manuscrits antics" style="height: 55mm; object-fit: cover;">
+          </div>
+          <figcaption class="mag-caption">
+            <strong>El discerniment del Cànon (segles II–IV dC):</strong> Les comunitats cristianes van verificar l'origen apostòlic i la fidelitat històrica dels escrits.
+          </figcaption>
+        </figure>
+
+        <div class="wc-callout indigo" style="display: flex; flex-direction: column; justify-content: space-between; padding: 2.4mm 3.5mm;">
+          <div>
+            <div class="callout-title" style="color: var(--wc-indigo); margin-bottom: 1mm;">⚖️ El Cànon Bíblic: com es va decidir quins llibres entraven a la Bíblia?</div>
+            <p style="font-size: 7.95pt; line-height: 1.34; margin-bottom: 1.2mm;">
+              El <strong>cànon bíblic</strong> és la llista de llibres que una comunitat religiosa reconeix com a inspirats per Déu i com a norma per a la seva fe. La paraula <em>cànon</em> prové del grec <em>kanón</em>, que significa <strong>«regla» o «mesura»</strong>. En el cristianisme, la Bíblia es divideix en l'<strong>Antic Testament</strong> (que recull la història, les lleis, la saviesa i la fe del poble d'Israel) i el <strong>Nou Testament</strong> (que conté <strong>27 llibres</strong> sobre Jesús i les primeres comunitats cristianes: els quatre Evangelis, els Fets dels Apòstols, les cartes i l'Apocalipsi).
+            </p>
+            <p style="font-size: 7.95pt; line-height: 1.34; margin-bottom: 1.4mm;">
+              El procés de fixació del Cànon del Nou Testament es va anar configurant gradualment i es va consolidar durant els <strong>segles II al IV dC</strong>, aplicant quatre criteris d'un rigor extrem:
+            </p>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm;">
+            <div class="group-card" style="padding: 1.4mm 2.2mm;">
+              <div class="group-card-title" style="font-size: 7.45pt; margin-bottom: 0.4mm;"><span>1. L'antiguitat</span></div>
+              <p style="font-size: 7.15pt; line-height: 1.27;">Que l'escrit procedís de l'època apostòlica (segle I) o d'un moment històric molt pròxim als fets.</p>
+            </div>
+            <div class="group-card crimson" style="padding: 1.4mm 2.2mm;">
+              <div class="group-card-title" style="font-size: 7.45pt; margin-bottom: 0.4mm;"><span>2. Apostolicitat</span></div>
+              <p style="font-size: 7.15pt; line-height: 1.27;">El text havia d'estar vinculat directament a un apòstol o a un company directe seu (com Marc, intèrpret de Pere, o Lluc, company de Pau).</p>
+            </div>
+            <div class="group-card gold" style="padding: 1.4mm 2.2mm;">
+              <div class="group-card-title" style="font-size: 7.45pt; margin-bottom: 0.4mm;"><span>3. Ús litúrgic universal</span></div>
+              <p style="font-size: 7.15pt; line-height: 1.27;">El llibre s'havia de llegir de manera continuada i unànime en les celebracions de les comunitats jueves i gentils de territoris diferents.</p>
+            </div>
+            <div class="group-card olive" style="padding: 1.4mm 2.2mm;">
+              <div class="group-card-title" style="font-size: 7.45pt; margin-bottom: 0.4mm;"><span>4. Ortodòxia doctrinal</span></div>
+              <p style="font-size: 7.15pt; line-height: 1.27;">Conformitat amb la fe: el contingut havia de ser fidel al missatge original del <em>Kerygma</em>, sense caure en especulacions estranyes o doctrines secretes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="edtech-trigger-slot" data-activity-id="act-2"></div>
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 3</span>
+          <span>· Documents històrics sobre Jesús</span>
+        </div>
+        <span class="footer-page-num">4</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 5: 2.4 ANÀLISI DETALLADA DELS QUATRE EVANGELIS CANÒNICS
+       ========================================================= -->
+  <section class="page" id="sec-2-4">
+    <div class="wc-page-bg bg-wc-6"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">2.4 Anàlisi detallada dels quatre Evangelis canònics</span>
+      </header>
+
+      <h3 class="sub-heading" style="margin-top: 0; margin-bottom: 1.4mm;">
+        <span class="num-pill">2.4</span>
+        Anàlisi detallada dels quatre Evangelis canònics: quatre «retrats» de Jesús
+      </h3>
+
+      <p class="drop-cap" style="font-size: 8.5pt; line-height: 1.4; margin-bottom: 2mm;">
+        Encara que els quatre Evangelis anuncien la mateixa Bona Nova, cada evangelista té el seu propi perfil teològic, el seu estil literari i una comunitat concreta a la qual s'adreça. Anem a conèixer els quatre «retrats» complementaris de Jesús i el símbol tradicional del <em>Tetramorf</em> que els identifica:
+      </p>
+
+      <table class="social-table" style="margin-bottom: 2.2mm;">
+        <thead>
+          <tr>
+            <th style="width: 32mm;">Evangeli</th>
+            <th style="width: 24mm;">Datació</th>
+            <th style="width: 42mm;">Autor i context</th>
+            <th style="width: 40mm;">Audiència primària</th>
+            <th>Perfil teològic de Jesús</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="tier-badge tier-1">Marc (El Lleó)</span>
+              <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 6.7pt; color: var(--ink-muted); display: block;">El primer Evangeli</span>
+            </td>
+            <td style="font-weight: 800; color: var(--wc-crimson);">c. 65–70 dC</td>
+            <td>Atribuït a Joan Marc, intèrpret de Pere a Roma.</td>
+            <td>Paganocristians en temps de persecució romana.</td>
+            <td>El Messies que pateix. Èmfasi en el «Secret Messiànic» i el seguiment radical.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="tier-badge tier-2">Mateu (L'Home)</span>
+              <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 6.7pt; color: var(--ink-muted); display: block;">Els cinc grans discursos</span>
+            </td>
+            <td style="font-weight: 800; color: var(--wc-ochre-deep);">c. 80–85 dC</td>
+            <td>Mestre judeocristià a Síria / Palestina.</td>
+            <td>Judeocristians en diàleg i conflicte amb el judaisme.</td>
+            <td>Jesús com el Nou Moisès que compleix la Llei i els Profetes de l'Antic Testament.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="tier-badge tier-3">Lluc (El Bou)</span>
+              <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 6.7pt; color: var(--ink-muted); display: block;">Misericòrdia i història</span>
+            </td>
+            <td style="font-weight: 800; color: var(--wc-olive);">c. 85–90 dC</td>
+            <td>Lluc, metge gentil i company de Pau de Tars.</td>
+            <td>Cristians d'origen hel·lenístic i gentils.</td>
+            <td>El Salvador universal. Atenció especial als pobres, samaritans, dones i l'Esperit Sant.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="tier-badge tier-4" style="background: var(--wc-indigo);">Joan (L'Àliga)</span>
+              <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 6.7pt; color: var(--ink-muted); display: block;">Evangeli espiritual</span>
+            </td>
+            <td style="font-weight: 800; color: var(--wc-indigo);">c. 95–105 dC</td>
+            <td>Comunitat o Escola Joànica a Efes.</td>
+            <td>Comunitats d'Àsia Menor amb debats profunds.</td>
+            <td>El Verb (<em>Logos</em>) fet carn. Cristologia alta, estil meditatiu i simbolisme del «Llibre dels Senyals».</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Visualització del Tetramorf i retrats dels evangelistes -->
+      <div style="display: grid; grid-template-columns: 98mm 1fr; gap: 4.5mm; align-items: stretch;">
+        <figure class="fig-watercolor infographic" style="margin: 0; justify-content: space-between;">
+          <div class="wc-img-wrap" style="display: flex; align-items: center; background: #F5ECDC;">
+            <img src="img/docx_media_doc_1_image6.jpg" alt="Representació dels quatre evangelistes amb el símbol que els identifica" style="height: 82mm; object-fit: contain;">
+          </div>
+          <figcaption class="mag-caption">
+            <strong>Els quatre evangelistes i el Tetramorf:</strong> Mateu (l'home o àngel, per la genealogia humana), Marc (el lleó del desert), Lluc (el bou del sacrifici al Temple) i Joan (l'àliga que s'eleva cap al <em>Logos</em>).
+          </figcaption>
+        </figure>
+
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 2mm;">
+          <figure class="fig-watercolor" style="margin: 0;">
+            <div class="wc-img-wrap">
+              <img src="img/physician_reviews_papyri_with_mary_4de8f919.jpg" alt="Lluc investigant els testimonis directes" style="height: 36mm; object-fit: cover;">
+            </div>
+            <figcaption class="mag-caption">
+              <strong>Lluc, l'historiador de la tendresa:</strong> Com a metge i investigador (Lc 1,1-4), recull els records dels testimonis oculars i destaca el paper de les dones i dels vulnerables.
+            </figcaption>
+          </figure>
+
+          <figure class="fig-watercolor" style="margin: 0;">
+            <div class="wc-img-wrap">
+              <img src="img/john_dictating_to_disciple_97179379.jpg" alt="L'escola joànica a Efes redactant el quart Evangeli" style="height: 36mm; object-fit: cover;">
+            </div>
+            <figcaption class="mag-caption">
+              <strong>L'Escola Joànica a Efes:</strong> A finals del segle I, el deixeble estimat i la seva comunitat mediten profundament el misteri de Jesús com a Paraula eterna (<em>Logos</em>) de Déu.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      
+      <div class="edtech-trigger-slot" data-activity-id="act-3"></div>
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 3</span>
+          <span>· Documents històrics sobre Jesús</span>
+        </div>
+        <span class="footer-page-num">5</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 6: 2.5 EL PROBLEMA SINÒPTIC I LA FONT Q + 3. ALTRES DOCUMENTS DEL NOU TESTAMENT
+       ========================================================= -->
+  <section class="page" id="sec-2-5">
+    <div class="wc-page-bg bg-wc-8"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">2.5 El Problema Sinòptic i la Font Q · 3. Altres documents del NT</span>
+      </header>
+
+      <!-- 2.5 El Problema Sinòptic -->
+      <h3 class="sub-heading" style="margin-top: 0; margin-bottom: 1.2mm; font-size: 9.6pt;">
+        <span class="num-pill">2.5</span>
+        El Problema Sinòptic i el secret de la Font Q
+      </h3>
+
+      <p style="font-size: 8.1pt; line-height: 1.35; margin-bottom: 1.6mm;">
+        Atenció, detectius! Aquí és on la investigació es torna apassionant. Si agafem els tres primers Evangelis (<strong>Mateu, Marc i Lluc</strong>) i els posem en tres columnes paral·leles per veure'ls d'una sola ullada —això s'anomena <strong>mirada sinòptica</strong>, del grec <em>syn-opsis</em> («veure junts»)—, descobrim un misteri sorprenent: Mateu, Marc i Lluc comparteixen el mateix ordre narratiu i coincideixen paraula per paraula en centenars de frases! Però, al mateix temps, Mateu i Lluc tenen grans discursos (com el Sermó de la Muntanya) que Marc NO té en absolut. Com és possible que tres autors diferents s'assemblin tant i alhora tinguin continguts exclusius? Aquest enigma rep el nom de <strong>Problema Sinòptic</strong>.
+      </p>
+
+      <div style="display: grid; grid-template-columns: 82mm 1fr; gap: 4mm; align-items: stretch; margin-bottom: 2mm;">
+        <figure class="fig-watercolor infographic" style="margin: 0; justify-content: space-between;">
+          <div class="wc-img-wrap" style="background: #F7EFE0;">
+            <div style="position: relative; width: 100%;">
+              <img src="img/fons_dues_fonts_sense_text.jpg" alt="Esquema de la Hipòtesi de les Dues Fonts" style="width: 100%; height: auto; display: block;">
+              <div style="position: absolute; left: 0; right: 0; top: 2.5%; text-align: center; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 9pt; color: var(--wc-indigo-deep);">La Hipòtesi de les Dues Fonts</div>
+              <div style="position: absolute; transform: translateX(-50%); text-align: center; padding: 0.5mm 1.6mm; border-radius: 1.2mm; background: rgba(255,248,234,0.93); font-weight: 800; line-height: 1.15; box-shadow: 0 0.2mm 0.8mm rgba(60,40,10,0.25); left: 27%; top: 13%; font-size: 7pt; color: #8A5A0B; border: 0.3mm solid #C9922B;">MARC<br><span style="font-weight: 600; font-size: 6pt;">c. 70 dC</span></div>
+              <div style="position: absolute; transform: translateX(-50%); text-align: center; padding: 0.5mm 1.6mm; border-radius: 1.2mm; background: rgba(255,248,234,0.93); font-weight: 800; line-height: 1.15; box-shadow: 0 0.2mm 0.8mm rgba(60,40,10,0.25); left: 51%; top: 13%; font-size: 7pt; color: #2C6B57; border: 0.3mm solid #5FA48C;">FONT Q<br><span style="font-weight: 600; font-size: 6pt;">c. 40–50 dC</span></div>
+              <div style="position: absolute; transform: translateX(-50%); text-align: center; padding: 0.5mm 1.6mm; border-radius: 1.2mm; background: rgba(255,248,234,0.93); font-weight: 800; line-height: 1.15; box-shadow: 0 0.2mm 0.8mm rgba(60,40,10,0.25); left: 78%; top: 13%; font-size: 7pt; color: #3B2F7A; border: 0.3mm solid #6B5DB5;">TRADICIONS M i L<br><span style="font-weight: 600; font-size: 6pt;">fonts pròpies</span></div>
+              <div style="position: absolute; transform: translateX(-50%); text-align: center; padding: 0.5mm 1.6mm; border-radius: 1.2mm; background: rgba(255,248,234,0.93); font-weight: 800; line-height: 1.15; box-shadow: 0 0.2mm 0.8mm rgba(60,40,10,0.25); left: 50%; top: 77%; font-size: 7.4pt; color: #5A1F1F; border: 0.3mm solid #9B2D30;">MATEU i LLUC<br><span style="font-weight: 600; font-size: 6pt;">Evangelis finals (c. 80–85 dC)</span></div>
+            </div>
+          </div>
+          <figcaption class="mag-caption">
+            <strong>La Hipòtesi de les Dues Fonts:</strong> Marc (c. 70 dC) i la Font Q (c. 40–50 dC), més les tradicions pròpies M i L, expliquen les coincidències i singularitats de Mateu i Lluc.
+          </figcaption>
+        </figure>
+
+        <div class="wc-callout" style="padding: 2mm 3.2mm; display: flex; flex-direction: column; justify-content: space-between;">
+          <div class="callout-title" style="margin-bottom: 0.8mm;">💡 La solució al misteri: la Hipòtesi de les Dues Fonts</div>
+          <p style="font-size: 7.75pt; line-height: 1.3; margin-bottom: 1mm;">
+            La comunitat científica ha demostrat que el misteri s'explica mitjançant el model de les Dues Fonts:
+          </p>
+          <ul class="sanhedrin-list" style="margin-bottom: 0;">
+            <li style="font-size: 7.5pt; line-height: 1.28; padding: 0.9mm 2mm; margin-bottom: 0.9mm;">
+              <strong>1. Prioritat de Marc (Triple Tradició):</strong> Marc va ser el primer Evangeli a escriure's (c. 70 dC). Mateu i Lluc van tenir una còpia de Marc davant seu i la van utilitzar com a estructura base.
+            </li>
+            <li style="font-size: 7.5pt; line-height: 1.28; padding: 0.9mm 2mm; margin-bottom: 0.9mm;">
+              <strong>2. La Font Q (de l'alemany <em>Quelle</em>, «Font»):</strong> Mateu i Lluc van consultar de manera independent una segona font escrita molt antiga (dècada dels 40 dC), avui perduda, que recollia principalment fraseologia, paràboles i ensenyances de Jesús (els <em>logia</em>).
+            </li>
+            <li style="font-size: 7.5pt; line-height: 1.28; padding: 0.9mm 2mm; margin-bottom: 0;">
+              <strong>3. Fonts pròpies M i L:</strong> A més, Mateu va incloure tradicions pròpies de la seva comunitat (<strong>Font M</strong>), i Lluc va afegir relats propis com la paràbola del Bon Samarità o del Fill Pròdig (<strong>Font L</strong>).
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. Altres documents del Nou Testament -->
+      <div class="section-banner olive" id="sec-3" style="margin-bottom: 1.5mm; padding: 1.8mm 4mm;">
+        <div class="section-banner-left">
+          <span class="section-kicker">El corpus neotestamentari no evangèlic</span>
+          <h2 class="section-main-title" style="font-size: 12pt;">3. Altres documents del Nou Testament</h2>
+        </div>
+        <span class="section-num-watermark" style="font-size: 22pt;">03</span>
+      </div>
+
+      <p style="font-size: 8.1pt; line-height: 1.34; margin-bottom: 1.5mm;">
+        El Nou Testament té 27 llibres, i només 4 són Evangelis. Què ens diuen la resta d'escrits sobre Jesús? T'emportaràs una gran sorpresa en descobrir que <strong>els documents escrits més antics de tota la Bíblia cristiana no són els Evangelis, sinó les cartes de Sant Pau!</strong>
+      </p>
+
+      <div style="display: grid; grid-template-columns: 1fr 76mm; gap: 4mm; align-items: stretch;">
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.6mm;">
+          <div class="wc-callout crimson" style="padding: 2mm 3.2mm;">
+            <h3 class="sub-heading" id="sec-3-1" style="margin-top: 0; margin-bottom: 0.8mm; font-size: 8.8pt;">
+              <span class="num-pill">3.1</span>
+              Les epístoles paulines (50–62 dC): les proves més antigues
+            </h3>
+            <p style="font-size: 7.7pt; line-height: 1.3; margin-bottom: 1mm;">
+              Pau de Tars va escriure les seves cartes autèntiques (com <em>1 Tessalonicencs, 1 i 2 Corintis, Gàlates i Romans</em>) entre els anys 50 i 62 dC, és a dir, més de 10 o 15 anys abans que es redactés el primer Evangeli! Encara que el propòsit de Pau no era escriure una biografia detallada, les seves cartes confirmen dades històriques fonamentals sobre Jesús:
+            </p>
+            <ul style="list-style: none; font-size: 7.45pt; line-height: 1.27; display: flex; flex-direction: column; gap: 0.6mm;">
+              <li><strong style="color: var(--wc-crimson);">• Filiació i naixement jueu:</strong> Pau afirma que Jesús va néixer de dona, de la nissaga de David i sota la Llei mosaica (<em>Gàlates 4,4</em>).</li>
+              <li><strong style="color: var(--wc-crimson);">• Els seus deixebles:</strong> Pau esmenta haver conegut personalment a Jerusalem alguns dels deixebles de Jesús (<em>Gàlates 1,19</em>).</li>
+              <li><strong style="color: var(--wc-crimson);">• La institució de l'Eucaristia:</strong> En <em>1 Corintis 11,23-26</em>, Pau recull el relat de l'Últim Sopar gairebé paraula per paraula com el trobem més tard als Evangelis.</li>
+              <li><strong style="color: var(--wc-crimson);">• Mort i aparicions:</strong> Confirma la seva mort a la creu sota les autoritats i la llista de testimonis vius que van experimentar la seva Resurrecció (<em>1 Corintis 15,3-8</em>).</li>
+            </ul>
+          </div>
+
+          <div class="wc-callout olive" style="padding: 1.8mm 3.2mm;">
+            <h3 class="sub-heading slate" id="sec-3-2" style="margin-top: 0; margin-bottom: 0.6mm; font-size: 8.6pt;">
+              <span class="num-pill">3.2</span>
+              Els Fets dels Apòstols, les Cartes Catòliques i l'Apocalipsi
+            </h3>
+            <p style="font-size: 7.65pt; line-height: 1.29; margin-bottom: 0;">
+              Els <strong>Fets dels Apòstols</strong>, escrits per Lluc com a segona part de la seva obra, narren l'aventura de com el missatge de Jesús es va estendre des de Jerusalem fins a la capital de l'Imperi Romà. D'altra banda, les <strong>Epístoles Catòliques</strong> (<em>Jaume, Pere, Joan, Judes</em>) i l'<strong>Apocalipsi</strong> mostren com les primeres comunitats resistien davant les persecucions imperials i mantenien viva l'esperança.
+            </p>
+          </div>
+        </div>
+
+        <figure class="fig-archaeology" style="margin: 0; justify-content: space-between;">
+          <img src="img/docx_media_doc_1_image7.jpg" alt="Escriba del segle I redactant sobre papir a la llum d'una finestra" style="height: 58mm; object-fit: cover;">
+          <figcaption class="mag-caption">
+            <strong>L'escriptura al segle I:</strong> Tant les cartes que Pau dictava per a les comunitats de Corint, Galàcia o Roma com els Evangelis es redactaven minuciosament sobre rotlles de papir a la llum del dia o de llànties d'oli.
+          </figcaption>
+        </figure>
+      </div>
+
+      
+      <div class="edtech-trigger-slot" data-activity-id="act-4"></div>
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 3</span>
+          <span>· Documents històrics sobre Jesús</span>
+        </div>
+        <span class="footer-page-num">6</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 7: 4. TESTIMONIS EXTRABÍBLICS (4.1 ROMANS I 4.2 JUEUS)
+       ========================================================= -->
+  <section class="page" id="sec-4">
+    <div class="wc-page-bg bg-wc-3"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">4. Testimonis extrabíblics: historiografia romana i literatura jueva</span>
+      </header>
+
+      <div class="section-banner terracotta" style="margin-bottom: 2mm; padding: 2.2mm 4.5mm;">
+        <div class="section-banner-left">
+          <span class="section-kicker">Proves externes d'autors pagans i jueus</span>
+          <h2 class="section-main-title">4. Testimonis extrabíblics</h2>
+        </div>
+        <span class="section-num-watermark">04</span>
+      </div>
+
+      <p class="drop-cap" style="font-size: 8.65pt; line-height: 1.42; margin-bottom: 2mm;">
+        Un bon detectiu no s'ho juga tot a una sola carta. Què passa si demanem el testimoni de persones que no eren cristianes i que fins i tot eren contràries al nou moviment? L'existència històrica de Jesús queda <strong>100% ratificada per historiadors pagans romans i fonts jueves dels segles I i II dC</strong>.
+      </p>
+
+      <!-- 4.1 La historiografia romana imperial -->
+      <h3 class="sub-heading" id="sec-4-1" style="margin-top: 0; margin-bottom: 1.4mm;">
+        <span class="num-pill">4.1</span>
+        La historiografia romana imperial
+      </h3>
+
+      <div style="display: grid; grid-template-columns: 1fr 80mm; gap: 4.5mm; align-items: stretch; margin-bottom: 2.4mm;">
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.8mm;">
+          <div class="wc-callout crimson" style="padding: 2.6mm 3.6mm;">
+            <div class="callout-title">📜 Tàcit (c. 116 dC) — Els Annals (Llibre XV, 44)</div>
+            <p style="font-size: 8.3pt; line-height: 1.38; margin-bottom: 1.2mm;">
+              L'historiador i senador romà <strong>Corneli Tàcit</strong>, considerat el més rigorós de l'Imperi, descriu el gran incendi de Roma de l'any 64 dC sota l'emperador Neró. Per apagar els rumors que l'acusaven a ell mateix, Neró va culpar i torturar els anomenats «cristians». Tàcit escriu literalment:
+            </p>
+            <div class="pull-quote" style="margin: 1mm 0; font-size: 8.35pt;">
+              «El fundador d'aquesta secta, anomenat Crist, va ser executat pel procurador Ponç Pilat durant el regnat de Tiberi.»
+            </div>
+            <p style="font-size: 8.2pt; line-height: 1.36; margin-bottom: 0;">
+              Aquesta frase breu és una <strong>prova d'or</strong>: un historiador romà pagà, que menyspreava els cristians, confirma exactament el nom, el càrrec del governador romà (<strong>Ponç Pilat</strong>) i l'emperador (<strong>Tiberi</strong>) que figuren als Evangelis!
+            </p>
+          </div>
+
+          <div class="wc-callout indigo" style="padding: 2.4mm 3.6mm;">
+            <div class="callout-title" style="color: var(--wc-indigo);">🏛️ Altres testimonis romans clau: Suetoni i Plini el Jove</div>
+            <ul style="list-style: none; font-size: 8.05pt; line-height: 1.35; display: flex; flex-direction: column; gap: 1.1mm;">
+              <li>
+                <strong style="color: var(--wc-indigo-deep);">• Suetoni (c. 121 dC — <em>Vida de Claudi</em>):</strong> Relata que l'emperador Claudi va expulsar els jueus de Roma cap a l'any 49 dC a causa dels aldarulls constants provocats per un tal «Chrestus» (referència a Crist).
+              </li>
+              <li>
+                <strong style="color: var(--wc-indigo-deep);">• Plini el Jove (c. 112 dC — <em>Cartes a l'emperador Trajà</em>):</strong> El governador de Bitínia escriu a l'emperador demanant consell sobre com tractar els cristians, explicant que aquests es reunien abans de l'alba per cantar himnes a Crist «com si fos un déu» i prometien no cometre furts, fraus ni adulteri.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 2mm;">
+          <figure class="fig-watercolor" style="margin: 0;">
+            <div class="wc-img-wrap">
+              <img src="img/rome_burning_under_nero_e9391c7d.jpg" alt="El gran incendi de Roma de l'any 64 dC sota Neró" style="height: 41mm; object-fit: cover;">
+            </div>
+            <figcaption class="mag-caption">
+              <strong>L'incendi de Roma (64 dC):</strong> Arran de la catàstrofe sota Neró, Tàcit deixa constància de l'execució de Jesús sota Ponç Pilat.
+            </figcaption>
+          </figure>
+
+          <figure class="fig-archaeology" style="margin: 0;">
+            <img src="img/docx_media_doc_1_image9.jpg" alt="Despatx d'un historiador romà amb rotlles i càlams" style="height: 38mm; object-fit: cover;">
+            <figcaption class="mag-caption">
+              <strong>Els arxius imperials:</strong> Despatx d'un cronista romà amb rotlles en llatí, tintes i segells oficials.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- 4.2 La literatura jueva: Flavi Josep i el Talmud -->
+      <h3 class="sub-heading slate" id="sec-4-2" style="margin-top: 0; margin-bottom: 1.4mm;">
+        <span class="num-pill">4.2</span>
+        La literatura jueva: Flavi Josep i el Talmud
+      </h3>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm; align-items: stretch;">
+        <div class="wc-callout" style="padding: 2.5mm 3.6mm; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div class="callout-title">🕎 Flavi Josep (c. 37–100 dC) — Antiguitats Jueves (c. 93–95 dC)</div>
+            <p style="font-size: 8.15pt; line-height: 1.36; margin-bottom: 1.2mm;">
+              En l'àmbit jueu destaca l'historiador fariseu Flavi Josep, qui aporta dos passatges transcendentals a les seves <em>Antiguitats Jueves</em>:
+            </p>
+            <ul style="list-style: none; font-size: 8.05pt; line-height: 1.35; display: flex; flex-direction: column; gap: 1mm;">
+              <li>
+                <strong style="color: var(--wc-crimson);">1. La mort de Jaume (Llibre XX, 200):</strong> Narra l'execució del dirigent de la comunitat de Jerusalem l'any 62 dC, a qui descriu textualment com <em>«Jaume, el germà de Jesús, anomenat Crist»</em>.
+              </li>
+              <li>
+                <strong style="color: var(--wc-crimson);">2. El <em>Testimonium Flavianum</em> (Llibre XVIII, 63–64):</strong> Un paràgraf famós on es reconeix Jesús com un home savi, mestre de persones que cercaven la veritat, que va fer obres sorprenents i que va ser condemnat a la creu per Pilat.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="wc-callout olive" style="padding: 2.5mm 3.6mm; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div class="callout-title" style="color: var(--wc-olive);">📖 El Talmud de Babilònia (Literatura rabínica)</div>
+            <p style="font-size: 8.15pt; line-height: 1.36; margin-bottom: 1.4mm;">
+              A les cròniques de Flavi Josep s'hi sumen les dades del <strong>Talmud jueu</strong> (recopilació de tradicions rabíniques dels segles II–V dC). Els textos rabínics polemitzen fortament contra Jesús, però <strong>en cap moment neguen la seva existència històrica</strong>.
+            </p>
+            <p style="font-size: 8.15pt; line-height: 1.36; margin-bottom: 0;">
+              El Talmud (<em>Sanedrí 43a</em>) atribueix els seus miracles i guaricions a «pràctiques de màgia» i confirma que va ser penjat la vigília de la festa de la Pasqua. Curiosament, fins i tot els seus opositors més ferms confirmen indirectament els mateixos fets centrals narrats als Evangelis: la seva fama de taumaturg i la seva execució per Pasqua!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 3</span>
+          <span>· Documents històrics sobre Jesús</span>
+        </div>
+        <span class="footer-page-num">7</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 8: 4.3 EVANGELIS APÒCRIFS I 4.4 TAULA RESUM DE FONTS EXTRABÍBLIQUES
+       ========================================================= -->
+  <section class="page" id="sec-4-3">
+    <div class="wc-page-bg bg-wc-9"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">4.3 Evangelis apòcrifs · 4.4 Resum extrabíblic</span>
+      </header>
+
+      <!-- 4.3 Els evangelis apòcrifs -->
+      <div style="display: grid; grid-template-columns: 76mm 1fr; gap: 4.5mm; align-items: center; margin-bottom: 2.2mm;">
+        <figure class="fig-archaeology" style="margin: 0;">
+          <img src="img/docx_media_doc_1_image8.jpg" alt="Manuscrits antics i llàntia d'oli" style="height: 41mm; object-fit: cover;">
+          <figcaption class="mag-caption">
+            <strong>Textos tardans al marge del Cànon:</strong> Els escrits apòcrifs dels segles II–IV dC responien a llegendes pietoses o a corrents gnòstics elitistes.
+          </figcaption>
+        </figure>
+
+        <div>
+          <h3 class="sub-heading" style="margin-top: 0; margin-bottom: 1.2mm;">
+            <span class="num-pill">4.3</span>
+            Els evangelis apòcrifs: per què van ser rebutjats?
+          </h3>
+          <p style="font-size: 8.3pt; line-height: 1.38; margin-bottom: 1.4mm;">
+            Segur que has sentit a parlar dels anomenats «Evangelis Apòcrifs». La paraula <em>apòcrif</em> significa <strong>«ocult» o «secret»</strong>. Per què l'Església els va excloure de la Bíblia? Els historiadors han demostrat que són escrits molt tardans (<strong>segles II, III i IV dC</strong>) que no tenen rigor històric. Es divideixen principalment en dos grups:
+          </p>
+          <ul class="sanhedrin-list" style="margin-bottom: 0;">
+            <li style="font-size: 7.9pt; line-height: 1.33;">
+              <strong style="color: var(--wc-crimson);">Evangelis de la Infància (ex. Pseudo-Tomàs):</strong> Intenten omplir la curiositat sobre els anys de joventut de Jesús amb relats fantasiosos i fabulosos (per exemple, un Jesús nen que fa ocells de fang i els fa volar, o que castiga companys de joc). Són relats d'entreteniment sense base històrica.
+            </li>
+            <li style="font-size: 7.9pt; line-height: 1.33;">
+              <strong style="color: var(--wc-indigo);">Evangelis Gnòstics (ex. Evangeli de Tomàs, Evangeli de Judes):</strong> Escrits per grups heterodoxos que utilitzaven el nom d'un apòstol per ensenyar doctrines secretes reservades a una «elit» espiritual, desfigurant el missatge públic i històric de Jesús.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4.4 Resum historiogràfic de les fonts extrabíbliques -->
+      <h3 class="sub-heading slate" id="sec-4-4" style="margin-top: 0; margin-bottom: 1.3mm;">
+        <span class="num-pill">4.4</span>
+        Resum historiogràfic de les fonts extrabíbliques
+      </h3>
+
+      <table class="social-table" style="margin-bottom: 2.2mm;">
+        <thead>
+          <tr>
+            <th style="width: 44mm;">Font extrabíblica</th>
+            <th style="width: 34mm;">Tipologia</th>
+            <th style="width: 26mm;">Datació</th>
+            <th>Aportació a la història de Jesús</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight: 800; color: var(--wc-crimson);">Tàcit (<em>Annals</em> XV, 44)</td>
+            <td>Història romana</td>
+            <td style="font-weight: 700;">c. 116 dC</td>
+            <td>Confirma l'execució de Crist per Ponç Pilat sota el mandat de Tiberi a Judea.</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 800; color: var(--wc-indigo-deep);">Suetoni (<em>Vida de Claudi</em>)</td>
+            <td>Biografia imperial</td>
+            <td style="font-weight: 700;">c. 121 dC</td>
+            <td>Registra conflictes entre jueus a Roma per «Chrestus» cap a l'any 49 dC.</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 800; color: var(--wc-ochre-deep);">Plini el Jove (<em>Epist.</em> X)</td>
+            <td>Epistolari romà</td>
+            <td style="font-weight: 700;">c. 112 dC</td>
+            <td>Informa sobre el culte diví retut a Crist i l'ètica de les primeres comunitats.</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 800; color: var(--wc-olive);">Flavi Josep (<em>Antiguitats</em>)</td>
+            <td>Història jueva</td>
+            <td style="font-weight: 700;">c. 93–95 dC</td>
+            <td>Testifica l'existència de Jesús, el martiri del seu deixeble Jaume i la condemna de Pilat.</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 800; color: var(--ink-dark);">Talmud Jueu</td>
+            <td>Textos rabínics</td>
+            <td style="font-weight: 700;">Segles II–V dC</td>
+            <td>Reconeix l'existència de Jesús, els seus miracles (atribuïts a màgia) i la seva mort a la Pasqua.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Línia del temps de les fonts extrabíbliques -->
+      <div class="wc-callout indigo" style="padding: 3mm 4mm; margin-bottom: 3mm;">
+        <div class="callout-title" style="color: var(--wc-indigo); margin-bottom: 2.4mm;">🕰️ Línia del temps de les fonts extrabíbliques</div>
+        <div style="position: relative; padding-top: 1mm;">
+          <div style="position: absolute; left: 4mm; right: 4mm; top: 2.45mm; height: 0.9mm; background: linear-gradient(90deg, var(--wc-olive), var(--wc-ochre-deep), var(--wc-crimson), var(--wc-indigo-deep)); border-radius: 1mm;"></div>
+          <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 2mm; position: relative;">
+            <div style="text-align: center;">
+              <div style="width: 3.6mm; height: 3.6mm; border-radius: 50%; background: var(--wc-olive); border: 0.7mm solid #FFF8EA; margin: 0 auto 1.6mm;"></div>
+              <div style="font-weight: 800; font-size: 8pt; color: var(--wc-olive);">c. 93–95 dC</div>
+              <div style="font-size: 7.6pt; line-height: 1.25;"><strong>Flavi Josep</strong><br>Antiguitats jueves</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="width: 3.6mm; height: 3.6mm; border-radius: 50%; background: var(--wc-ochre-deep); border: 0.7mm solid #FFF8EA; margin: 0 auto 1.6mm;"></div>
+              <div style="font-weight: 800; font-size: 8pt; color: var(--wc-ochre-deep);">c. 112 dC</div>
+              <div style="font-size: 7.6pt; line-height: 1.25;"><strong>Plini el Jove</strong><br>Carta X a Trajà</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="width: 3.6mm; height: 3.6mm; border-radius: 50%; background: var(--wc-crimson); border: 0.7mm solid #FFF8EA; margin: 0 auto 1.6mm;"></div>
+              <div style="font-weight: 800; font-size: 8pt; color: var(--wc-crimson);">c. 116 dC</div>
+              <div style="font-size: 7.6pt; line-height: 1.25;"><strong>Tàcit</strong><br>Annals XV, 44</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="width: 3.6mm; height: 3.6mm; border-radius: 50%; background: var(--wc-indigo-deep); border: 0.7mm solid #FFF8EA; margin: 0 auto 1.6mm;"></div>
+              <div style="font-weight: 800; font-size: 8pt; color: var(--wc-indigo-deep);">c. 121 dC</div>
+              <div style="font-size: 7.6pt; line-height: 1.25;"><strong>Suetoni</strong><br>Vida de Claudi</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="width: 3.6mm; height: 3.6mm; border-radius: 50%; background: var(--ink-dark); border: 0.7mm solid #FFF8EA; margin: 0 auto 1.6mm;"></div>
+              <div style="font-weight: 800; font-size: 8pt; color: var(--ink-dark);">Segles II–V dC</div>
+              <div style="font-size: 7.6pt; line-height: 1.25;"><strong>Talmud jueu</strong><br>Textos rabínics</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Per què són valuoses aquestes fonts -->
+      <div class="wc-callout" style="padding: 3mm 4mm;">
+        <div class="callout-title" style="margin-bottom: 1.4mm;">🔍 Per què són tan valuoses aquestes fonts?</div>
+        <p style="font-size: 8.2pt; line-height: 1.4; margin-bottom: 1.6mm;">
+          Cap d'aquests autors no era seguidor de Jesús: alguns eren indiferents i d'altres, directament hostils al cristianisme naixent. Precisament per això el seu testimoni té tant valor per als historiadors: <strong>no tenien cap interès a «fabricar» l'existència de Jesús</strong>, però la reconeixen com un fet conegut.
+        </p>
+        <p style="font-size: 8.2pt; line-height: 1.4; margin-bottom: 0;">
+          Llegides juntes, aquestes fonts independents confirmen que Jesús va existir, que va ser executat sota Ponç Pilat i que, pocs anys després, hi havia comunitats que el veneraven a tot l'Imperi Romà.
+        </p>
+      </div>
+
+      
+      <div class="edtech-trigger-slot" data-activity-id="act-5"></div>
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 3</span>
+          <span>· Documents històrics sobre Jesús</span>
+        </div>
+        <span class="footer-page-num">8</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 9: PONTS AMB EL PRESENT (CONNEXIÓ VITAL) + EL RACÓ DEL CURIÓS (01–04)
+       ========================================================= -->
+  <section class="page" id="sec-ponts">
+    <div class="wc-page-bg bg-wc-5"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">Ponts amb el present · El racó del curiós (I)</span>
+      </header>
+
+      <!-- SECCIÓ ESPECIAL 1: PONTS AMB EL PRESENT -->
+      <div class="vital-bridge-box" style="margin-bottom: 2.2mm; padding: 2.4mm 3.8mm;">
+        <div class="vital-header" style="margin-bottom: 1.4mm;">
+          <span class="vital-badge">🌐 Ponts amb el present</span>
+          <span class="vital-subtitle-tag">Connexió vital i actualitat · Diàleg Fe-Cultura</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 64mm; gap: 3.5mm; align-items: start; margin-bottom: 1.6mm;">
+          <div>
+            <h3 class="vital-title" style="font-size: 10.4pt; margin-bottom: 1mm;">
+              De la tradició oral a TikTok: com verifiquem si una notícia o testimoni és fiable?
+            </h3>
+            <p style="font-size: 7.65pt; line-height: 1.31; margin-bottom: 1mm;">
+              Imagina't que obres TikTok o Instagram i veus un vídeo viral amb milions de visualitzacions on s'afirma un fet increïble que acaba de passar a l'altra punta del món. Quina és la teva primera reacció? Et creus la notícia immediatament només perquè té molts «m'agrada» i comentaris, o te'n fies de qui ho comparteix? Com saps si estàs davant d'un fet real, d'una manipulació digital realitzada amb Intel·ligència Artificial o d'un rumor sense cap fonament?
+            </p>
+            <p style="font-size: 7.65pt; line-height: 1.31; margin-bottom: 0;">
+              Aquesta pregunta, que avui ens fem constantment davant les xarxes socials i les anomenades <em>fake news</em>, és exactament el mateix repte al qual es van enfrontar els primers historiadors de l'antiguitat i les primeres comunitats cristianes del segle I. Quan els apòstols i els primers deixebles van començar a comunicar el missatge de Jesús de Natzaret per tot l'Imperi Romà, no existien els diaris, ni la televisió, ni les gravacions de vídeo: la informació es transmetia de boca en boca, a través de la <strong>tradició oral</strong>. Com podien estar segurs aquells primers oients que el que els explicaven sobre Jesús era un testimoni rigorós i no una llegenda inventada? La crítica textual demostra que el procés de verificació del segle I seguia <strong>quatre criteris d'anàlisi molt estrictes</strong> que continuen sent plenament vigents avui dia:
+            </p>
+          </div>
+
+          <figure class="fig-watercolor" style="margin: 0;">
+            <div class="wc-img-wrap">
+              <img src="img/student_comparing_smartphone_and_caa887d5.jpg" alt="Jove comparant un mòbil amb manuscrits antics" style="height: 36mm; object-fit: cover;">
+            </div>
+            <figcaption class="mag-caption">
+              <strong>Verificació ahir i avui:</strong> Contrastar fonts, identificar testimonis directes i desconfiar del sensacionalisme.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm; margin-bottom: 1.5mm;">
+          <div class="group-card" style="padding: 1.3mm 2.2mm;">
+            <div class="group-card-title" style="font-size: 7.35pt; margin-bottom: 0.3mm;"><span>• La presència de testimonis oculars vius</span></div>
+            <p style="font-size: 7.05pt; line-height: 1.25;">Durant les primeres dècades (anys 30–60 dC), els qui explicaven els fets havien conegut directament Jesús o n'havien estat testimonis directes. Si algú hagués inventat o falsificat detalls, la mateixa comunitat de testimonis oculars ho hauria desmentit immediatament.</p>
+          </div>
+          <div class="group-card crimson" style="padding: 1.3mm 2.2mm;">
+            <div class="group-card-title" style="font-size: 7.35pt; margin-bottom: 0.3mm;"><span>• El Criteri de la Vergonya (o de Dificultat)</span></div>
+            <p style="font-size: 7.05pt; line-height: 1.25;">Els Evangelis inclouen detalls que cap propagandista hauria inventat mai per fer «quedar bé» els seus líders: la fugida dels apòstols per por durant la Passió, les negacions de Pere o el fet que les primeres mecenes i testimonis de la Resurrecció fossin dones (en una societat patriarcal on el testimoni femení no tenia validesa jurídica). Aquests detalls incòmodes són garantia d'autenticitat històrica.</p>
+          </div>
+          <div class="group-card gold" style="padding: 1.3mm 2.2mm;">
+            <div class="group-card-title" style="font-size: 7.35pt; margin-bottom: 0.3mm;"><span>• La continuïtat i coherència del missatge</span></div>
+            <p style="font-size: 7.05pt; line-height: 1.25;">La tradició oral antiga no era un joc del «telèfon escacharrat» on el missatge es deforma a l'atzar. En les cultures mediterrànies antigues, les dites dels mestres es memoritzaven amb una precisió extraordinària mitjançant estructures poètiques, ritmes i paràboles fàcils de recordar.</p>
+          </div>
+          <div class="group-card olive" style="padding: 1.3mm 2.2mm;">
+            <div class="group-card-title" style="font-size: 7.35pt; margin-bottom: 0.3mm;"><span>• La confrontació amb fonts independents</span></div>
+            <p style="font-size: 7.05pt; line-height: 1.25;">Igual que avui contrastem una notícia comparant diferents mitjans de comunicació, la historicitat de Jesús queda verificada quan historiadors no cristians (com el romà Tàcit o el jueu Flavi Josep) confirmen independentment l'existència de Jesús, el seu ministeri a Judea i la seva execució en creu sota Ponç Pilat.</p>
+          </div>
+        </div>
+
+        <div class="vital-debate-prompt" style="margin-top: 0; font-size: 7.4pt; line-height: 1.28; padding: 1.4mm 2.6mm;">
+          <strong>💬 Lliçó ètica per al present:</strong> L'estudi de les fonts històriques ens ensenya que la cerca de la veritat exigeix esperit crític, responsabilitat en la comunicació i respecte profund per les evidències rigoroses. Davant la immediatesa digital, aprendre a verificar les fonts del passat ens ajuda a ser ciutadans més lliures, conscients i compromesos avui.
+        </div>
+      </div>
+
+      <!-- SECCIÓ ESPECIAL 2: EL RACÓ DEL CURIÓS (CÀPSULES 01–04) -->
+      <div class="curious-section-wrap" id="sec-curios" style="display: flex; flex-direction: column;">
+        <div class="curious-header" style="margin-bottom: 1.4mm;">
+          <h3 class="curious-main-title" style="font-size: 10.2pt;">
+            <span>🔎 El racó del curiós · Sabies que...? (I)</span>
+          </h3>
+          <span class="vital-subtitle-tag">Vuit càpsules d'història i exegesi sorprenents (1–4)</span>
+        </div>
+
+        <div class="curious-grid-4" style="gap: 1.8mm;">
+          <div class="curious-card crimson" style="padding: 1.6mm 2.6mm;">
+            <div class="curious-num-circle">01</div>
+            <div class="curious-card-body">
+              <h4 style="font-size: 7.6pt; margin-bottom: 0.4mm;">Sabies que el manuscrit més antic de l'Evangeli té la mida d'una targeta de crèdit?</h4>
+              <p style="font-size: 7.15pt; line-height: 1.27;">
+                El famós <strong>Papir P52</strong>, conservat a la Biblioteca John Rylands de Manchester, data de l'any 125 dC aprox. i mesura només <strong>8,9 × 6 cm</strong>. Conté fragments de l'Evangeli de Joan (capítol 18) i va ser trobat al desert d'Egipte, demostrant que Joan ja s'havia copiat a centenars de quilòmetres d'Efes pocs anys després de ser escrit!
+              </p>
+            </div>
+          </div>
+
+          <div class="curious-card indigo" style="padding: 1.6mm 2.6mm;">
+            <div class="curious-num-circle">02</div>
+            <div class="curious-card-body">
+              <h4 style="font-size: 7.6pt; margin-bottom: 0.4mm;">Sabies que les Cartes de Sant Pau són més antigues que els mateixos Evangelis escrits?</h4>
+              <p style="font-size: 7.15pt; line-height: 1.27;">
+                Encara que a la Bíblia els Evangelis apareixen primer, les cartes autèntiques de Pau de Tars es van escriure abans! Pau va redactar la seva <em>Primera Carta als Tessalonicencs</em> cap a l'any <strong>50 dC</strong>, més de 15 anys abans que Marc escrivís el primer Evangeli canònic (c. 65–70 dC). Són la capa documental cristiana més antiga del món.
+              </p>
+            </div>
+          </div>
+
+          <div class="curious-card olive" style="padding: 1.6mm 2.6mm;">
+            <div class="curious-num-circle">03</div>
+            <div class="curious-card-body">
+              <h4 style="font-size: 7.6pt; margin-bottom: 0.4mm;">Sabies per què l'Evangeli de Marc s'associa amb la figura d'un lleó?</h4>
+              <p style="font-size: 7.15pt; line-height: 1.27;">
+                L'anomenat <strong>Tetramorf</strong> (la tradició cristiana que assigna un símbol a cada evangelista) associa Marc amb el lleó perquè el seu text comença descrivint la predicació de Joan Baptista «com un crit al desert», recordant el rugit del lleó de Judà. A més, Marc presenta Jesús com el Messies valent que s'enfronta al patiment.
+              </p>
+            </div>
+          </div>
+
+          <div class="curious-card" style="padding: 1.6mm 2.6mm;">
+            <div class="curious-num-circle">04</div>
+            <div class="curious-card-body">
+              <h4 style="font-size: 7.6pt; margin-bottom: 0.4mm;">Sabies que la paraula «Evangeli» significava originàriament una notícia de victòria militar?</h4>
+              <p style="font-size: 7.15pt; line-height: 1.27;">
+                En el món grecoromà, el terme grec <em>euangelion</em> s'utilitzava per designar el pregó oficial que anunciava la victòria d'un emperador en una batalla crucial o el seu naixement. Els primers cristians van adoptar aquesta paraula política i secular per proclamar una notícia revolucionària: la victòria de la vida sobre la mort.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 3</span>
+          <span>· Documents històrics sobre Jesús</span>
+        </div>
+        <span class="footer-page-num">9</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 10: EL RACÓ DEL CURIÓS (05–08) + EXPEDIENT D'INVESTIGACIÓ (EXPEDIENTS A I B)
+       ========================================================= -->
+  <section class="page" id="sec-investigacio">
+    <div class="wc-page-bg bg-wc-7"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">El racó del curiós (II) · Expedient d'investigació (CSI Històric)</span>
+      </header>
+
+      <!-- EL RACÓ DEL CURIÓS (CÀPSULES 05–08) -->
+      <div class="curious-section-wrap" style="margin-bottom: 2.2mm;">
+        <div class="curious-header" style="margin-bottom: 1.4mm;">
+          <h3 class="curious-main-title" style="font-size: 10.2pt;">
+            <span>🔎 El racó del curiós · Sabies que...? (II)</span>
+          </h3>
+          <span class="vital-subtitle-tag">Vuit càpsules d'història i exegesi sorprenents (5–8)</span>
+        </div>
+
+        <div class="curious-grid-4" style="gap: 1.8mm;">
+          <div class="curious-card indigo" style="padding: 1.6mm 2.6mm;">
+            <div class="curious-num-circle">05</div>
+            <div class="curious-card-body">
+              <h4 style="font-size: 7.6pt; margin-bottom: 0.4mm;">Sabies que la «Font Q» és un dels grans misteris literaris de la humanitat?</h4>
+              <p style="font-size: 7.15pt; line-height: 1.27;">
+                La investigació exegètica ha demostrat que Mateu i Lluc van utilitzar una font comuna perduda anomenada <strong>Font Q</strong> (de l'alemany <em>Quelle</em>, que vol dir «font»). Aquest document escrit a la dècada del 40 dC contenia principalment sentències i paràboles de Jesús, però no se n'ha trobat mai cap còpia física intacta!
+              </p>
+            </div>
+          </div>
+
+          <div class="curious-card crimson" style="padding: 1.6mm 2.6mm;">
+            <div class="curious-num-circle">06</div>
+            <div class="curious-card-body">
+              <h4 style="font-size: 7.6pt; margin-bottom: 0.4mm;">Sabies que els historiadors romans que parlen de Jesús no eren gens simpàtics amb els cristians?</h4>
+              <p style="font-size: 7.15pt; line-height: 1.27;">
+                Historiadors pagans com Tàcit o Suetoni consideraven el cristianisme una «superstició destructiva». Tanmateix, les seves crítiques són d'un valor incalculable: Tàcit descriu amb precisió que «Crist va ser executat pel procurador Ponç Pilat sota el principat de Tiberi», confirmant les dades del Nou Testament des de l'oposició imperial.
+              </p>
+            </div>
+          </div>
+
+          <div class="curious-card" style="padding: 1.6mm 2.6mm;">
+            <div class="curious-num-circle">07</div>
+            <div class="curious-card-body">
+              <h4 style="font-size: 7.6pt; margin-bottom: 0.4mm;">Sabies que abans del llibre amb pàgines (còdex), llegir un Evangeli requeria desenrotllar 10 metres de papir?</h4>
+              <p style="font-size: 7.15pt; line-height: 1.27;">
+                A l'antiguitat s'escrivia en rodets continuats de papir. Un Evangeli complet com el de Lluc requeria un rodet d'uns <strong>9 a 10 metres de llargada</strong>. Els primers cristians van ser dels primers a abandonar els rodets i popularitzar el format <strong>còdex</strong> (fulls plegats i cosits), el precedent directe del llibre modern.
+              </p>
+            </div>
+          </div>
+
+          <div class="curious-card olive" style="padding: 1.6mm 2.6mm;">
+            <div class="curious-num-circle">08</div>
+            <div class="curious-card-body">
+              <h4 style="font-size: 7.6pt; margin-bottom: 0.4mm;">Sabies que el Talmud jueu confirma les accions sorprenents de Jesús, però les atribueix a la màgia?</h4>
+              <p style="font-size: 7.15pt; line-height: 1.27;">
+                En les tradicions rabíniques recollides al Talmud no es nega mai que Jesús existís ni que realitzés fets extraordinaris. Els seus oponents de l'època admetien els seus miracles, però en polemitzaven l'origen, atribuint-los a pràctiques de bruixeria. Aquest testimoni adversari confirma indirectament l'impacte de la seva figura.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCIÓ ESPECIAL 3: EXPEDIENT D'INVESTIGACIÓ (PART 1: EXPEDIENTS A I B) -->
+      <div class="investigation-dossier" style="display: flex; flex-direction: column; justify-content: space-between; padding: 2.5mm 3.8mm;">
+        <div>
+          <div class="dossier-top-bar" style="margin-bottom: 1.2mm;">
+            <span class="dossier-stamp">🧭 Expedient d'investigació · Detectius del passat (CSI Històric)</span>
+            <span class="vital-subtitle-tag">Arqueologia textual i ciència de la conservació</span>
+          </div>
+
+          <h2 class="dossier-title" style="font-size: 10.4pt; margin-bottom: 1mm;">
+            El miracle dels suports d'escriptura, la conservació dels papirs i el misteri d'Herculà
+          </h2>
+          <p style="font-size: 7.65pt; line-height: 1.3; margin-bottom: 1.6mm;">
+            Benvingut/da al laboratori d'investigació arqueològica! Com a integrant de l'equip de detectius de la història, el teu repte consisteix a analitzar com es van poder conservar els textos del segle I fins a arribar a les nostres mans avui dia. Prepara el teu quadern de camp i examina els tres expedients d'aquesta missió:
+          </p>
+        </div>
+
+        <!-- Expedient A -->
+        <div style="display: grid; grid-template-columns: 72mm 1fr; gap: 3.5mm; align-items: center; margin-bottom: 1.8mm;">
+          <figure class="fig-archaeology" style="margin: 0;">
+            <img src="img/making_papyrus_sheets_in_workshop_ff5bde2a_2k.jpg" alt="Taller antic de fabricació de papir a Egipte" style="height: 30mm; object-fit: cover;">
+            <figcaption class="mag-caption">
+              <strong>Enginyeria vegetal al Nil:</strong> Tires de <em>Cyperus papyrus</em> superposades en capes creuades i premsades.
+            </figcaption>
+          </figure>
+
+          <div class="clue-card" style="padding: 1.8mm 2.8mm;">
+            <h5 style="font-size: 7.85pt; color: var(--wc-indigo-deep); margin-bottom: 0.6mm;">🌿 Expedient A · Què hi havia per escriure abans del paper?</h5>
+            <p style="font-size: 7.3pt; line-height: 1.28; margin-bottom: 0.8mm;">
+              El paper vegetal modern no es va introduir a Europa fins molts segles després. Al segle I, els dos suports principals d'escriptura eren el <strong>papir</strong> i el <strong>pergamí</strong>:
+            </p>
+            <ul style="list-style: none; font-size: 7.25pt; line-height: 1.27; display: flex; flex-direction: column; gap: 0.5mm;">
+              <li><strong style="color: var(--wc-indigo);">• El Papir:</strong> Es fabricava a Egipte tallant la tija de la planta d'aigua dolça <em>Cyperus papyrus</em> en tires primes, que es superposaven en capes creuades, es premsaven i s'assecaven al sol. Era lleuger i econòmic, però extremadament fràgil a la humitat.</li>
+              <li><strong style="color: var(--wc-crimson);">• El Pergamí:</strong> Es feia amb la pell tractada, rentada i raspada d'animals (bovins, cabres o ovelles). Era molt més resistent i durador que el papir, però el seu cost era elevadíssim: per fer un sol llibre complet calia sacrificar ramats sencers d'animals!</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Expedient B -->
+        <div style="display: grid; grid-template-columns: 1fr 80mm; gap: 3.5mm; align-items: center;">
+          <div class="clue-card" style="border-left-color: var(--wc-crimson); padding: 1.8mm 2.8mm;">
+            <h5 style="font-size: 7.85pt; color: var(--wc-crimson); margin-bottom: 0.6mm;">🏜️ Expedient B · Per què el Papir P52 i els papirs del desert han sobreviscut?</h5>
+            <p style="font-size: 7.25pt; line-height: 1.27; margin-bottom: 0.7mm;">
+              La immensa majoria dels papirs antics van desaparèixer fets pols a causa de la humitat del clima mediterrani. Per quina raó, doncs, hem conservat milers de fragments a Egipte? El secret rau en el <strong>clima extremadament sec i àrid del desert d'Oxirrinc (Oxyrhynchos) i la Vall del Nil</strong>, on l'absència total d'humitat va actuar com un congelador natural del temps, protegint les fibres vegetals durant més de 2.000 anys.
+            </p>
+            <p style="font-size: 7.25pt; line-height: 1.27; margin-bottom: 0;">
+              Curiosament, molts d'aquests fragments han aparegut en <strong>antics abocadors</strong> com els d'Oxirrinc: eren cartes, comptes, documents i textos literaris llençats quan ja no es consideraven útils. També s'han recuperat nombrosos papirs reutilitzats en les màscares i recobriments de les mòmies: els artesans superposaven fragments de papir vell i els recobrien de guix, formant el <strong>cartonatge</strong> (distingint aquest recobriment extern de les mòmies humanes del farciment interior de mòmies animals, com les de cocodrils). Aquesta reutilització va conservar escrits cabdals per reconstruir la vida i la cultura de l'antiguitat.
+            </p>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2mm;">
+            <figure class="fig-archaeology" style="margin: 0;">
+              <img src="img/excavating_papyrus_fragments_in_042c4ada_2k.jpg" alt="Excavació de papirs a les sorres d'Oxirrinc" style="height: 29mm; object-fit: cover;">
+              <figcaption class="mag-caption" style="font-size: 6.4pt;">
+                <strong>Sorres d'Oxirrinc:</strong> L'aridesa del desert egipci ha preservat centenars de milers de papirs.
+              </figcaption>
+            </figure>
+            <figure class="fig-archaeology" style="margin: 0;">
+              <img src="img/papyrus_fragment_museum_display_7fa69836_2k.jpg" alt="Cartonatge de mòmia amb capes de papir reciclat" style="height: 29mm; object-fit: cover;">
+              <figcaption class="mag-caption" style="font-size: 6.4pt;">
+                <strong>Cartonatge funerari:</strong> Capes de papir antic reutilitzat sota el guix policromat.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 3</span>
+          <span>· Documents històrics sobre Jesús</span>
+        </div>
+        <span class="footer-page-num">10</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 11: EXPEDIENT C (LA VIL·LA DELS PAPIRS D'HERCULÀ) + PREGUNTES GUIA PER A L'ALUMNAT
+       ========================================================= -->
+  <section class="page" id="sec-hercula">
+    <div class="wc-page-bg bg-wc-10"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">Expedient d'investigació (II): La Vil·la dels Papirs d'Herculà i reptes per a l'alumnat</span>
+      </header>
+
+      <div class="investigation-dossier" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 3.8mm 4.8mm;">
+        <!-- Expedient C: Herculà -->
+        <div>
+          <div class="dossier-top-bar" style="margin-bottom: 2mm;">
+            <span class="dossier-stamp">🌋 Expedient C · El miracle de conservació de la Vil·la dels Papirs d'Herculà</span>
+            <span class="vital-subtitle-tag">Sincrotró de raigs X i Intel·ligència Artificial</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 82mm; gap: 4.5mm; align-items: start; margin-bottom: 2.5mm;">
+            <div>
+              <p class="drop-cap" style="font-size: 8.3pt; line-height: 1.42; margin-bottom: 1.8mm;">
+                L'any <strong>79 dC</strong>, la catastròfica erupció del volcà Vesubi va sepultar les ciutats de Pompeia i Herculà. A Herculà, una luxosa vil·la romana va quedar coberta per una colada piroclàstica de gasos i cendra a més de <strong>400 °C</strong>. En la seva biblioteca es conservaven més de <strong>1.800 rodets de papir</strong>. La calor extrema va carbonitzar els rodets instantàniament sense oxigen, convertint-los en cilindres de carbó vegetal pràcticament indestructibles. Avui dia, mitjançant la tecnologia d'avantguarda —<strong>tomografia de raigs X de sincrotró i algorismes d'Intel·ligència Artificial</strong>— els científics estan aconseguint «desenrotllar» i llegir digitalment aquests papirs carbonitzats sense tocar-los ni fer-los malbé!
+              </p>
+              <p style="font-size: 8.3pt; line-height: 1.42; margin-bottom: 0;">
+                La importància d'aquesta investigació és extraordinària: la Vil·la dels Papirs no ens ha deixat només fragments aïllats, sinó una biblioteca excepcional que va quedar sepultada l'any 79 dC, en ple segle I, i que reunia obres escrites també en segles anteriors. És com una càpsula del temps que conserva una part de la memòria intel·lectual del món grec i romà. Entre els textos identificats hi ha escrits filosòfics de <strong>Filodem</strong> i parts de l'obra d'<strong>Epicur</strong> que no ens havien arribat per altres vies. Recuperar-los ens permet conèixer de primera mà idees, debats i coneixements que, sense aquests papirs, haurien quedat perduts.
+              </p>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 2.2mm;">
+              <figure class="fig-archaeology" style="margin: 0;">
+                <img src="img/herculaneum_scroll_tomography_la_2ab5c062_2k.jpg" alt="Lectura per tomografia de raigs X i IA d'un rodet carbonitzat d'Herculà" style="height: 46mm; object-fit: cover;">
+                <figcaption class="mag-caption">
+                  <strong>Desenrotllat virtual amb IA:</strong> Escaneig 3D d'alta energia d'un rodet carbonitzat d'Herculà que fa visibles les lletres gregues ocultes.
+                </figcaption>
+              </figure>
+              <figure class="fig-watercolor" style="margin: 0;">
+                <div class="wc-img-wrap">
+                  <img src="img/archaeologist_unearthing_papyrus_09145853.jpg" alt="Recuperació arqueològica de fragments antics" style="height: 28mm; object-fit: cover;">
+                </div>
+                <figcaption class="mag-caption">
+                  <strong>Patrimoni de la humanitat:</strong> Cada fragment recuperat ens retorna una veu de fa dos mil anys.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="wc-callout olive" style="padding: 2.5mm 3.8mm; margin-bottom: 3mm;">
+            <p style="font-size: 8.15pt; line-height: 1.4; margin-bottom: 0;">
+              <strong>Una finestra oberta al futur:</strong> El més fascinant és que molts rodets encara amaguen textos que no s'han pogut llegir. Per això, els investigadors tenen l'esperança de recuperar obres molt antigues que avui desconeixem, o llibres dels quals només sabem que van existir perquè altres autors els van esmentar, però que es van deixar de copiar i es van perdre amb el pas dels segles. No podem assegurar quins títols hi apareixeran: cada lectura exigeix comprovar les lletres i interpretar-les amb rigor. Però cada nou fragment pot retornar-nos una veu que feia gairebé dos mil anys que no podíem escoltar. Investigar aquests papirs no és només desxifrar tinta sobre un suport antic: és recuperar una part del patrimoni cultural de la humanitat i ampliar el que sabem sobre el seu passat.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pistes d'Investigació i Preguntes Guia per a l'Alumnat -->
+        <div class="guide-questions-panel" style="padding: 3.2mm 4.2mm;">
+          <div class="guide-questions-title" style="font-size: 8.8pt; margin-bottom: 2.2mm;">
+            <span>🔎 Pistes d'investigació i preguntes guia per a l'alumnat</span>
+          </div>
+          <ul class="guide-q-list" style="gap: 2.4mm;">
+            <li class="guide-q-item" style="font-size: 8pt; line-height: 1.38;">
+              <span class="guide-q-num">Pregunta Guia 1</span>
+              <span>
+                <strong>Tecnologia dels suports:</strong> Compara les característiques del papir i del pergamí. Quin dels dos suports creus que va afavorir més la difusió ràpida del missatge cristià entre les classes populars de l'antiguitat i per quina raó? Amplia la investigació i descobreix com es confeccionaven els fulls de papir: quina part de la planta s'utilitzava, com es disposaven les tires i com es premsaven, s'assecaven i es preparaven per escriure-hi. Investiga també amb quins ingredients s'elaboraven les tintes i quins instruments d'escriptura es feien servir: eren plomes d'ocell, càlams de canya o altres estris? Compara els usos segons l'època i el lloc, consulta fonts de museus o biblioteques i presenta les teves descobertes en un esquema il·lustrat que mostri el procés de fabricació, la composició de la tinta i l'instrument emprat per escriure.
+              </span>
+            </li>
+            <li class="guide-q-item" style="font-size: 8pt; line-height: 1.38;">
+              <span class="guide-q-num">Pregunta Guia 2</span>
+              <span>
+                <strong>Ciència i conservació:</strong> Explica com el clima sec d'Egipte o el fenomen de la carbonització volcànica a Herculà van permetre la preservació d'evidències escrites. Per què la humitat és el pitjor enemic de la memòria documental?
+              </span>
+            </li>
+            <li class="guide-q-item" style="font-size: 8pt; line-height: 1.38;">
+              <span class="guide-q-num">Pregunta Guia 3</span>
+              <span>
+                <strong>Conclusió de l'investigador/a:</strong> Imagina que ets un/a arqueòleg/a del segle XXI. Com creus que la combinació de les noves tecnologies (IA, escàners de sincrotró 3D) i la investigació teològica/històrica canvia la nostra capacitat per descobrir la veritat dels textos antics? Redacta una conclusió de 10 a 15 línies argumentant la importància de protegir el patrimoni històric.
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      
+      <div class="edtech-trigger-slot" data-activity-id="act-6"></div>
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 3</span>
+          <span>· Documents històrics sobre Jesús</span>
+        </div>
+        <span class="footer-page-num">11</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 12: HISTÒRIA GRÀFICA (I) — LÀMINES 1 I 2
+       ========================================================= -->
+  <section class="page" id="sec-historia-grafica">
+    <div class="wc-page-bg bg-wc-2"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">Història gràfica (I) · L'enigma dels quatre testimonis (Làmines 1–2)</span>
+      </header>
+
+      <div class="comic-section-header">
+        <span class="comic-kicker">🎨 Crònica en vinyetes · La formació dels quatre Evangelis: L'enigma dels quatre testimonis</span>
+        <span class="comic-page-badge">Part 1 de 5 · Làmines 01–02</span>
+      </div>
+
+      <div class="comic-sheet-landscape-pair">
+        <!-- Làmina 01 -->
+        <div class="comic-slide-card">
+          <div class="comic-slide-top">
+            <div class="comic-slide-top-left">
+              <span class="comic-slide-badge">Làmina 01</span>
+              <span class="comic-slide-title">L'enigma dels quatre testimonis: el punt de partida arqueològic</span>
+            </div>
+            <span class="comic-slide-era">Papir P52 · c. 125 dC</span>
+          </div>
+          <img src="img/historia_grafica_vinyeta_01.jpg" alt="Làmina 1: L'enigma dels quatre testimonis i la troballa del Papir P52 al desert d'Egipte">
+          <p class="comic-caption">
+            <strong>Clau historiogràfica:</strong> La troballa del minúscul fragment <em>Papir Rylands P52</em> (Jn 18) a les sorres d'Egipte obre la gran pregunta: com van passar les paraules d'un rabí de Galilea de la memòria oral a convertir-se en quatre llibres universals?
+          </p>
+        </div>
+
+        <!-- Làmina 02 -->
+        <div class="comic-slide-card">
+          <div class="comic-slide-top">
+            <div class="comic-slide-top-left">
+              <span class="comic-slide-badge indigo">Làmina 02</span>
+              <span class="comic-slide-title">1a Etapa: Els camins polsegosos de Galilea (Vida i predicació)</span>
+            </div>
+            <span class="comic-slide-era">Etapa històrica · c. 1–30 dC</span>
+          </div>
+          <img src="img/historia_grafica_vinyeta_02.jpg" alt="Làmina 2: Els camins polsegosos de Galilea (c. 1-30 dC)">
+          <p class="comic-caption">
+            <strong>Clau historiogràfica:</strong> Durant la primera etapa (c. 1–30 dC), Jesús anuncia el Regne de Déu als pobres i marginats. No va escriure cap llibre: les seves paràboles i gestos es van gravar a la memòria viva dels testimonis oculars.
+          </p>
+        </div>
+      </div>
+
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 3</span>
+          <span>· Documents històrics sobre Jesús</span>
+        </div>
+        <span class="footer-page-num">12</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 13: HISTÒRIA GRÀFICA (II) — LÀMINES 3 I 4
+       ========================================================= -->
+  <section class="page" id="sec-hg-2">
+    <div class="wc-page-bg bg-wc-4"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">Història gràfica (II) · La memòria viva, la Font Q i l'Evangeli de Marc (Làmines 3–4)</span>
+      </header>
+
+      <div class="comic-section-header">
+        <span class="comic-kicker">🎨 Crònica en vinyetes · De la proclamació oral (Kerygma) al primer Evangeli a Roma</span>
+        <span class="comic-page-badge">Part 2 de 5 · Làmines 03–04</span>
+      </div>
+
+      <div class="comic-sheet-landscape-pair">
+        <!-- Làmina 03 -->
+        <div class="comic-slide-card">
+          <div class="comic-slide-top">
+            <div class="comic-slide-top-left">
+              <span class="comic-slide-badge olive">Làmina 03</span>
+              <span class="comic-slide-title">2a Etapa: La memòria viva, el Kerygma i el secret de la Font Q</span>
+            </div>
+            <span class="comic-slide-era">Tradició oral · c. 30–60 dC</span>
+          </div>
+          <img src="img/historia_grafica_vinyeta_03.jpg" alt="Làmina 3: La memòria viva i el secret de la Font Q (c. 30-60 dC)">
+          <p class="comic-caption">
+            <strong>Clau historiogràfica:</strong> Després de la Resurrecció, els apòstols proclamen el <em>Kerygma</em> per tot l'Imperi. Cap als anys 40 dC es recopila la <strong>Font Q</strong> (recull de dites i paràboles de Jesús), mentre Pau de Tars escriu les primeres cartes (50–62 dC).
+          </p>
+        </div>
+
+        <!-- Làmina 04 -->
+        <div class="comic-slide-card">
+          <div class="comic-slide-top">
+            <div class="comic-slide-top-left">
+              <span class="comic-slide-badge">Làmina 04</span>
+              <span class="comic-slide-title">3a Etapa (I): El primer Evangeli i el crit de Roma sota Neró (Marc)</span>
+            </div>
+            <span class="comic-slide-era">Evangeli de Marc · c. 65–70 dC</span>
+          </div>
+          <img src="img/historia_grafica_vinyeta_04.jpg" alt="Làmina 4: El primer Evangeli i el crit de Roma sota Neró (c. 65-70 dC)">
+          <p class="comic-caption">
+            <strong>Clau historiogràfica:</strong> Sota la persecució de Neró a Roma i davant la mort dels primers apòstols com Pere, <strong>Marc</strong> posa per escrit el primer Evangeli canònic (simbolitzat pel <strong>lleó</strong>), mostrant Jesús com el Messies que pateix amb els perseguits.
+          </p>
+        </div>
+      </div>
+
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 3</span>
+          <span>· Documents històrics sobre Jesús</span>
+        </div>
+        <span class="footer-page-num">13</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 14: HISTÒRIA GRÀFICA (III) — LÀMINES 5 I 6
+       ========================================================= -->
+  <section class="page" id="sec-hg-3">
+    <div class="wc-page-bg bg-wc-6"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">Història gràfica (III) · Mateu, Lluc i la solució del Problema Sinòptic (Làmines 5–6)</span>
+      </header>
+
+      <div class="comic-section-header">
+        <span class="comic-kicker">🎨 Crònica en vinyetes · Els Evangelis de Mateu i Lluc i la Hipòtesi de les Dues Fonts</span>
+        <span class="comic-page-badge">Part 3 de 5 · Làmines 05–06</span>
+      </div>
+
+      <div class="comic-sheet-landscape-pair">
+        <!-- Làmina 05 -->
+        <div class="comic-slide-card">
+          <div class="comic-slide-top">
+            <div class="comic-slide-top-left">
+              <span class="comic-slide-badge indigo">Làmina 05</span>
+              <span class="comic-slide-title">3a Etapa (II): El Mestre i el Metge adaptant el missatge (Mateu i Lluc)</span>
+            </div>
+            <span class="comic-slide-era">Mateu i Lluc · c. 80–90 dC</span>
+          </div>
+          <img src="img/historia_grafica_vinyeta_05.jpg" alt="Làmina 5: El Mestre i el Metge adaptant el missatge (Mateu i Lluc, c. 80-90 dC)">
+          <p class="comic-caption">
+            <strong>Clau historiogràfica:</strong> <strong>Mateu</strong> (l'àngel/home) s'adreça als jueus presentant Jesús com el Nou Moisès que compleix la Llei, mentre que <strong>Lluc</strong> (el bou), metge grec, investiga els orígens per mostrar la compassió universal de Jesús envers pobres i dones.
+          </p>
+        </div>
+
+        <!-- Làmina 06 -->
+        <div class="comic-slide-card">
+          <div class="comic-slide-top">
+            <div class="comic-slide-top-left">
+              <span class="comic-slide-badge olive">Làmina 06</span>
+              <span class="comic-slide-title">El Problema Sinòptic resolt: la Hipòtesi de les Dues Fonts</span>
+            </div>
+            <span class="comic-slide-era">Marc + Font Q → Mateu i Lluc</span>
+          </div>
+          <img src="img/historia_grafica_vinyeta_06.jpg" alt="Làmina 6: El Problema Sinòptic resolt (L'Evangeli de Marc i la Font Q)">
+          <p class="comic-caption">
+            <strong>Clau historiogràfica:</strong> Per què Mateu, Marc i Lluc s'assemblen tant però tenen diferències clau? Perquè <strong>Mateu</strong> i <strong>Lluc</strong> van utilitzar de manera independent dues fonts principals: l'<strong>Evangeli de Marc</strong> (base narrativa) i la <strong>Font Q</strong> (dites i paràboles).
+          </p>
+        </div>
+      </div>
+
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 3</span>
+          <span>· Documents històrics sobre Jesús</span>
+        </div>
+        <span class="footer-page-num">14</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 15: HISTÒRIA GRÀFICA (IV) — LÀMINES 7 I 8
+       ========================================================= -->
+  <section class="page" id="sec-hg-4">
+    <div class="wc-page-bg bg-wc-8"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">Història gràfica (IV) · L'Àliga d'Efes i la matriu del Tetramorf (Làmines 7–8)</span>
+      </header>
+
+      <div class="comic-section-header">
+        <span class="comic-kicker">🎨 Crònica en vinyetes · L'Evangeli espiritual de Joan i la síntesi dels quatre testimonis</span>
+        <span class="comic-page-badge">Part 4 de 5 · Làmines 07–08</span>
+      </div>
+
+      <div class="comic-sheet-landscape-pair">
+        <!-- Làmina 07 -->
+        <div class="comic-slide-card">
+          <div class="comic-slide-top">
+            <div class="comic-slide-top-left">
+              <span class="comic-slide-badge indigo">Làmina 07</span>
+              <span class="comic-slide-title">3a Etapa (III): L'Àliga d'Efes i la teologia del Logos (Joan)</span>
+            </div>
+            <span class="comic-slide-era">Evangeli de Joan · c. 95–105 dC</span>
+          </div>
+          <img src="img/historia_grafica_vinyeta_07.jpg" alt="Làmina 7: L'Àliga d'Efes i l'Evangeli de Joan (c. 95-105 dC)">
+          <p class="comic-caption">
+            <strong>Clau historiogràfica:</strong> A finals del segle I, des d'Efes, <strong>Joan</strong> s'enlaira com l'<strong>àliga</strong> amb una teologia profunda: més enllà de repetir el que Jesús va fer a Galilea, desvela qui és Ell des de l'eternitat com el Verb (<em>Logos</em>) de Déu fet carn.
+          </p>
+        </div>
+
+        <!-- Làmina 08 -->
+        <div class="comic-slide-card">
+          <div class="comic-slide-top">
+            <div class="comic-slide-top-left">
+              <span class="comic-slide-badge">Làmina 08</span>
+              <span class="comic-slide-title">El Tetramorf: la matriu comparativa dels quatre testimonis</span>
+            </div>
+            <span class="comic-slide-era">Síntesi dels 4 Evangelis</span>
+          </div>
+          <img src="img/historia_grafica_vinyeta_08.jpg" alt="Làmina 8: El Tetramorf, la matriu dels quatre testimonis (Marc, Mateu, Lluc i Joan)">
+          <p class="comic-caption">
+            <strong>Clau historiogràfica:</strong> Quatre veus diferents per a un sol missatge: <strong>Marc</strong> (Lleó · c. 65–70 dC), <strong>Mateu</strong> (Àngel · c. 80–90 dC), <strong>Lluc</strong> (Bou · c. 80–90 dC) i <strong>Joan</strong> (Àliga · c. 95–105 dC) configuren el <em>Tetramorf</em> de l'art cristià.
+          </p>
+        </div>
+      </div>
+
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 3</span>
+          <span>· Documents històrics sobre Jesús</span>
+        </div>
+        <span class="footer-page-num">15</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 16: HISTÒRIA GRÀFICA (V) — LÀMINES 9 I 10
+       ========================================================= -->
+  <section class="page" id="sec-hg-5">
+    <div class="wc-page-bg bg-wc-9"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">Història gràfica (V) · El gran filtre del Cànon i la recerca actual (Làmines 9–10)</span>
+      </header>
+
+      <div class="comic-section-header">
+        <span class="comic-kicker">🎨 Crònica en vinyetes · Del discerniment del Cànon Bíblic a la recerca digital del segle XXI</span>
+        <span class="comic-page-badge">Part 5 de 5 · Làmines 09–10</span>
+      </div>
+
+      <div class="comic-sheet-landscape-pair">
+        <!-- Làmina 09 -->
+        <div class="comic-slide-card">
+          <div class="comic-slide-top">
+            <div class="comic-slide-top-left">
+              <span class="comic-slide-badge">Làmina 09</span>
+              <span class="comic-slide-title">El Cànon Bíblic: el gran filtre davant els textos apòcrifs</span>
+            </div>
+            <span class="comic-slide-era">Fixació del Cànon · c. 200–400 dC</span>
+          </div>
+          <img src="img/historia_grafica_vinyeta_09.jpg" alt="Làmina 9: El Cànon, el gran filtre (c. 200-400 dC)">
+          <p class="comic-caption">
+            <strong>Clau historiogràfica:</strong> Entre desenes d'escrits que circulaven per l'Imperi, l'Església va verificar rigorosament l'antiguitat i la connexió apostòlica directa, reconeixent només aquests 4 Evangelis canònics i descartant els relats fantasiosos i apòcrifs tardans.
+          </p>
+        </div>
+
+        <!-- Làmina 10 -->
+        <div class="comic-slide-card">
+          <div class="comic-slide-top">
+            <div class="comic-slide-top-left">
+              <span class="comic-slide-badge olive">Làmina 10</span>
+              <span class="comic-slide-title">Avui dia: l'enigma continua viu a les nostres mans</span>
+            </div>
+            <span class="comic-slide-era">Actualitat · Segle XXI</span>
+          </div>
+          <img src="img/historia_grafica_vinyeta_10.jpg" alt="Làmina 10: Avui dia, eines digitals i estudi crític a l'aula">
+          <p class="comic-caption">
+            <strong>Clau historiogràfica:</strong> Més de 2.000 anys després, l'arqueologia textual, les eines digitals i les noves traduccions ens permeten fer a l'aula la mateixa feina de detectius de la història. L'enigma nascut als camins de Galilea continua viu a les nostres mans.
+          </p>
+        </div>
+      </div>
+
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 3</span>
+          <span>· Documents històrics sobre Jesús</span>
+        </div>
+        <span class="footer-page-num">16</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PÀGINA 17: 5. GLOSSARI DE TERMES CLAU + COLOFÓ I TRANSPARÈNCIA IA
+       ========================================================= -->
+  <section class="page" id="sec-5">
+    <div class="wc-page-bg bg-wc-5"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">5. Glossari de termes clau del tema</span>
+      </header>
+
+      <div class="section-banner" style="margin-bottom: 2.5mm; padding: 2.8mm 5mm;">
+        <div class="section-banner-left">
+          <span class="section-kicker">Vocabulari tècnic de la historiografia i l'exegesi bíblica</span>
+          <h2 class="section-main-title">5. Glossari de termes clau del tema</h2>
+        </div>
+        <span class="section-num-watermark">05</span>
+      </div>
+
+      <p style="font-size: 8.6pt; margin-bottom: 2.2mm;">
+        Consulta aquest glossari per dominar el vocabulari tècnic de la historiografia i l'exegesi bíblica:
+      </p>
+
+      <table class="glossary-table">
+        <thead>
+          <tr>
+            <th>Terme historiogràfic / exegètic</th>
+            <th>Definició i context històric</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Kerygma (Proclamació)</td>
+            <td>Anunci fonamental i apassionat de la fe cristiana primitiva, centrat en la vida, mort i resurrecció de Jesús.</td>
+          </tr>
+          <tr>
+            <td>Logia (Sentències)</td>
+            <td>Dites, frases curtes, paràboles o frases memorables de Jesús conservades per la tradició oral.</td>
+          </tr>
+          <tr>
+            <td>Problema Sinòptic</td>
+            <td>Qüestió literària sobre les relacions de dependència i semblança entre els Evangelis de Mateu, Marc i Lluc.</td>
+          </tr>
+          <tr>
+            <td>Font Q (Quelle)</td>
+            <td>Document hipotètic molt antic (c. 40 dC) que contenia col·leccions de dites de Jesús utilitzat per Mateu i Lluc.</td>
+          </tr>
+          <tr>
+            <td>Cànon Bíblic</td>
+            <td>Llista oficial i tancada dels 27 llibres del Nou Testament reconeguts per l'Església com a inspirats i normatius per a la fe.</td>
+          </tr>
+          <tr>
+            <td>Evangeli Apòcrif</td>
+            <td>Escrit no inclòs al cànon bíblic a causa de la seva datació tardana, falta d'apostolicitat o contingut fantàstic.</td>
+          </tr>
+          <tr>
+            <td>Verb / Logos</td>
+            <td>Terme grec utilitzat per l'Evangeli de Joan per definir Jesús com la Paraula eterna de Déu feta carn.</td>
+          </tr>
+          <tr>
+            <td>Exegesi</td>
+            <td>Anàlisi científica i crítica d'un text antic per extreure'n el significat original segons el seu context.</td>
+          </tr>
+          <tr>
+            <td>Papir P52 (Rylands)</td>
+            <td>El fragment de manuscrit del Nou Testament més antic trobat (c. 125 dC), que conté versets de Joan 18.</td>
+          </tr>
+          <tr>
+            <td>Testimonium Flavianum</td>
+            <td>Passatge de l'historiador jueu Flavi Josep que fa referència a Jesús, les seves obres i la seva execució per Pilat.</td>
+          </tr>
+          <tr>
+            <td>Triple Tradició</td>
+            <td>Conjunt de relats i passatges que apareixen de manera paral·lela en els tres Evangelis sinòptics (Marc, Mateu i Lluc).</td>
+          </tr>
+          <tr>
+            <td>Apostolicitat</td>
+            <td>Criteri de canonicitat que exigeix que un text hagi estat escrit per un apòstol o per un company directe seu.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm; margin-top: 3mm; margin-bottom: 2.5mm;">
+        <figure class="fig-watercolor" style="margin: 0;">
+          <div class="wc-img-wrap">
+            <img src="img/greek_text_on_papyrus_4db4a5cf.jpg" alt="Pròleg de l'Evangeli de Joan en grec sobre papir" style="height: 36mm; object-fit: cover;">
+          </div>
+          <figcaption class="mag-caption">
+            <strong>El <em>Logos</em> joànic (Jn 1,1):</strong> <em>«En el principi existia el Verb, i el Verb estava amb Déu...»</em>
+          </figcaption>
+        </figure>
+        <figure class="fig-watercolor" style="margin: 0;">
+          <div class="wc-img-wrap">
+            <img src="img/elderly_apostle_contemplating_th_3cc046fb.jpg" alt="La memòria viva dels testimonis apostòlics a la Mediterrània" style="height: 36mm; object-fit: cover;">
+          </div>
+          <figcaption class="mag-caption">
+            <strong>De Galilea a tota la Mediterrània:</strong> El testimoni apostòlic va travessar fronteres i segles a través dels manuscrits.
+          </figcaption>
+        </figure>
+      </div>
+
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jesús de Natzaret</span>
+          <span class="footer-issue-pill">Núm. 3</span>
+          <span>· Documents històrics sobre Jesús</span>
+        </div>
+        <span class="footer-page-num">17</span>
+      </footer>
+    </div>
+  </section>
+  <!-- =========================================================
+       PAGINA 18: 6. BIBLIOGRAFIA DE REFERENCIA + COLOFO I TRANSPARENCIA IA
+       ========================================================= -->
+  <section class="page" id="sec-6">
+    <div class="wc-page-bg bg-wc-6"></div>
+    <div class="page-inner">
+      <header class="running-header">
+        <div class="header-left">
+          <img src="img/logo_crm.jpg" alt="CRM" class="header-logo-crm">
+        </div>
+        <span class="header-section-tag">Bibliografia</span>
+      </header>
+
+      <div class="section-banner" style="margin-bottom: 2.5mm; padding: 2.8mm 5mm;">
+        <div class="section-banner-left">
+          <h2 class="section-main-title">Bibliografia</h2>
+        </div>
+        <span class="section-num-watermark">06</span>
+      </div>
+
+      <div class="biblio-wrap">
+        <div>
+
+          <div class="biblio-columns">
+            <div class="biblio-entry"><strong>Agudelo Bu, A. J.</strong> (2016). <em>La catequesis permanente: Itinerario formativo para un proceso de maduraci&oacute;n en la fe seg&uacute;n Aparecida</em> [Tesi de llicenciatura, Repositorio CELAM]. Consejo Episcopal Latinoamericano.</div>
+            <div class="biblio-entry"><strong>B&iacute;blia catalana: Traducci&oacute; interconfessional (BCI).</strong> (1993). Associaci&oacute; B&iacute;blica de Catalunya; Editorial Claret; Societats B&iacute;bliques Unides.</div>
+            <div class="biblio-entry"><strong>BibleProject.</strong> (s. f.). <em>Free Bible reading plans, animated videos and scriptural resources</em>. The Bible Project Portal.</div>
+            <div class="biblio-entry"><strong>Catholic.net.</strong> (s. f.). <em>Fuentes cristianas sobre la historicidad de Jesucristo</em>. El lugar de encuentro de los cat&oacute;licos en la red.</div>
+            <div class="biblio-entry"><strong>Ediciones Dabar.</strong> (s. f.). <em>Los j&oacute;venes descubren al asombroso Jes&uacute;s de Nazaret</em>. Recursos Did&aacute;cticos de Pastoral Juvenil.</div>
+            <div class="biblio-entry"><strong>El B&uacute;ho de Minerva.</strong> (2018, 17 de novembre). <em>La b&uacute;squeda del Jes&uacute;s hist&oacute;rico: Fuentes y criterios</em>. El B&uacute;ho de Minerva: Filosof&iacute;a, Historia y Religi&oacute;n.</div>
+            <div class="biblio-entry"><strong>Encristiano.com.</strong> (s. f.). <em>La catequesis por edades: Gu&iacute;a pedag&oacute;gica y colecciones para ni&ntilde;os y j&oacute;venes</em>. Tienda Encristiano.</div>
+            <div class="biblio-entry"><strong>Esgl&eacute;sia Jove Barcelona.</strong> (s. f.). <em>Recomendaciones de recursos multimedia, lecturas y pastoral juvenil</em>. Secretariat Dioces&agrave; de Pastoral amb Joves de Barcelona.</div>
+            <div class="biblio-entry"><strong>Flavi Josep.</strong> (c. 93&ndash;95 d.C. / 1997). <em>Antig&uuml;edades Jud&iacute;as</em> (J. Vara Donado, Trad.; Vol. I-II). Editorial Gredos.</div>
+            <div class="biblio-entry"><strong>Magisnet.</strong> (2024, 28 d'octubre). <em>Curso Alpha: Excelencia para evangelizar y conectar con los j&oacute;venes</em>. Magisnet: Peri&oacute;dico de Educaci&oacute;n.</div>
+            <div class="biblio-entry"><strong>Melero Mart&iacute;nez, J. M.</strong> (2011). Las fuentes cristianas sobre Jes&uacute;s: Evaluaci&oacute;n hist&oacute;rica y teol&oacute;gica del corpus evang&eacute;lico y ap&oacute;crifo. <em>Revista Dialnet de Estudios B&iacute;blicos</em>, 14(2), 45-78.</div>
+            <div class="biblio-entry"><strong>Plini el Jove.</strong> (c. 112 d.C. / 2005). <em>Cartas (Epistulae, Libro X)</em> (J. A. Gonz&aacute;lez Iglesias, Trad.). Editorial Gredos.</div>
+            <div class="biblio-entry"><strong>Protestante Digital.</strong> (s. f.). <em>Fuentes hist&oacute;ricas de Jes&uacute;s: Testimonios paganos, rab&iacute;nicos y seculares de la antig&uuml;edad</em>. La Voz - Protestante Digital.</div>
+            <div class="biblio-entry"><strong>Sacred Shorts.</strong> (s. f.). <em>Bible videos for youth groups: Best picks for teens and digital ministry</em>. The Sacred App Blog.</div>
+            <div class="biblio-entry"><strong>Scribd Document Collection.</strong> (2022). <em>Fuentes hist&oacute;ricas sobre Jes&uacute;s de Nazaret: Compilaci&oacute;n historiogr&aacute;fica pagana y judeocristiana</em>. Scribd Digital Archive.</div>
+            <div class="biblio-entry"><strong>Slideshare.</strong> (s. f.). <em>Jes&uacute;s en la historia: Presentaci&oacute;n did&aacute;ctica sobre las fuentes documentales</em> [Presentaci&oacute; de diapositives PPTX]. SlideShare / Scribd.</div>
+            <div class="biblio-entry"><strong>Suetoni.</strong> (c. 121 d.C. / 1992). <em>Vidas de los doce C&eacute;sares: Vida de Claudio (25.4)</em> (R. M. Agudo Cubas, Trad.). Editorial Gredos.</div>
+            <div class="biblio-entry"><strong>T&agrave;cit, C.</strong> (c. 116 d.C. / 1980). <em>Anales (Libro XV, 44)</em> (J. L. Moralejo, Trad.). Editorial Gredos.</div>
+            <div class="biblio-entry"><strong>Talmud de Babilonia.</strong> (Segles II&ndash;V d.C. / 2019). <em>Sanjedr&iacute;n (Folio 43a: Tradici&oacute;n rab&iacute;nica sobre Jes&uacute;s)</em> (A. Steinsaltz, Ed.). Koren Publishers.</div>
+            <div class="biblio-entry"><strong>The Chosen Espa&ntilde;a.</strong> (2026). <em>El aula de los elegidos: Gu&iacute;a did&aacute;ctica y pedag&oacute;gica de la serie The Chosen para escuelas y catequesis</em>. The Chosen Espa&ntilde;a.</div>
+            <div class="biblio-entry"><strong>The Chosen Espa&ntilde;a &amp; JOCREAL.</strong> (2026). <em>El aula de los elegidos: Materiales complementarios y actividades para adolescentes y j&oacute;venes</em> [Dossier en PDF]. JOCREAL.</div>
+            <div class="biblio-entry"><strong>YouVersion &amp; BibleProject.</strong> (s. f.). <em>Read Scripture: Aplicaci&oacute; m&ograve;bil per a la lectura i an&agrave;lisi de l'Escriptura</em> [Aplicaci&oacute; m&ograve;bil]. Google Play Store.</div>
+          </div>
+        </div>
+
+        <!-- Colofo de Copyright + Declaracio de Transparencia d'Us de la IA (Nivell IRIS 3) + Domini Public P52 -->
+        <div class="colophon-iris-box" style="margin-top: 2.2mm;">
+          <div class="colophon-top-row">
+            <div class="colophon-logos">
+              <img src="img/logo_crm.jpg" alt="Logotip CRM carlespd@outlook.com" class="colophon-crm-logo">
+              <img src="img/cc_by_sa.jpg" alt="CC BY-SA 4.0" class="colophon-cc-logo">
+            </div>
+            <div class="colophon-author-info">
+              <strong>&copy; 2026 Carles Maria Rivas</strong> &middot; Correu de refer&egrave;ncia: <strong>carlespd@outlook.com</strong><br>
+              Col&middot;lecci&oacute; <em>&laquo;Jes&uacute;s de Natzaret&raquo;</em> &middot; N&uacute;mero 3: <em>Documents hist&ograve;rics sobre Jes&uacute;s</em> &middot; Els continguts educatius tenen la llic&egrave;ncia <strong>CC BY-SA 4.0</strong>.
+            </div>
+          </div>
+          <div class="colophon-iris-text">
+            <span class="iris-badge">Transpar&egrave;ncia IA &middot; Nivell IRIS 3</span>
+            <strong>Declaraci&oacute; de transpar&egrave;ncia d'&uacute;s de la IA i atribuci&oacute; d'imatges:</strong> Aquest material ha estat elaborat amb el suport d'aplicacions d'Intel&middot;lig&egrave;ncia Artificial Generativa, especialment Google Gemini i Microsoft Copilot, per estructurar continguts, esborranys i disseny d'imatges (Nivell IRIS 3), amb revisi&oacute; cr&iacute;tica exhaustiva de l'autor. En relaci&oacute; amb les fonts patrimonials, la fotografia del <strong>Papir Rylands P52</strong> (p&agrave;g. 4) &eacute;s de <strong>Domini P&uacute;blic</strong> (The John Rylands Library, University of Manchester).
+          </div>
+        </div>
+      </div>
+
+      <footer class="running-footer">
+        <div class="footer-left">
+          <span class="footer-collection">Jes&uacute;s de Natzaret</span>
+          <span class="footer-issue-pill">N&uacute;m. 3</span>
+          <span>&middot; Documents hist&ograve;rics sobre Jes&uacute;s</span>
+        </div>
+        <span class="footer-page-num">18</span>
+      </footer>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="edtech-app-footer">
+    <div>
+      <strong>© 2026 Carles Maria Rivas</strong> (carlespd@outlook.com) · Col·lecció «Jesús de Natzaret» · Llicència <strong>CC BY-SA 4.0</strong> · Transparència IA Nivell IRIS 3
+    </div>
+    <button type="button" id="btn-config-docent" class="edtech-btn-docent" hidden>
+      <i data-lucide="settings" style="width:14px;height:14px;"></i>
+      <span>Configuració Docent (Vincular Google Sheet)</span>
+    </button>
+  </footer>
+
+  <div class="edtech-drawer-backdrop" id="edtech-drawer-backdrop"></div>
+
+  <aside class="edtech-drawer" id="edtech-drawer" role="dialog" aria-modal="false" aria-hidden="true" aria-labelledby="drawer-act-title">
+    <div class="edtech-drawer-header">
+      <div>
+        <div class="edtech-drawer-badge" id="drawer-act-badge">Activitat interactiva</div>
+        <h2 class="edtech-drawer-title" id="drawer-act-title">Títol de l'activitat</h2>
+        <p class="edtech-drawer-subtitle" id="drawer-act-subtitle"></p>
+      </div>
+      <button type="button" id="edtech-drawer-close" class="edtech-drawer-close" aria-label="Tancar panell lateral">
+        <i data-lucide="x" style="width:18px;height:18px;"></i>
+      </button>
+    </div>
+
+    <div class="edtech-drawer-body" id="edtech-drawer-body"></div>
+
+    <div class="edtech-drawer-footer">
+      <div class="edtech-drawer-score-banner" id="drawer-score-banner" style="display:none;"></div>
+      <div class="edtech-drawer-actions">
+        <button type="button" id="edtech-drawer-back" class="edtech-btn-secondary">
+          <i data-lucide="arrow-left" style="width:15px;height:15px;"></i>
+          <span>Tornar al dossier</span>
+        </button>
+        <button type="button" id="edtech-drawer-check" class="edtech-btn-primary">
+          <i data-lucide="check-circle-2" style="width:16px;height:16px;"></i>
+          <span>Desar i comprovar activitat</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="edtech-lightbox" id="edtech-lightbox" hidden>
+    <button type="button" id="edtech-lightbox-close" class="edtech-lightbox-close">Tancar (Esc)</button>
+    <img id="edtech-lightbox-img" src="" alt="">
+    <p id="edtech-lightbox-cap" class="edtech-lightbox-caption"></p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

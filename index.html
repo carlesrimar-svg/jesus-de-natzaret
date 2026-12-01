@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Col·lecció «Jesús de Natzaret» — Portal d'Aplicacions Interactives</title>
+  <meta name="author" content="Carles Maria Rivas (carlespd@outlook.com)">
+  <meta name="copyright" content="© 2026 Carles Maria Rivas (carlespd@outlook.com) · Llicència Creative Commons Atribució-CompartirIgual 4.0 Internacional (CC BY-SA 4.0)">
+  <meta name="description" content="Portal d'entrada unificat de la Col·lecció Jesús de Natzaret: aplicacions interactives d'història, geografia, societat i exegesi bíblica.">
+  <meta name="dcterms.rights" content="© 2026 Carles Maria Rivas (carlespd@outlook.com) · Llicència CC BY-SA 4.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body>
+  <header class="portal-hero" role="banner">
+    <div class="portal-hero-inner">
+      <div class="portal-hero-top">
+        <div class="portal-brand">
+          <img src="revista-01/img/logo_crm.jpg" alt="CRM" class="portal-logo">
+          <div>
+            <span class="portal-kicker">Biblioteca d'Aplicacions Interactives · EdTech</span>
+            <h1 class="portal-title">Col·lecció «Jesús de Natzaret»</h1>
+            <p class="portal-subtitle">
+              Tria una revista per explorar el dossier íntegre i resoldre els reptes visuals, mapes i simuladors autocorregibles.
+            </p>
+          </div>
+        </div>
+
+        <div class="portal-global-pill">
+          <div class="portal-global-row">
+            <span id="portal-global-label">0/24 reptes · 0/4 revistes</span>
+            <span id="portal-global-pct">0%</span>
+          </div>
+          <div class="portal-progress-track">
+            <div class="portal-progress-fill" id="portal-global-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="portal-profile-bar">
+        <div class="portal-profile-fields">
+          <div class="portal-field portal-field-email" id="portal-wrap-email">
+            <label for="portal-inp-email"><i data-lucide="mail" style="width:13px;height:13px;"></i> Correu</label>
+            <input type="email" id="portal-inp-email" class="email-inp" placeholder="alumne@centre.cat" autocomplete="email" required>
+            <button type="button" id="portal-btn-autoid" class="portal-autoid-btn" title="Obtenir correu automàticament de Google Classroom / Workspace">
+              <span id="portal-autoid-label">Classroom</span>
+            </button>
+          </div>
+          <div class="portal-field" id="portal-wrap-alumne">
+            <label for="portal-inp-alumne"><i data-lucide="user" style="width:13px;height:13px;"></i> Nom i Cognoms</label>
+            <input type="text" id="portal-inp-alumne" placeholder="Nom i cognoms" autocomplete="name" required>
+          </div>
+          <div class="portal-field" id="portal-wrap-grup">
+            <label for="portal-inp-grup"><i data-lucide="users" style="width:13px;height:13px;"></i> Grup</label>
+            <input type="text" id="portal-inp-grup" class="short" placeholder="Ex: Grup A" required>
+          </div>
+        </div>
+        <span class="portal-profile-note">
+          <i data-lucide="save" style="width:14px;height:14px;color:#F5D78E;"></i>
+          El correu és la dada clau i es desa automàticament entre totes les revistes.
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="portal-container">
+    <section class="portal-steps" aria-label="Com funciona">
+      <div class="portal-step-card">
+        <span class="portal-step-icon"><i data-lucide="book-open" style="width:16px;height:16px;"></i></span>
+        <div>
+          <div class="portal-step-title">1. Consulta el dossier original</div>
+          <div class="portal-step-desc">Tots els textos, mapes, taules i il·lustracions romanen visibles mentre treballes.</div>
+        </div>
+      </div>
+      <div class="portal-step-card">
+        <span class="portal-step-icon"><i data-lucide="gamepad-2" style="width:16px;height:16px;"></i></span>
+        <div>
+          <div class="portal-step-title">2. Supera 6 reptes per revista</div>
+          <div class="portal-step-desc">Simuladors interactius, mapes, fletxes, mots encreuats, sopes i taulers sense sortir de l'app.</div>
+        </div>
+      </div>
+      <div class="portal-step-card">
+        <span class="portal-step-icon"><i data-lucide="award" style="width:16px;height:16px;"></i></span>
+        <div>
+          <div class="portal-step-title">3. Nota sobre 10 i resguard</div>
+          <div class="portal-step-desc">Correcció automàtica a l'instant amb enviament al Google Sheet docent o resguard JSON.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="portal-section-head">
+      <h2 class="portal-section-title">Números publicats de la col·lecció</h2>
+      <span class="portal-section-sub">4 revistes interactives disponibles</span>
+    </div>
+
+    <section class="portal-grid" id="portal-grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="portal-footer">
+    <div class="portal-footer-meta">
+      <img src="revista-01/img/cc_by_sa.jpg" alt="CC BY-SA 4.0" class="portal-cc-img">
+      <div>
+        <strong>© 2026 Carles Maria Rivas</strong> (carlespd@outlook.com) · Col·lecció «Jesús de Natzaret» · Llicència <strong>CC BY-SA 4.0</strong> · Transparència IA Nivell IRIS 3
+      </div>
+    </div>
+    <div class="portal-footer-actions">
+      <button type="button" id="btn-portal-materials-editor" class="portal-btn-docent portal-btn-materials-editor" hidden>
+        <i data-lucide="folder-plus" style="width:14px;height:14px;"></i>
+        <span id="lbl-portal-materials-editor">Gestionar Materials Docents</span>
+      </button>
+      <button type="button" id="btn-portal-docent" class="portal-btn-docent" hidden>
+        <i data-lucide="settings" style="width:14px;height:14px;"></i>
+        <span>Configuració Docent (Enllaços Google Sheet)</span>
+      </button>
+    </div>
+  </footer>
+
+  <dialog id="dialog-materials-viewer" class="portal-dialog" aria-labelledby="mat-viewer-title">
+    <div class="portal-dialog-header">
+      <div class="portal-dialog-head-text">
+        <span class="portal-dialog-kicker" id="mat-viewer-kicker">Revista Núm. 1</span>
+        <h2 class="portal-dialog-title" id="mat-viewer-title">Materials complementaris per al docent</h2>
+        <p class="portal-dialog-subtitle" id="mat-viewer-subtitle"></p>
+      </div>
+      <div class="portal-dialog-head-actions">
+        <button type="button" id="mat-viewer-edit-btn" class="portal-dialog-head-btn" hidden>
+          <i data-lucide="pencil" style="width:13px;height:13px;"></i>
+          <span>Editar / Afegir</span>
+        </button>
+        <button type="button" id="mat-viewer-close" class="portal-dialog-close" aria-label="Tancar">
+          <i data-lucide="x" style="width:18px;height:18px;"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="portal-dialog-body" id="mat-viewer-body"></div>
+
+    <div class="portal-dialog-footer">
+      <span class="portal-dialog-count" id="mat-viewer-count">0 recursos disponibles</span>
+      <button type="button" id="mat-viewer-close-footer" class="portal-dialog-btn-primary">Tancar</button>
+    </div>
+  </dialog>
+
+  <dialog id="dialog-materials-editor" class="portal-dialog portal-dialog-wide" aria-labelledby="mat-editor-title">
+    <div class="portal-dialog-header">
+      <div class="portal-dialog-head-text">
+        <span class="portal-dialog-kicker">Edició de col·lecció · Només autor</span>
+        <h2 class="portal-dialog-title" id="mat-editor-title">Gestor de Materials Complementaris Docents</h2>
+        <p class="portal-dialog-subtitle">Afegeix o actualitza presentacions, Kahoots, vídeos, PDFs i enllaços de còpia per a cada número i desa el fitxer <code>materials_docents.js</code>.</p>
+      </div>
+      <button type="button" id="mat-editor-close" class="portal-dialog-close" aria-label="Tancar">
+        <i data-lucide="x" style="width:18px;height:18px;"></i>
+      </button>
+    </div>
+
+    <div class="mat-unsaved-bar" id="mat-editor-unsaved-bar" hidden>
+      <div class="mat-unsaved-text">
+        <i data-lucide="alert-circle" style="width:15px;height:15px;flex-shrink:0;"></i>
+        <span>Tens canvis locals sense desar encara a <code>materials_docents.js</code>. Desa l'arxiu perquè quedin publicats per a tots els docents.</span>
+      </div>
+      <button type="button" id="mat-btn-discard-draft" class="mat-btn-discard">Restaurar des de l'arxiu</button>
+    </div>
+
+    <div class="mat-editor-tabs-wrap">
+      <div id="mat-editor-tabs" class="mat-editor-tabs" role="tablist" aria-label="Revistes de la col·lecció"></div>
+    </div>
+
+    <div class="portal-dialog-body mat-editor-body">
+      <div class="mat-editor-grid">
+        <form class="mat-editor-form-box" id="mat-editor-form" novalidate>
+          <h3 class="mat-box-heading" id="mat-form-heading">Afegir nou material</h3>
+
+          <div class="mat-form-row-2">
+            <div class="mat-form-field">
+              <label for="mat-inp-type">Tipus de recurs</label>
+              <select id="mat-inp-type">
+                <option value="ppt">Presentació (PowerPoint / Google Slides)</option>
+                <option value="kahoot">Kahoot / Joc interactiu d'aula</option>
+                <option value="video">Vídeo / Documental</option>
+                <option value="pdf">Document PDF / Fitxa imprimible</option>
+                <option value="guia">Guia didàctica / Solucionari</option>
+                <option value="doc">Document editable (Word / Google Docs)</option>
+                <option value="audio">Àudio / Pòdcast</option>
+                <option value="altres">Altre recurs complementari</option>
+              </select>
+            </div>
+            <div class="mat-form-field">
+              <label for="mat-inp-action">Botó d'acció</label>
+              <select id="mat-inp-action">
+                <option value="auto">Automàtica segons el tipus o URL</option>
+                <option value="download">Descàrrega ("Descarregar")</option>
+                <option value="copy">Còpia de plantilla ("Fer una còpia")</option>
+                <option value="open">Obrir recurs ("Obrir / Reproduir")</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mat-form-field">
+            <label for="mat-inp-title">Títol del material *</label>
+            <input type="text" id="mat-inp-title" placeholder="Ex: Presentació d'aula — El País de Jesús" required>
+          </div>
+
+          <div class="mat-form-field">
+            <label for="mat-inp-url">URL de descàrrega, còpia o visualització *</label>
+            <input type="text" id="mat-inp-url" placeholder="https://... (Drive, OneDrive, Kahoot, YouTube, PDF...)" required>
+            <div id="mat-url-helper" class="mat-url-helper" hidden></div>
+          </div>
+
+          <div class="mat-form-field">
+            <label for="mat-inp-desc">Descripció per als docents *</label>
+            <textarea id="mat-inp-desc" rows="3" placeholder="Descriu breument el contingut i com utilitzar-lo a classe..." required></textarea>
+          </div>
+
+          <div id="mat-form-error" class="mat-form-error" role="alert" hidden></div>
+
+          <div class="mat-form-actions">
+            <button type="submit" id="mat-btn-save-item" class="portal-dialog-btn-primary">
+              <i data-lucide="plus" style="width:15px;height:15px;"></i>
+              <span>Afegir material</span>
+            </button>
+            <button type="button" id="mat-btn-cancel-edit" class="portal-dialog-btn-secondary" hidden>
+              Cancel·lar edició
+            </button>
+          </div>
+        </form>
+
+        <section class="mat-editor-list-box" aria-label="Materials de la revista seleccionada">
+          <div class="mat-list-head">
+            <h3 class="mat-box-heading" id="mat-editor-list-title">Materials del número</h3>
+            <span class="mat-list-count" id="mat-editor-list-count">0 recursos</span>
+          </div>
+          <div id="mat-editor-list" class="mat-editor-list"></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="portal-dialog-footer mat-editor-footer">
+      <div class="mat-editor-footer-left">
+        <input type="file" id="mat-file-import" accept=".js,.json" hidden>
+        <button type="button" id="mat-btn-import" class="portal-dialog-btn-secondary">
+          <i data-lucide="upload" style="width:14px;height:14px;"></i>
+          <span>Importar arxiu...</span>
+        </button>
+        <span id="mat-editor-status" class="mat-editor-status" aria-live="polite"></span>
+      </div>
+      <div class="mat-editor-footer-right">
+        <button type="button" id="mat-btn-export-js" class="mat-btn-export">
+          <i data-lucide="save" style="width:15px;height:15px;"></i>
+          <span>Desar arxiu materials_docents.js</span>
+        </button>
+        <button type="button" id="mat-btn-close-editor" class="portal-dialog-btn-primary">Tancar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="materials_docents.js"></script>
+  <script src="portal.js"></script>
+</body>
+</html>
